@@ -529,6 +529,7 @@
           <div class="cat__name"><span class="appicon" style="--bg:${esc(c.bg)};--fg:${esc(c.fg)}">${esc(c.letter)}</span>
             <div><h2 id="cat-${esc(c.slug)}">${esc(c.name)}</h2><p>${c.projects.length} project${c.projects.length === 1 ? '' : 's'} · ${designs(count(c))}</p></div></div>
           ${c.description ? `<p class="cat__desc">${esc(c.description)}</p>` : ''}
+          ${c.linkUrl ? `<a class="pill pill--dark cat__link" href="${esc(c.linkUrl)}"${/^https?:/.test(c.linkUrl) ? ' target="_blank" rel="noopener"' : ''}>${roll(c.linkLabel || 'See more')}${ICON_OUT}</a>` : ''}
         </header>
         <div class="works-grid">${c.projects.map(catCard).join('')}</div>
       </section>`).join('')}`;

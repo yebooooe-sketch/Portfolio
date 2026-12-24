@@ -600,3 +600,5 @@ body.is-leaving .scroller main { opacity: 0; transform: translateX(var(--leave, 
 /* wide designs (e.g. banners) get their own row at full gallery width */
 .gallery figure.is-wide { flex-basis: 100%; }
 .gallery figure.is-wide img { width: 100%; height: auto; max-height: none; }
+
+.cat__link { align-self: flex-start; }

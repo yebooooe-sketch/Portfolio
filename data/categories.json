@@ -5,7 +5,9 @@
     "letter": "#",
     "bg": "#e8673a",
     "fg": "#ffffff",
-    "description": "Feed posts for brand accounts: promos, campaign moments and seasonal greetings. I take each one from the idea and caption to the final visual, in the brand’s style."
+    "description": "Feed posts for brand accounts: promos, campaign moments and seasonal greetings. I take each one from the idea and caption to the final visual, in the brand’s style.",
+    "linkLabel": "",
+    "linkUrl": ""
   },
   {
     "slug": "graphic-design",
@@ -13,7 +15,9 @@
     "letter": "G",
     "bg": "#3f9bd9",
     "fg": "#ffffff",
-    "description": "Posters, menus and campaign visuals, with care for layout, typography and photo treatment, for print and for screens."
+    "description": "Posters, menus and campaign visuals, with care for layout, typography and photo treatment, for print and for screens.",
+    "linkLabel": "",
+    "linkUrl": ""
   },
   {
     "slug": "video-editing",
@@ -21,6 +25,8 @@
     "letter": "▶",
     "bg": "#1a5632",
     "fg": "#dff7e4",
-    "description": "Vertical short-form videos (9:16) for marketplace and social feeds. I edit the hook, pacing, text overlays and subtitles so the message lands in the first seconds."
+    "description": "Vertical short-form videos (9:16) for marketplace and social feeds. I edit the hook, pacing, text overlays and subtitles so the message lands in the first seconds.",
+    "linkLabel": "More reels on Instagram",
+    "linkUrl": "https://www.instagram.com/zymuno.ofc/reels/"
   }
 ]

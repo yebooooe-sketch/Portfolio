@@ -46,7 +46,7 @@
     // Categories: the ones defined in categories.json, in that order, plus any
     // project category that is missing there; empty categories are left out.
     const slugify = t => str(t).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const cats = arr(categories).filter(c => str(c.name)).map(c => Object.assign({}, c, { name: str(c.name), slug: str(c.slug) || slugify(c.name), description: str(c.description) }));
+    const cats = arr(categories).filter(c => str(c.name)).map(c => Object.assign({}, c, { name: str(c.name), slug: str(c.slug) || slugify(c.name), description: str(c.description), linkLabel: str(c.linkLabel), linkUrl: href(c.linkUrl) }));
     S.projects.forEach(p => {
       if (str(p.kind) && !cats.some(c => c.name === str(p.kind))) cats.push({ name: str(p.kind), slug: slugify(p.kind), description: '', bg: p.bg, fg: p.fg, board: p.board, letter: p.letter });
     });
