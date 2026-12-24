@@ -30,26 +30,35 @@
   /* Avatar: flat illustrated portrait (blue face, curly hair, beard), redrawn as SVG so it can move.
      data-travel = how far the pupils move (x, up, down) in SVG units. */
   const faceSVG = () => {
-    const u = 'f' + (++faceId), BLUE = '#2f90de';
-    return `<svg viewBox="130 70 330 426" data-travel="11 2.5 4" aria-hidden="true">
+    const u = 'f' + (++faceId), BLUE = '#29aae1';
+    return `<svg viewBox="130 70 330 426" data-travel="7 1.5 2" aria-hidden="true">
 <defs>
-  <radialGradient id="${u}skin" cx="50%" cy="25%" r="80%"><stop offset="0" stop-color="#4aa6ec"/><stop offset=".6" stop-color="${BLUE}"/><stop offset="1" stop-color="#1f74bd"/></radialGradient>
+  <!-- grain: darker blue speckles, as in the illustration (clean forehead, speckled cheeks and chin) -->
   <filter id="${u}grain" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>
-    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .04  0 0 0 0 .2  0 0 0 0 .42  0 0 0 -2.4 1.45" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .02  0 0 0 0 .5  0 0 0 0 .84  0 0 0 -2.6 1.6" result="d"/>
     <feComposite in="d" in2="SourceGraphic" operator="in" result="dd"/>
     <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="dd"/></feMerge>
   </filter>
+  <filter id="${u}dots" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="3" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .02  0 0 0 0 .5  0 0 0 0 .84  0 0 0 -2.6 1.6" result="d"/>
+    <feComposite in="d" in2="SourceGraphic" operator="in"/>
+  </filter>
+  <linearGradient id="${u}fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#000"/><stop offset=".55" stop-color="#fff"/></linearGradient>
+  <mask id="${u}lower"><rect x="190" y="232" width="210" height="241" fill="url(#${u}fade)"/></mask>
+  <linearGradient id="${u}noseShade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#0f4f72"/><stop offset="1" stop-color="#0f4f72" stop-opacity="0"/></linearGradient>
   <filter id="${u}shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#103663" flood-opacity=".25"/></filter>
-  <clipPath id="${u}eyeL"><path d="M220 288c12-14 42-14 55 0-13 12-43 12-55 0Z"/></clipPath>
-  <clipPath id="${u}eyeR"><path d="M316 288c13-14 42-14 55 0-13 12-42 12-55 0Z"/></clipPath>
+  <clipPath id="${u}eyeL"><path d="M213 290C225 276 264 276 276 290 264 303 225 303 213 290Z"/></clipPath>
+  <clipPath id="${u}eyeR"><path d="M315 290C327 276 368 276 380 290 368 303 327 303 315 290Z"/></clipPath>
 </defs>
 <g filter="url(#${u}shadow)">
   <!-- ears -->
-  <ellipse cx="178" cy="312" rx="34" ry="48" fill="url(#${u}skin)" filter="url(#${u}grain)"/><ellipse cx="183" cy="312" rx="19" ry="35" fill="#0e4a73"/>
-  <ellipse cx="412" cy="312" rx="34" ry="48" fill="url(#${u}skin)" filter="url(#${u}grain)"/><ellipse cx="407" cy="312" rx="19" ry="35" fill="#0e4a73"/>
+  <ellipse cx="178" cy="312" rx="34" ry="48" fill="#1f95d5" filter="url(#${u}grain)"/><ellipse cx="183" cy="312" rx="19" ry="35" fill="#0f4f72"/>
+  <ellipse cx="412" cy="312" rx="34" ry="48" fill="#1f95d5" filter="url(#${u}grain)"/><ellipse cx="407" cy="312" rx="19" ry="35" fill="#0f4f72"/>
   <!-- face -->
-  <path d="M190 232H400V395C400 435 360 462 295 473 230 462 190 435 190 395Z" fill="url(#${u}skin)" filter="url(#${u}grain)"/>
+  <path d="M190 232H400V395C400 435 360 462 295 473 230 462 190 435 190 395Z" fill="${BLUE}"/>
+  <path d="M190 232H400V395C400 435 360 462 295 473 230 462 190 435 190 395Z" fill="${BLUE}" filter="url(#${u}dots)" mask="url(#${u}lower)"/>
   <!-- hair: a cloud of curls -->
   <g fill="#0a0a0a">
     <circle cx="184" cy="180" r="29"/><circle cx="198" cy="144" r="31"/><circle cx="234" cy="120" r="31"/><circle cx="276" cy="109" r="31"/>
@@ -64,22 +73,21 @@
   <!-- thin sideburns, a moustache line that arches up between two rounded cheek lobes, and a rounded beard -->
   <path d="M190 236H202V356L240 392C248 398 256 388 264 382 276 375 314 375 326 382 334 388 342 398 350 392L388 356V236H400V395C400 435 360 462 295 473 230 462 190 435 190 395Z" fill="#0a0a0a"/>
   <!-- chin patch with the small beard notch -->
-  <ellipse cx="295" cy="420" rx="38" ry="25" fill="url(#${u}skin)" filter="url(#${u}grain)"/>
+  <ellipse cx="295" cy="420" rx="38" ry="25" fill="#1a9ae0" filter="url(#${u}grain)"/>
   <path d="M285 431h20v20h-20Z" fill="#0a0a0a"/>
   <!-- brows -->
-  <rect x="226" y="255" width="48" height="11" rx="5.5" fill="#0a0a0a"/><rect x="319" y="255" width="49" height="11" rx="5.5" fill="#0a0a0a"/>
-  <!-- eyes -->
-  <g clip-path="url(#${u}eyeL)"><rect x="216" y="270" width="64" height="36" fill="#fff"/>
-    <g class="iris"><circle cx="249" cy="289" r="9.5" fill="#0a0a0a"/><circle cx="246" cy="286" r="2.2" fill="#fff" opacity=".8"/></g>
-    <rect class="lids" x="216" y="270" width="64" height="36" fill="${BLUE}"/></g>
-  <g clip-path="url(#${u}eyeR)"><rect x="312" y="270" width="64" height="36" fill="#fff"/>
-    <g class="iris"><circle cx="344" cy="289" r="9.5" fill="#0a0a0a"/><circle cx="341" cy="286" r="2.2" fill="#fff" opacity=".8"/></g>
-    <rect class="lids" x="312" y="270" width="64" height="36" fill="${BLUE}"/></g>
-  <path d="M218 288c13-15 44-15 59-1M314 287c15-14 46-14 59 1" fill="none" stroke="#0a0a0a" stroke-width="4.5" stroke-linecap="round"/>
-  <!-- nose -->
-  <path d="M289 266 297 330 309 331 300 266Z" fill="#0a0a0a" opacity=".35"/>
-  <path d="M275 262h13l9 68" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <ellipse cx="297" cy="340" rx="14" ry="10" fill="#0a0a0a"/>
+  <rect x="226" y="261" width="38" height="11.5" rx="5.75" fill="#0a0a0a"/><rect x="329" y="261" width="38" height="11.5" rx="5.75" fill="#0a0a0a"/>
+  <!-- eyes: big black irises that fill the eye's height, a darker blue line under each eye -->
+  <path d="M214 291C226 305 263 305 275 291M316 291C328 305 367 305 379 291" fill="none" stroke="#1679b8" stroke-width="3.5"/>
+  <g clip-path="url(#${u}eyeL)"><rect x="210" y="274" width="70" height="32" fill="#fff"/>
+    <g class="iris"><ellipse cx="246" cy="289" rx="18" ry="12" fill="#0a0a0a"/></g>
+    <rect class="lids" x="210" y="274" width="70" height="32" fill="${BLUE}"/></g>
+  <g clip-path="url(#${u}eyeR)"><rect x="312" y="274" width="70" height="32" fill="#fff"/>
+    <g class="iris"><ellipse cx="347" cy="289" rx="17.5" ry="12" fill="#0a0a0a"/></g>
+    <rect class="lids" x="312" y="274" width="70" height="32" fill="${BLUE}"/></g>
+  <!-- nose: a dark side plane and a black hooked line with a foot -->
+  <path d="M291 266H314C308 276 305 286 305 300V341H291Z" fill="url(#${u}noseShade)"/>
+  <path d="M271 267H281Q287 267 287 273V341H306" fill="none" stroke="#0a0a0a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
   <!-- mouth expressions (neutral = as drawn: no mouth line) -->
   <g class="m m--neutral"></g>
   <g class="m m--smile"><path d="M284 404q11 8 22 0" fill="none" stroke="#0a0a0a" stroke-width="4" stroke-linecap="round"/></g>
