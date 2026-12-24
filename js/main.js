@@ -13,6 +13,8 @@
   if (SPA) document.body.dataset.page = PAGE;
   const pageHref = (k, file) => SPA ? (k === 'home' ? '#home' : '#' + k) : ROOT + file;
   const store = { get: k => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} } };
+  /* canvas colours come from the CSS theme variables (--tint, --trail-a, --trail-b) */
+  const THEME = (cs => ({ tint: cs.getPropertyValue('--tint').trim() || '99, 45, 16', a: cs.getPropertyValue('--trail-a').trim() || '255, 247, 238', b: cs.getPropertyValue('--trail-b').trim() || '255, 228, 204' }))(getComputedStyle(document.documentElement));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const ICON_OUT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.33 14c-.36 0-.68-.13-.94-.39A1.28 1.28 0 0 1 2 12.67V3.33c0-.36.13-.68.39-.94.26-.26.58-.39.94-.39H8v1.33H3.33v9.34h9.34V8H14v4.67c0 .36-.13.68-.39.94-.26.26-.58.39-.94.39H3.33Zm3.14-3.53-.94-.94 6.2-6.2H9.33V2H14v4.67h-1.33V4.27l-6.2 6.2Z"/></svg>';
@@ -169,7 +171,7 @@
           const c = cells.get(k); if (c) c.l = Math.min(1, c.l + .3); else cells.set(k, { x: gx, y: gy, l: .45 + Math.random() * .55 });
         }
       }
-      cx.clearRect(0, 0, cv.width, cv.height); cx.fillStyle = 'rgb(16,54,99)';
+      cx.clearRect(0, 0, cv.width, cv.height); cx.fillStyle = `rgb(${THEME.tint})`;
       for (const [k, c] of cells) {
         c.l -= dt / LIFE; if (c.l <= 0) { cells.delete(k); continue; }
         cx.globalAlpha = c.l * .18 * (.72 + .28 * Math.sin(t * .011 + c.x * .9 + c.y * 1.3));
@@ -194,7 +196,7 @@
         const sp = Math.hypot(o.vx, o.vy), str = 1 + Math.min(1.6, sp * .12);
         fx.save(); fx.translate(o.x * FS, o.y * FS); fx.rotate(Math.atan2(o.vy, o.vx)); fx.scale(str, 1 / Math.sqrt(str));
         const g = fx.createRadialGradient(0, 0, 0, 0, 0, o.r * FS);
-        g.addColorStop(0, `rgba(240,246,254,${(o.l * o.l * .22).toFixed(3)})`); g.addColorStop(.6, `rgba(222,233,250,${(o.l * o.l * .1).toFixed(3)})`); g.addColorStop(1, 'rgba(222,233,250,0)');
+        g.addColorStop(0, `rgba(${THEME.a},${(o.l * o.l * .22).toFixed(3)})`); g.addColorStop(.6, `rgba(${THEME.b},${(o.l * o.l * .1).toFixed(3)})`); g.addColorStop(1, `rgba(${THEME.b},0)`);
         fx.fillStyle = g; fx.beginPath(); fx.arc(0, 0, o.r * FS, 0, Math.PI * 2); fx.fill(); fx.restore();
       }
       requestAnimationFrame(frame);
