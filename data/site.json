@@ -9,7 +9,6 @@
   "status": "Open to new roles",
   "email": "puarada.fahmi@gmail.com",
   "resume": "/files/cv-mohammad-fahmi-fauzi-puarada.pdf",
-  "formEndpoint": "",
   "links": [
     {
       "label": "LinkedIn",
@@ -27,10 +26,10 @@
   "aboutText": "Hello, my name is Fahmi. I’m a Social Media Officer and Video Editor at Ethos Kreatif Indonesia, based in Purwokerto, ID. A Sociology graduate who plans, scripts and edits content that connects with people.",
   "homeBubbles": [
     "hi there!",
-    "that tickles :)",
+    "wassup !",
     "click an icon!",
     "welcome!",
-    "hehe",
+    "hehe...",
     "nice to meet you"
   ],
   "experience": [
@@ -85,7 +84,7 @@
     },
     {
       "name": "CorelDRAW",
-      "short": "Cd",
+      "short": "CD",
       "bg": "#1a1a1a",
       "fg": "#7dc242"
     },
