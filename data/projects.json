@@ -80,46 +80,6 @@
     ]
   },
   {
-    "title": "Zymuno Explainer Videos",
-    "slug": "zymuno-explainers",
-    "kind": "Video Editing",
-    "hidden": false,
-    "short": "Explainers",
-    "letter": "?",
-    "bg": "#1a5632",
-    "fg": "#dff7e4",
-    "board": "#d9f8e2",
-    "line": "Short videos on product facts and how to check out.",
-    "about": "Vertical short-form videos for Zymuno: a “Banyak yang gak sadar” product fact video and a step-by-step guide to checking out.",
-    "role": "Video Editor",
-    "year": "2024 – now",
-    "platform": "Short-form video (9:16)",
-    "images": [
-      {
-        "src": "/images/works/video-gak-sadar.jpg",
-        "title": "“Banyak yang gak sadar”",
-        "caption": "Product-fact video that opens on a curiosity hook before it explains the benefit.",
-        "alt": "Video cover reading Banyak yang gak sadar with a presenter pointing up"
-      },
-      {
-        "src": "/images/works/video-cara-checkout.jpg",
-        "title": "How to check out",
-        "caption": "A step-by-step guide to ordering Zymuno, with on-screen text for each step.",
-        "alt": "Video cover reading Cara checkout Zymuno with a presenter in a thinking pose"
-      }
-    ],
-    "links": [
-      {
-        "label": "More reels on Instagram",
-        "url": "https://www.instagram.com/zymuno.ofc/reels/"
-      }
-    ],
-    "did": [
-      "Hook and opening for the first seconds",
-      "Editing: pacing, text overlays and subtitles"
-    ]
-  },
-  {
     "title": "Zymuno Seasonal Posts",
     "slug": "zymuno-seasonal",
     "kind": "Social Media",
@@ -188,8 +148,8 @@
     ]
   },
   {
-    "title": "Zymuno Bundle Promo",
-    "slug": "zymuno-bundling",
+    "title": "Zymuno Short-Form Videos",
+    "slug": "zymuno-videos",
     "kind": "Video Editing",
     "hidden": false,
     "short": "Video Editing",
@@ -197,12 +157,24 @@
     "bg": "#1a5632",
     "fg": "#dff7e4",
     "board": "#d9f8e2",
-    "line": "A short promo video for Zymuno Fit bundle packages.",
-    "about": "A vertical promo video announcing Zymuno Fit bundle packages, with a presenter over a bold orange branded background.",
+    "line": "Short videos for Zymuno: product facts, a checkout guide and a bundle promo.",
+    "about": "Vertical short-form videos for Zymuno: a “Banyak yang gak sadar” product fact video, a step-by-step guide to checking out, and a promo for Zymuno Fit bundle packages.",
     "role": "Video Editor",
     "year": "2024 – now",
     "platform": "Short-form video (9:16)",
     "images": [
+      {
+        "src": "/images/works/video-gak-sadar.jpg",
+        "title": "“Banyak yang gak sadar”",
+        "caption": "Product-fact video that opens on a curiosity hook before it explains the benefit.",
+        "alt": "Video cover reading Banyak yang gak sadar with a presenter pointing up"
+      },
+      {
+        "src": "/images/works/video-cara-checkout.jpg",
+        "title": "How to check out",
+        "caption": "A step-by-step guide to ordering Zymuno, with on-screen text for each step.",
+        "alt": "Video cover reading Cara checkout Zymuno with a presenter in a thinking pose"
+      },
       {
         "src": "/images/works/video-paket-bundling.jpg",
         "title": "Paket Bundling",
