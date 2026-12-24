@@ -15,7 +15,7 @@ python3 -m http.server 8000
 Semua isi pribadi ada di **`js/config.js`**: nama, logo, peran, kota, zona waktu jam, email, link footer,
 teks About, pengalaman, skill, dan 6 proyek.
 
-- Gambar proyek: ganti `art: '...'` dengan `image: 'images/nama-file.jpg'`.
+- Gambar proyek: taruh file di `images/works/`, lalu daftarkan di `images: [{ src, alt }]` pada proyeknya. `board` adalah warna latar kartu, `did` adalah daftar "What I did" di halaman studi kasus.
 - Form kontak: isi `formEndpoint` (mis. URL Formspree) agar pesan benar-benar terkirim; kalau kosong, pesan hanya disimulasikan.
 - Avatar: SVG di fungsi `faceSVG()` pada `js/main.js` (bagian dengan class `iris` adalah pupil yang mengikuti kursor).
 - Font: Inter Tight dari Google Fonts (`--font` di `css/style.css`).

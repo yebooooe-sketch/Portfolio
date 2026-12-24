@@ -255,9 +255,10 @@
     });
   };
 
-  /* ---------- placeholder artwork helper ---------- */
-  const art = (p, cls = '') => p.image
-    ? `<img class="art ${cls}" src="${ROOT}${esc(p.image)}" alt="" loading="lazy" style="object-fit:cover">`
+  /* ---------- artwork: real images sit on a coloured board; `art` is a CSS placeholder ---------- */
+  const imgs = (p, max = 3) => (p.images || []).slice(0, max).map(m => `<img src="${ROOT}${esc(m.src)}" alt="${esc(m.alt || '')}" loading="lazy" decoding="async">`).join('');
+  const art = (p, cls = '') => p.images && p.images.length
+    ? `<div class="art board ${cls}" style="--board:${esc(p.board || '#eef2f8')}">${imgs(p)}</div>`
     : `<div class="art ${cls}" style="--art:${esc(p.art)}" role="img" aria-label="${esc(p.title)} artwork"></div>`;
   const projectHref = p => SPA ? `#work-${p.slug}` : `${ROOT}works/project.html?p=${encodeURIComponent(p.slug)}`;
   const open = f => SPA ? go(f.getAttribute('href')) : (location.href = f.href);
@@ -540,11 +541,11 @@
     const slug = SPA ? hashName().replace(/^work-/, '') : new URLSearchParams(location.search).get('p');
     const i = Math.max(0, S.projects.findIndex(p => p.slug === slug)), p = S.projects[i];
     document.title = `${p.title} — ${S.name}`;
-    const TABS = [['overview', 'Overview', 'Project Overview'], ['challenges', 'Challenges', 'The Challenges'], ['process', 'What I did', 'What I Did'], ['outcome', 'Outcome', 'The Outcome']];
+    const TABS = [['overview', 'Overview', 'Project Overview'], ['gallery', 'Gallery', 'Gallery'], ['process', 'What I did', 'What I Did']];
     const fav = `<span class="fav" style="--bg:${p.bg === '#fff' ? '#222' : p.bg}">${esc(p.letter[0])}</span>`;
-    const lorem = 'Placeholder copy — describe the context, the people you designed for and the constraints you worked within. Keep it short and specific: what was hard, what you tried, and what changed because of it.';
     const others = [1, 2, 3].map(k => S.projects[(i + k) % S.projects.length]);
-    $('main').innerHTML = `<div class="project-head reveal"><h1>${esc(p.title)}</h1><span class="pill">Case study</span></div>
+    const meta = [['Category', p.kind], ['Role', p.role], ['Year', p.year], ['Platform', p.platform], ['Tools', p.tools]].filter(m => m[1]);
+    $('main').innerHTML = `<div class="project-head reveal"><h1>${esc(p.title)}</h1><span class="pill">${esc(p.kind)}</span></div>
       <div class="browser-track reveal" style="--rd:.1s"><div class="browser">
         <div class="chrome">
           <div class="chrome__tabs" role="tablist"><span class="chrome__lights" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -559,17 +560,12 @@
         <div class="browser__body"><article class="doc">
           <section id="overview"><span class="tag"><small>1</small>Overview</span>
             <div class="doc__title"><h2>${esc(p.line)}</h2></div>
-            <p>${esc(p.title)} is a placeholder case study. ${lorem}</p>
-            <ul class="meta"><li><span>Role:</span>${esc(p.role)}</li><li><span>Duration:</span>${esc(p.duration)}</li><li><span>Tools:</span>${esc(p.tools)}</li><li><span>Platform:</span>${esc(p.platform)}</li></ul>
-            <div class="media">${art(p, 'full')}</div></section>
-          <section id="challenges"><span class="tag"><small>2</small>Challenges</span>
-            <div class="doc__row"><div class="doc__title"><h3>What made it hard</h3></div><div class="doc__copy"><p>${lorem}</p><p>${lorem}</p></div></div>
-            <div class="media"><div class="media__row">${art(others[0], 'half')}${art(others[1], 'half')}</div></div></section>
+            ${p.about ? `<p>${esc(p.about)}</p>` : ''}
+            <ul class="meta">${meta.map(([k, v]) => `<li><span>${k}:</span>${esc(v)}</li>`).join('')}</ul></section>
+          <section id="gallery"><span class="tag"><small>2</small>Gallery</span>
+            <div class="gallery" style="--board:${esc(p.board || '#eef2f8')}">${imgs(p, 12) || art(p, 'full')}</div></section>
           <section id="process"><span class="tag"><small>3</small>What I did</span>
-            <div class="doc__row"><div class="doc__title"><h3>Process &amp; decisions</h3></div><div class="doc__copy"><p>${lorem}</p></div></div>
-            <div class="media">${art(others[2], 'full')}</div></section>
-          <section id="outcome"><span class="tag"><small>4</small>Outcome</span>
-            <div class="doc__row"><div class="doc__title"><h3>Results</h3></div><div class="doc__copy"><p>${lorem}</p></div></div></section>
+            <div class="doc__row"><div class="doc__title"><h3>My part</h3></div><div class="doc__copy"><ul class="did">${(p.did || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></div></section>
         </article></div>
       </div></div>
       <div class="window" aria-label="More works"><div class="window__bar"><span class="chrome__lights" aria-hidden="true" style="position:absolute"><i></i><i></i><i></i></span>More works</div>
