@@ -49,7 +49,7 @@
   <ellipse cx="178" cy="312" rx="34" ry="48" fill="url(#${u}skin)" filter="url(#${u}grain)"/><ellipse cx="183" cy="312" rx="19" ry="35" fill="#0e4a73"/>
   <ellipse cx="412" cy="312" rx="34" ry="48" fill="url(#${u}skin)" filter="url(#${u}grain)"/><ellipse cx="407" cy="312" rx="19" ry="35" fill="#0e4a73"/>
   <!-- face -->
-  <path d="M190 232h210v153c0 45-50 77-105 87-55-10-105-42-105-87Z" fill="url(#${u}skin)" filter="url(#${u}grain)"/>
+  <path d="M190 232H400V395C400 435 360 462 295 473 230 462 190 435 190 395Z" fill="url(#${u}skin)" filter="url(#${u}grain)"/>
   <!-- hair: a cloud of curls -->
   <g fill="#0a0a0a">
     <circle cx="184" cy="180" r="29"/><circle cx="198" cy="144" r="31"/><circle cx="234" cy="120" r="31"/><circle cx="276" cy="109" r="31"/>
@@ -61,9 +61,11 @@
     <path d="M308 140c4 8 12 10 20 6"/><path d="M334 118c3 7 10 10 16 8"/><path d="M386 196c6 2 10 7 10 14"/><path d="M398 170c-6 4-12 4-17 1"/>
   </g>
   <!-- beard + sideburns -->
-  <path d="M190 236h22v84c13 30 43 55 83 60 40-5 70-30 83-60v-84h22v149c0 45-50 77-105 87-55-10-105-42-105-87Z" fill="#0a0a0a"/>
-  <circle cx="295" cy="418" r="36" fill="url(#${u}skin)" filter="url(#${u}grain)"/>
-  <path d="M287 427h16v32h-16Z" fill="#0a0a0a"/>
+  <!-- thin sideburns, a moustache line that arches up between two rounded cheek lobes, and a rounded beard -->
+  <path d="M190 236H202V356L240 392C248 398 256 388 264 382 276 375 314 375 326 382 334 388 342 398 350 392L388 356V236H400V395C400 435 360 462 295 473 230 462 190 435 190 395Z" fill="#0a0a0a"/>
+  <!-- chin patch with the small beard notch -->
+  <ellipse cx="295" cy="420" rx="38" ry="25" fill="url(#${u}skin)" filter="url(#${u}grain)"/>
+  <path d="M285 431h20v20h-20Z" fill="#0a0a0a"/>
   <!-- brows -->
   <rect x="226" y="255" width="48" height="11" rx="5.5" fill="#0a0a0a"/><rect x="319" y="255" width="49" height="11" rx="5.5" fill="#0a0a0a"/>
   <!-- eyes -->
@@ -80,9 +82,9 @@
   <ellipse cx="297" cy="340" rx="14" ry="10" fill="#0a0a0a"/>
   <!-- mouth expressions (neutral = as drawn: no mouth line) -->
   <g class="m m--neutral"></g>
-  <g class="m m--smile"><path d="M280 398q15 13 30 0" fill="none" stroke="#0a0a0a" stroke-width="4.5" stroke-linecap="round"/></g>
-  <g class="m m--pout"><path d="M286 401h18" fill="none" stroke="#0a0a0a" stroke-width="4.5" stroke-linecap="round"/></g>
-  <g class="m m--o"><ellipse cx="295" cy="402" rx="6" ry="7.5" fill="#0a0a0a"/></g>
+  <g class="m m--smile"><path d="M284 404q11 8 22 0" fill="none" stroke="#0a0a0a" stroke-width="4" stroke-linecap="round"/></g>
+  <g class="m m--pout"><path d="M288 405h14" fill="none" stroke="#0a0a0a" stroke-width="4.5" stroke-linecap="round"/></g>
+  <g class="m m--o"><ellipse cx="295" cy="406" rx="5" ry="6" fill="#0a0a0a"/></g>
 </g></svg>`;
   };
   const makeFace = (cls = '') => `<div class="face ${cls}" data-mood="neutral" role="img" aria-label="${esc(S.firstName)}'s avatar"><div class="face__float"><div class="face__tilt">${faceSVG()}</div></div></div>`;
