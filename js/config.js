@@ -38,7 +38,7 @@
         short: str(p.short) || str(p.title),
         letter: str(p.letter) || str(p.title).charAt(0),
         bg: p.bg || '#3f9bd9', fg: p.fg || '#fff',
-        images: arr(p.images).filter(m => m && str(m.src)).map(m => ({ src: local(m.src), alt: str(m.alt), title: str(m.title), caption: str(m.caption) })),
+        images: arr(p.images).filter(m => m && str(m.src)).map(m => ({ src: local(m.src), alt: str(m.alt), title: str(m.title), caption: str(m.caption), video: str(m.video) })),
         links: arr(p.links).filter(l => l && str(l.url)).map(l => ({ label: str(l.label) || 'Watch', href: href(l.url) })),
         did: arr(p.did).map(str).filter(Boolean),
       })),

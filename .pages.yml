@@ -113,6 +113,11 @@ content:
             label: Design description
             type: text
             description: One or two sentences about this design.
+          - name: video
+            label: Video link (optional)
+            type: string
+            pattern: "^(https?://.*)?$"
+            description: "Paste a video link and the image becomes its cover with a ▶ button. **Plays on the page:** YouTube (also Shorts), TikTok (`tiktok.com/@user/video/…`), Instagram Reels, Google Drive (shared as *Anyone with the link*). **Opens in a new tab:** Shopee and any other link."
           - name: alt
             label: Description (for screen readers)
             type: string

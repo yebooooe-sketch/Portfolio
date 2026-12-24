@@ -31,6 +31,16 @@ Pengaturan form CMS ada di `.pages.yml`.
 
 **Judul dan keterangan per desain:** setiap gambar di bagian Images punya kolom **Design title** dan **Design description**. Keduanya tampil di bawah gambar di galeri halaman proyek.
 
+**Video per desain:** isi kolom **Video link (optional)** di gambar yang bersangkutan. Gambarnya otomatis menjadi sampul dengan tombol ▶.
+
+| Link yang ditempel | Hasil di situs |
+|---|---|
+| YouTube: `youtube.com/watch?v=…`, `youtu.be/…`, `youtube.com/shorts/…` | Diputar langsung di halaman |
+| TikTok: `tiktok.com/@akun/video/1234…` (link lengkap, bukan `vt.tiktok.com`) | Diputar langsung di halaman |
+| Instagram: `instagram.com/reel/…` atau `instagram.com/p/…` | Diputar langsung di halaman |
+| Google Drive: `drive.google.com/file/d/…/view` (akses "Siapa saja yang memiliki link") | Diputar langsung di halaman |
+| Shopee (`shopee.co.id/…`, `id.shp.ee/…`) dan link lain | Tombol ▶ membuka link di tab baru |
+
 **Kategori:** halaman Works dikelompokkan per kategori. Deskripsi tiap kategori diedit di menu **Categories**. Nama kategori harus sama persis dengan pilihan **Category** di proyek.
 
 **Catatan:**

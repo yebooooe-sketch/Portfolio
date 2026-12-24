@@ -288,6 +288,27 @@
   const designs = n => `${n} design${n === 1 ? '' : 's'}`;
   const catCard = (p, i) => `<a class="work reveal" style="--i:${i}" href="${projectHref(p)}"><div class="work__img">${art(p)}<span class="work__arrow" aria-hidden="true">${ICON_ARROW}</span></div><div class="work__title"><span>${esc(p.title)}</span>${p.line ? `<span class="work__line">${esc(p.line)}</span>` : ''}<span class="work__count">${designs((p.images || []).length || 1)}</span></div></a>`;
   const catOf = p => (S.categories || []).find(c => c.name === p.kind);
+  /* Video link of a design -> how to play it.
+     YouTube (incl. Shorts), TikTok, Instagram and Google Drive links play inside the page;
+     a direct .mp4/.webm file plays in a <video>; anything else (e.g. Shopee) opens in a new tab. */
+  const videoOf = raw => {
+    if (!raw) return null;
+    let u; try { u = new URL(raw); } catch { return null; }
+    const host = u.hostname.replace(/^(www|m)\./, ''), path = u.pathname;
+    const id = (re, s = path) => (s.match(re) || [])[1];
+    let src = null, type = 'iframe', ratio = 0; // ratio = width / height; 0 = keep the cover's size
+    if (host === 'youtu.be') src = id(/^\/([\w-]{6,})/);
+    else if (/(^|\.)youtube\.com$/.test(host)) src = u.searchParams.get('v') || id(/^\/(?:shorts|embed|live)\/([\w-]{6,})/);
+    if (src) ratio = /^\/shorts\//.test(path) ? 9 / 16 : 16 / 9;
+    if (src) src = `https://www.youtube-nocookie.com/embed/${src}?autoplay=1&rel=0&playsinline=1`;
+    else if (/(^|\.)tiktok\.com$/.test(host) && id(/\/video\/(\d+)/)) ratio = 9 / 16, src = `https://www.tiktok.com/embed/v2/${id(/\/video\/(\d+)/)}`;
+    else if (host === 'instagram.com' && id(/^\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([\w-]+)/)) ratio = 9 / 16, src = `https://www.instagram.com/p/${id(/^\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([\w-]+)/)}/embed`;
+    else if (host === 'drive.google.com' && id(/\/file\/d\/([\w-]+)/)) src = `https://drive.google.com/file/d/${id(/\/file\/d\/([\w-]+)/)}/preview`;
+    else if (/\.(mp4|webm|mov)$/i.test(path)) { src = u.href; type = 'video'; }
+    else type = 'link';
+    const names = [['shopee', 'Shopee'], ['shp.ee', 'Shopee'], ['tiktok', 'TikTok'], ['instagram', 'Instagram'], ['youtu', 'YouTube'], ['drive.google', 'Google Drive'], ['facebook', 'Facebook'], ['fb.', 'Facebook']];
+    return { type, src, ratio, url: u.href, host: (names.find(([k]) => host.includes(k)) || [0, host])[1] };
+  };
   const catHref = c => SPA ? `#works/${c.slug}` : `${ROOT}works.html#${c.slug}`;
 
   /* ==========================================================================
@@ -609,13 +630,29 @@
             <ul class="meta">${meta.map(([k, v]) => `<li><span>${k}:</span>${esc(v)}</li>`).join('')}</ul>
             ${(p.links || []).length ? `<div class="watch">${p.links.map(l => `<a class="pill pill--dark" href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${roll(l.label)}${ICON_OUT}</a>`).join('')}</div>` : ''}</section>
           <section id="gallery"><span class="tag"><small>2</small>Gallery</span>
-            <div class="gallery" style="--board:${esc(p.board || '#eef2f8')}">${(p.images || []).length ? p.images.map(m => `<figure><img src="${ROOT}${esc(m.src)}" alt="${esc(m.alt || '')}" loading="lazy" decoding="async">${m.title || m.caption ? `<figcaption>${m.title ? `<b>${esc(m.title)}</b>` : ''}${m.caption ? `<span>${esc(m.caption)}</span>` : ''}</figcaption>` : ''}</figure>`).join('') : art(p, 'full')}</div></section>
+            <div class="gallery" style="--board:${esc(p.board || '#eef2f8')}">${(p.images || []).length ? p.images.map((m, k) => { const v = videoOf(m.video); const img = `<img src="${ROOT}${esc(m.src)}" alt="${esc(m.alt || '')}" loading="lazy" decoding="async">`;
+              return `<figure>${v ? `<a class="design__play" href="${esc(v.url)}" target="_blank" rel="noopener" data-k="${k}" aria-label="Play video: ${esc(m.title || p.title)}${v.type === 'link' ? ' (opens in a new tab)' : ''}">${img}<span class="design__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></svg></span>${v.type === 'link' ? `<span class="design__note">${esc(v.host)} ↗</span>` : ''}</a>` : img}${m.title || m.caption ? `<figcaption>${m.title ? `<b>${esc(m.title)}</b>` : ''}${m.caption ? `<span>${esc(m.caption)}</span>` : ''}</figcaption>` : ''}</figure>`; }).join('') : art(p, 'full')}</div></section>
           <section id="process"><span class="tag"><small>3</small>What I did</span>
             <div class="doc__row"><div class="doc__title"><h3>My part</h3></div><div class="doc__copy"><ul class="did">${(p.did || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></div></section>
         </article></div>
       </div></div>
       <div class="window" aria-label="More works"><div class="window__bar"><span class="chrome__lights" aria-hidden="true" style="position:absolute"><i></i><i></i><i></i></span>More works</div>
         <div class="window__frame">${others.map(workCard).join('')}</div></div>`;
+    // play a design's video in place of its cover image
+    $$('.design__play').forEach(a => a.addEventListener('click', e => {
+      const v = videoOf(p.images[+a.dataset.k].video);
+      if (!v || v.type === 'link' || e.metaKey || e.ctrlKey) return; // plain link: open in a new tab
+      e.preventDefault();
+      const r = a.getBoundingClientRect(), box = document.createElement('div');
+      // vertical videos keep the cover's height, wide ones its width
+      const w = v.ratio && v.ratio < 1 ? Math.min(r.width, r.height * v.ratio) : r.width, h = v.ratio ? w / v.ratio : r.height;
+      box.className = 'design__player'; box.style.width = w + 'px'; box.style.height = h + 'px';
+      if (v.ratio) box.style.setProperty('--ar', v.ratio);
+      box.innerHTML = v.type === 'video'
+        ? `<video src="${esc(v.src)}" controls autoplay playsinline></video>`
+        : `<iframe src="${esc(v.src)}" title="${esc(a.getAttribute('aria-label'))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      a.replaceWith(box);
+    }));
     const bb = $('.browser__body'), tabs = $$('.tab'), url = $('[data-url]');
     const setActive = id => { tabs.forEach(t => t.classList.toggle('is-active', t.dataset.target === id)); url.textContent = TABS.find(t => t[0] === id)[2]; };
     tabs.forEach(t => t.addEventListener('click', () => { const s = $('#' + t.dataset.target, bb); bb.scrollTo({ top: s.offsetTop - 30, behavior: 'smooth' }); setActive(t.dataset.target); }));
