@@ -68,7 +68,12 @@
         "alt": "Coming Soon banner for SSSilentum Batch #2 with large gradient lettering, two sparkles and an uploading progress bar on a dark blue grid"
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "label": "Silentum on Instagram",
+        "url": "https://www.instagram.com/sssilentum/"
+      }
+    ],
     "did": [
       "Visual concept and layout",
       "Typography and photo treatment"
