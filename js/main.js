@@ -277,7 +277,7 @@
   };
 
   /* ---------- artwork: real images sit on a coloured board; `art` is a CSS placeholder ---------- */
-  const imgs = (p, max = 3) => (p.images || []).slice(0, max).map(m => `<img src="${ROOT}${esc(m.src)}" alt="${esc(m.alt || '')}" loading="lazy" decoding="async">`).join('');
+  const imgs = (p, max = 2) => (p.images || []).slice(0, max).map(m => `<img src="${ROOT}${esc(m.src)}" alt="${esc(m.alt || '')}" loading="lazy" decoding="async">`).join('');
   const art = (p, cls = '') => p.images && p.images.length
     ? `<div class="art board ${cls}" style="--board:${esc(p.board || '#eef2f8')}">${imgs(p)}</div>`
     : `<div class="art ${cls}" style="--art:${esc(p.art)}" role="img" aria-label="${esc(p.title)} artwork"></div>`;
@@ -638,6 +638,11 @@
       </div></div>
       <div class="window" aria-label="More works"><div class="window__bar"><span class="chrome__lights" aria-hidden="true" style="position:absolute"><i></i><i></i><i></i></span>More works</div>
         <div class="window__frame">${others.map(workCard).join('')}</div></div>`;
+    // wide designs (banners) take a full row in the gallery
+    $$('.gallery img').forEach(i => {
+      const mark = () => { if (i.naturalWidth > i.naturalHeight * 1.2) i.closest('figure').classList.add('is-wide'); };
+      i.complete ? mark() : i.addEventListener('load', mark, { once: true });
+    });
     // play a design's video in place of its cover image
     $$('.design__play').forEach(a => a.addEventListener('click', e => {
       const v = videoOf(p.images[+a.dataset.k].video);

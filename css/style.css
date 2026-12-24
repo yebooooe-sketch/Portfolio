@@ -596,3 +596,7 @@ body.is-leaving .scroller main { opacity: 0; transform: translateX(var(--leave, 
 .design__player { max-width: 100%; border-radius: 8px; overflow: hidden; background: #000; box-shadow: 0 18px 36px -18px rgba(0, 0, 0, .35); }
 .design__player iframe, .design__player video { display: block; width: 100%; height: 100%; border: 0; }
 @media (max-width: 760px) { .design__player { width: 100% !important; aspect-ratio: var(--ar, 9 / 16); height: auto !important; } }
+
+/* wide designs (e.g. banners) get their own row at full gallery width */
+.gallery figure.is-wide { flex-basis: 100%; }
+.gallery figure.is-wide img { width: 100%; height: auto; max-height: none; }

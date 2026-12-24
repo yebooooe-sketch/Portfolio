@@ -37,8 +37,8 @@
     "bg": "#3f9bd9",
     "fg": "#ffffff",
     "board": "#d7f7f6",
-    "line": "Posters for a limited collab and its pre-order close.",
-    "about": "Two posters for the Sweet After Tears × Silentum collab: the launch visual and a thank-you post announcing that pre-orders had closed.",
+    "line": "Posters and a teaser banner for a limited collab, from launch to Batch #2.",
+    "about": "Visuals for the Sweet After Tears × Silentum collab: the launch poster, a thank-you post announcing that pre-orders had closed, and a wide “Coming Soon” teaser for Batch #2.",
     "role": "Visual Designer",
     "year": "2024 – now",
     "platform": "Poster & social media",
@@ -55,6 +55,12 @@
         "title": "Pre-orders closed",
         "caption": "Thank-you post announcing that pre-orders had closed, set on a blue calendar with the closing date circled.",
         "alt": "Blue calendar poster announcing that pre-orders are officially closed"
+      },
+      {
+        "src": "/images/works/silentum-batch2-coming-soon.jpg",
+        "title": "Batch #2 coming soon",
+        "caption": "Wide teaser banner for Silentum Batch #2: gradient lettering over a warped blue grid, with an “uploading…” bar that hints at what’s next.",
+        "alt": "Coming Soon banner for SSSilentum Batch #2 with large gradient lettering, two sparkles and an uploading progress bar on a dark blue grid"
       }
     ],
     "links": [],
