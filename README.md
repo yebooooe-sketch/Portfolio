@@ -50,6 +50,7 @@ Pengaturan form CMS ada di `.pages.yml`.
 - Data dimuat dengan `fetch`, jadi situs harus dibuka lewat server (GitHub Pages atau `python3 -m http.server`), tidak bisa dengan klik ganda file HTML.
 - Avatar: SVG di fungsi `faceSVG()` pada `js/main.js`.
 - Warna latar: atur variabel di bagian atas `css/style.css`, yaitu `--sky-ink`, `--foot`, `--tint`, `--trail-a`, `--trail-b`, dan gradasi di `.card`. Saat ini temanya oranye hangat.
+- Favicon dan gambar pratinjau link (WhatsApp, LinkedIn, dll.) ada di `images/brand/`. Alamat situs untuk pratinjau link ditulis di tag `og:url` dan `og:image` pada setiap file HTML: ganti `https://yebooooe-sketch.github.io/Portfolio/` di sana kalau nanti memakai domain sendiri.
 
 ## Struktur
 
