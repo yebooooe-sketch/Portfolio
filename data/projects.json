@@ -148,6 +148,90 @@
     ]
   },
   {
+    "title": "KAI Safety Report × Elsey.Co Branding",
+    "slug": "kai-elsey",
+    "kind": "Graphic Design",
+    "hidden": false,
+    "short": "KAI × Elsey",
+    "letter": "KE",
+    "bg": "#2f2f8f",
+    "fg": "#ffffff",
+    "board": "#eceaf8",
+    "line": "An annual safety report for KAI and a brand kit for Elsey.Co.",
+    "about": "Two print and branding jobs. For KAI (PT Kereta Api Indonesia) I designed the Annual Safety Standard 2023 report: the cover, the content layout and the closing sheet. For Elsey.Co I made the logo and the brand pieces around it: a banner, product labels, ID cards, a sticker logo and a thank-you card.",
+    "role": "Graphic Designer",
+    "year": "2021 – 2023",
+    "platform": "Report, print & branding",
+    "images": [
+      {
+        "src": "/images/works/kai-safety-cover.jpg",
+        "title": "Annual Safety Standard 2023",
+        "caption": "Report cover for KAI’s safety directorate, with the table of contents on the front.",
+        "alt": "KAI Annual Safety Standard 2023 report cover with a locomotive photo and orange and navy panels"
+      },
+      {
+        "src": "/images/works/elsey-id-card.jpg",
+        "title": "ID card",
+        "caption": "Front and back of the Elsey Company ID card, with photo, name, role and a QR code.",
+        "alt": "Elsey Company ID card, front with photo and back with QR code, in yellow and black"
+      },
+      {
+        "src": "/images/works/kai-safety-digitalisasi.jpg",
+        "title": "Section: Digitalisasi Keselamatan",
+        "caption": "Section opener on digitalisation and safety improvement.",
+        "alt": "KAI report section page titled Digitalisasi dan Improvement Keselamatan with a circular photo collage"
+      },
+      {
+        "src": "/images/works/kai-safety-kalibrasi.jpg",
+        "title": "Section: Kalibrasi Alat Ukur",
+        "caption": "Section page for the calibration of measuring tools, facilities and infrastructure.",
+        "alt": "KAI report section page titled Kalibrasi Alat Ukur Sarana dan Prasarana on navy"
+      },
+      {
+        "src": "/images/works/kai-safety-pemeriksaan.jpg",
+        "title": "Section: Pemeriksaan Keselamatan",
+        "caption": "Section page for safety inspection, nonconformity evaluation and regulation alignment.",
+        "alt": "KAI report section page titled Pemeriksaan Keselamatan with a locomotive photo"
+      },
+      {
+        "src": "/images/works/elsey-logo.jpg",
+        "title": "Elsey.Co logo",
+        "caption": "Line-art cat logo with the wordmark set in the forehead.",
+        "alt": "Elsey.Co logo, a line drawing of a cat face with the brand name above the eyes"
+      },
+      {
+        "src": "/images/works/elsey-banner.jpg",
+        "title": "Elsotic Pets banner",
+        "caption": "Store banner for Elsey’s pet line: “All Your Pets Need Is Here”.",
+        "alt": "Elsotic Pets banner in orange with pet photos in circles"
+      },
+      {
+        "src": "/images/works/elsey-sticker.jpg",
+        "title": "Sticker logo",
+        "caption": "A bold, layered ELSEY logo for stickers and merchandise.",
+        "alt": "ELSEY logo in turquoise with orange and red outlines on black"
+      },
+      {
+        "src": "/images/works/elsey-label.jpg",
+        "title": "Product label",
+        "caption": "Repeating mirrored wordmark label in black and silver.",
+        "alt": "Long black label with the ELSEY.CO wordmark repeated and mirrored"
+      },
+      {
+        "src": "/images/works/elsey-thank-you.jpg",
+        "title": "Thank-you card",
+        "caption": "Order insert thanking customers for supporting a small business.",
+        "alt": "Thank-you card with a leaf border and a short note to customers"
+      }
+    ],
+    "links": [],
+    "did": [
+      "Report cover, content layout and closing sheet (KAI)",
+      "Logo design and brand identity (Elsey.Co)",
+      "Banner, labels, ID cards and greeting cards"
+    ]
+  },
+  {
     "title": "Zymuno Short-Form Videos",
     "slug": "zymuno-videos",
     "kind": "Video Editing",

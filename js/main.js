@@ -641,9 +641,9 @@
       </div></div>
       <div class="window" aria-label="More works"><div class="window__bar"><span class="chrome__lights" aria-hidden="true" style="position:absolute"><i></i><i></i><i></i></span>More works</div>
         <div class="window__frame">${others.map(workCard).join('')}</div></div>`;
-    // wide designs (banners) take a full row in the gallery
+    // never blow a small image up past ~1.2x its own size; wide designs (banners) size by width
     $$('.gallery img').forEach(i => {
-      const mark = () => { if (i.naturalWidth > i.naturalHeight * 1.2) i.closest('figure').classList.add('is-wide'); };
+      const mark = () => { const f = i.closest('figure'); f.style.setProperty('--nw', i.naturalWidth + 'px'); f.style.setProperty('--nh', i.naturalHeight + 'px'); if (i.naturalWidth > i.naturalHeight * 1.6) f.classList.add('is-wide'); };
       i.complete ? mark() : i.addEventListener('load', mark, { once: true });
     });
     // play a design's video in place of its cover image
