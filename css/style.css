@@ -298,6 +298,7 @@ a.pill--dark:hover svg { transform: translate(1px, -1px); }
 .stack li:nth-child(4) { margin-left: var(--split, 0px); }
 .stack .tool { display: grid; place-items: center; width: 45px; height: 44px; border-radius: 8px; background: var(--bg); color: var(--fg, #fff); font-size: 15px; font-weight: 500; transition: transform .35s var(--ease-spring); }
 .stack li:hover .tool { transform: translateY(-4px) scale(1.06); }
+.skills:last-child { padding-bottom: 420px; }
 .resume { display: flex; justify-content: center; padding: 24px 0 140px; }
 .resume .file { width: 128px; cursor: pointer; }
 .resume .file__label { color: var(--sky-ink); text-decoration: underline; text-underline-offset: 2px; }

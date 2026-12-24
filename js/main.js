@@ -443,9 +443,9 @@
         <section class="skills" aria-labelledby="skills-title"><h2 class="section-label" id="skills-title">My skills</h2>
           <ul class="stack">${S.skills.map(([n, s, bg, fg]) => `<li><span class="tool" style="--bg:${bg};--fg:${fg}" title="${esc(n)}" role="img" aria-label="${esc(n)}">${esc(s)}</span></li>`).join('')}</ul></section>
       </section>
-      <div class="resume"><a class="file" href="${esc(S.resume)}" target="_blank" rel="noopener">
+      ${S.resume ? `<div class="resume"><a class="file" href="${esc(S.resume)}" target="_blank" rel="noopener">
         <span class="file__icon"><svg class="doc-icon" viewBox="0 0 58 70" aria-hidden="true"><path d="M4 0h36l18 18v48a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z" fill="#fff"/><path d="M40 0v14a4 4 0 0 0 4 4h14Z" fill="#dfe6f2"/><rect x="8" y="44" width="30" height="14" rx="3" fill="#e5322d"/><text x="23" y="54.5" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" font-family="system-ui">PDF</text></svg></span>
-        <span class="file__label">View my resume</span></a></div>`;
+        <span class="file__label">View my resume</span></a></div>` : ''}`;
     initFaces();
     requestAnimationFrame(() => setTimeout(() => $('.about-hero__text').classList.add('is-in'), 150));
     const sb = $('.pill--scroll');
@@ -464,15 +464,15 @@
     scroller.addEventListener('scroll', onScroll, { passive: true });
     // resume: select on click, open on double-click (like a file)
     const rf = $('.resume .file');
-    rf.addEventListener('click', e => { if (!rf.classList.contains('is-selected')) { e.preventDefault(); rf.classList.add('is-selected'); } });
-    document.addEventListener('pointerdown', e => { if (!rf.contains(e.target)) rf.classList.remove('is-selected'); });
+    if (rf) rf.addEventListener('click', e => { if (!rf.classList.contains('is-selected')) { e.preventDefault(); rf.classList.add('is-selected'); } });
+    if (rf) document.addEventListener('pointerdown', e => { if (!rf.contains(e.target)) rf.classList.remove('is-selected'); });
   }
 
   /* ==========================================================================
      WORKS
      ========================================================================== */
   if (PAGE === 'works') {
-    $('main').innerHTML = `<h1 class="page-intro reveal">Built on clarity. <span>Obsessed with effortless interaction.</span></h1>
+    $('main').innerHTML = `<h1 class="page-intro reveal">${esc((S.worksIntro || [])[0] || '')} <span>${esc((S.worksIntro || [])[1] || '')}</span></h1>
       <div class="works-grid">${S.projects.map(workCard).join('')}</div>`;
   }
 
