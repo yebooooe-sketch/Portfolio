@@ -148,32 +148,26 @@
     ]
   },
   {
-    "title": "KAI Safety Report × Elsey.Co Branding",
-    "slug": "kai-elsey",
+    "title": "KAI Annual Safety Standard 2023",
+    "slug": "kai-safety-report",
     "kind": "Graphic Design",
     "hidden": false,
-    "short": "KAI × Elsey",
-    "letter": "KE",
+    "short": "KAI",
+    "letter": "KAI",
     "bg": "#2f2f8f",
     "fg": "#ffffff",
     "board": "#eceaf8",
-    "line": "An annual safety report for KAI and a brand kit for Elsey.Co.",
-    "about": "Two print and branding jobs. For KAI (PT Kereta Api Indonesia) I designed the Annual Safety Standard 2023 report: the cover, the content layout and the closing sheet. For Elsey.Co I made the logo and the brand pieces around it: a banner, product labels, ID cards, a sticker logo and a thank-you card.",
+    "line": "Cover, content layout and closing sheet for KAI’s annual safety report.",
+    "about": "The Annual Safety Standard 2023 report for KAI (PT Kereta Api Indonesia). I designed the cover, the content layout and the closing sheet, with section openers for digitalisation, calibration and safety inspection.",
     "role": "Graphic Designer",
-    "year": "2021 – 2023",
-    "platform": "Report, print & branding",
+    "year": "2023",
+    "platform": "Annual report",
     "images": [
       {
         "src": "/images/works/kai-safety-cover.jpg",
         "title": "Annual Safety Standard 2023",
         "caption": "Report cover for KAI’s safety directorate, with the table of contents on the front.",
         "alt": "KAI Annual Safety Standard 2023 report cover with a locomotive photo and orange and navy panels"
-      },
-      {
-        "src": "/images/works/elsey-id-card.jpg",
-        "title": "ID card",
-        "caption": "Front and back of the Elsey Company ID card, with photo, name, role and a QR code.",
-        "alt": "Elsey Company ID card, front with photo and back with QR code, in yellow and black"
       },
       {
         "src": "/images/works/kai-safety-digitalisasi.jpg",
@@ -192,12 +186,42 @@
         "title": "Section: Pemeriksaan Keselamatan",
         "caption": "Section page for safety inspection, nonconformity evaluation and regulation alignment.",
         "alt": "KAI report section page titled Pemeriksaan Keselamatan with a locomotive photo"
-      },
+      }
+    ],
+    "links": [],
+    "did": [
+      "Report cover",
+      "Layout of content and section openers",
+      "Closing sheet"
+    ]
+  },
+  {
+    "title": "Elsey.Co Brand Identity",
+    "slug": "elsey-co",
+    "kind": "Graphic Design",
+    "hidden": false,
+    "short": "Elsey.Co",
+    "letter": "E",
+    "bg": "#e8a33a",
+    "fg": "#1a1a1a",
+    "board": "#fbf1df",
+    "line": "Logo, banner, labels, ID cards and greeting cards for Elsey.Co.",
+    "about": "Brand work for Elsey.Co as Product Designer: a line-art cat logo and the pieces built around it, from a store banner for the Elsotic Pets line to product labels, ID cards, a sticker logo and a thank-you card for orders.",
+    "role": "Product Designer",
+    "year": "2021 – 2022",
+    "platform": "Branding & print",
+    "images": [
       {
         "src": "/images/works/elsey-logo.jpg",
         "title": "Elsey.Co logo",
         "caption": "Line-art cat logo with the wordmark set in the forehead.",
         "alt": "Elsey.Co logo, a line drawing of a cat face with the brand name above the eyes"
+      },
+      {
+        "src": "/images/works/elsey-id-card.jpg",
+        "title": "ID card",
+        "caption": "Front and back of the Elsey Company ID card, with photo, name, role and a QR code.",
+        "alt": "Elsey Company ID card, front with photo and back with QR code, in yellow and black"
       },
       {
         "src": "/images/works/elsey-banner.jpg",
@@ -226,9 +250,9 @@
     ],
     "links": [],
     "did": [
-      "Report cover, content layout and closing sheet (KAI)",
-      "Logo design and brand identity (Elsey.Co)",
-      "Banner, labels, ID cards and greeting cards"
+      "Logo design",
+      "Banner and product labels",
+      "ID cards and greeting cards"
     ]
   },
   {
