@@ -339,21 +339,26 @@
     const scale = () => parseFloat(origin.style.getPropertyValue('--s')) || 1;
 
     // scatter layouts (top-left of each icon relative to the hero centre)
+    // desktop layouts hold 8 icons; phones use 3+3 rows up to 6 icons, 4+4 rows up to 8
     const LAYOUTS = {
-      d: [[[-300, 180], [250, -60], [350, -280], [-440, -20], [290, 190], [-450, -280]],
-          [[-410, -230], [200, -290], [370, -110], [280, 190], [-310, -10], [-440, 200]],
-          [[-320, 150], [-270, -260], [330, -30], [270, -300], [-450, -90], [270, 210]]],
+      d: [[[-300, 180], [250, -60], [350, -280], [-440, -20], [290, 190], [-450, -280], [-200, -250], [120, -300]],
+          [[-410, -230], [200, -290], [370, -110], [280, 190], [-310, -10], [-440, 200], [-170, -300], [400, 40]],
+          [[-320, 150], [-270, -260], [330, -30], [270, -300], [-450, -90], [270, 210], [-20, -320], [-470, 160]]],
       m: [[[-150, -330], [-25, -300], [105, -345], [-150, 225], [-20, 255], [105, 215]],
           [[100, -340], [-28, -301], [103, 215], [-26, 240], [-154, 262], [-157, -340]]],
+      m8: [[[-160, -330], [-160, 225], [-75, -292], [-75, 262], [10, -335], [10, 220], [95, -295], [95, 258]],
+           [[95, -335], [95, 222], [10, -295], [10, 260], [-75, -338], [-75, 218], [-160, -298], [-160, 256]]],
     };
     const pick = (k) => { const list = LAYOUTS[k]; let i = Math.floor(Math.random() * list.length); if (store.get('lay' + k) == i) i = (i + 1) % list.length; store.set('lay' + k, i); return list[i]; };
     const logos = $$('.logos .file');
+    // more icons than a layout has slots: spread the rest on a wide ring around the avatar
+    const ring = (i, rx, ry) => { const a = i * 2.39996 + .6; return [Math.cos(a) * rx - 35, Math.sin(a) * ry - 46]; };
     const place = () => {
       const sc = scale(), SW = stage.clientWidth / sc, SH = stage.clientHeight / sc;
       const ex = clamp((SW - 80) / 900, 1, 1.6), ey = clamp((SH - 40) / 620, 1, 1.25);
-      const desk = pick('d').map(([x, y]) => [(x + 35) * ex - 35, (y + 46) * ey - 46]), mob = pick('m');
+      const desk = pick('d').map(([x, y]) => [(x + 35) * ex - 35, (y + 46) * ey - 46]), mob = pick(logos.length > 6 ? 'm8' : 'm');
       logos.forEach((l, i) => {
-        const [x, y] = desk[i], [mx, my] = mob[i];
+        const [x, y] = desk[i] || ring(i, 520 * ex, 300 * ey), [mx, my] = mob[i] || ring(i, 150, 300);
         l.style.setProperty('--x', x + 'px'); l.style.setProperty('--y', y + 'px');
         l.style.setProperty('--mx', mx + 'px'); l.style.setProperty('--my', my + 'px');
         const [fx, fy] = isMobile() ? [-mx - 26, -my - 26] : [-x - 35, -y - 35];
