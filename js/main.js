@@ -9,7 +9,7 @@
   const ROOT = document.body.dataset.root || '';
   const SPA = document.body.dataset.page === 'auto';
   const hashName = () => decodeURIComponent(location.hash.slice(1));
-  const PAGE = SPA ? (/^work-/.test(hashName()) ? 'project' : ['about', 'works', 'contact'].includes(hashName()) ? hashName() : 'home') : document.body.dataset.page;
+  const PAGE = SPA ? (/^work-/.test(hashName()) ? 'project' : /^works\//.test(hashName()) ? 'works' : ['about', 'works', 'contact'].includes(hashName()) ? hashName() : 'home') : document.body.dataset.page;
   if (SPA) document.body.dataset.page = PAGE;
   const pageHref = (k, file) => SPA ? (k === 'home' ? '#home' : '#' + k) : ROOT + file;
   const store = { get: k => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} } };
@@ -224,7 +224,7 @@
     setTimeout(() => { location.href = url.href; }, reduceMotion ? 0 : 280);
   });
   function go(h) {
-    const k = h.slice(1).replace(/^work-.*/, 'works').replace(/^$/, 'home');
+    const k = h.slice(1).replace(/^works?[-/].*/, 'works').replace(/^$/, 'home');
     const dir = Math.sign(navIndex(k) - navIndex(curNav));
     document.body.style.setProperty('--leave', dir < 0 ? '24px' : dir > 0 ? '-24px' : '0px');
     document.body.classList.add('is-leaving');
@@ -284,6 +284,11 @@
   const projectHref = p => SPA ? `#work-${p.slug}` : `${ROOT}works/project.html?p=${encodeURIComponent(p.slug)}`;
   const open = f => SPA ? go(f.getAttribute('href')) : (location.href = f.href);
   const workCard = (p, i) => `<a class="work reveal" style="--i:${i}" href="${projectHref(p)}"><div class="work__img">${art(p)}<span class="work__arrow" aria-hidden="true">${ICON_ARROW}</span></div><div class="work__title"><span>${esc(p.title)}</span><span>${esc(p.kind)}</span></div></a>`;
+  /* Works page card: title, one-line description and how many designs it holds */
+  const designs = n => `${n} design${n === 1 ? '' : 's'}`;
+  const catCard = (p, i) => `<a class="work reveal" style="--i:${i}" href="${projectHref(p)}"><div class="work__img">${art(p)}<span class="work__arrow" aria-hidden="true">${ICON_ARROW}</span></div><div class="work__title"><span>${esc(p.title)}</span>${p.line ? `<span class="work__line">${esc(p.line)}</span>` : ''}<span class="work__count">${designs((p.images || []).length || 1)}</span></div></a>`;
+  const catOf = p => (S.categories || []).find(c => c.name === p.kind);
+  const catHref = c => SPA ? `#works/${c.slug}` : `${ROOT}works.html#${c.slug}`;
 
   /* ==========================================================================
      HOME
@@ -494,8 +499,27 @@
      WORKS
      ========================================================================== */
   if (PAGE === 'works') {
+    const cats = S.categories || [];
+    const count = c => c.projects.reduce((n, p) => n + ((p.images || []).length || 1), 0);
     $('main').innerHTML = `<h1 class="page-intro reveal">${esc((S.worksIntro || [])[0] || '')} <span>${esc((S.worksIntro || [])[1] || '')}</span></h1>
-      <div class="works-grid">${S.projects.map(workCard).join('')}</div>`;
+      <nav class="cat-nav reveal" style="--rd:.08s" aria-label="Categories">${cats.map(c => `<a class="cat-chip" href="${catHref(c)}" data-cat="${esc(c.slug)}"><span class="appicon" style="--bg:${esc(c.bg)};--fg:${esc(c.fg)}">${esc(c.letter)}</span>${esc(c.name)}<small>${count(c)}</small></a>`).join('')}</nav>
+      ${cats.map(c => `<section class="cat" id="${esc(c.slug)}" aria-labelledby="cat-${esc(c.slug)}">
+        <header class="cat__head reveal">
+          <div class="cat__name"><span class="appicon" style="--bg:${esc(c.bg)};--fg:${esc(c.fg)}">${esc(c.letter)}</span>
+            <div><h2 id="cat-${esc(c.slug)}">${esc(c.name)}</h2><p>${c.projects.length} project${c.projects.length === 1 ? '' : 's'} · ${designs(count(c))}</p></div></div>
+          ${c.description ? `<p class="cat__desc">${esc(c.description)}</p>` : ''}
+        </header>
+        <div class="works-grid">${c.projects.map(catCard).join('')}</div>
+      </section>`).join('')}`;
+    const scroller = $('.scroller');
+    const toCat = (slug, smooth) => { const el = document.getElementById(slug); if (el) scroller.scrollTo({ top: el.offsetTop - 96, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' }); };
+    // chips scroll within the page instead of navigating
+    $$('.cat-chip').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation(); toCat(a.dataset.cat, true);
+      if (!SPA) history.replaceState(null, '', '#' + a.dataset.cat);
+    }));
+    const start = SPA ? hashName().replace(/^works\/?/, '') : decodeURIComponent(location.hash.slice(1));
+    if (start) setTimeout(() => toCat(start, false), 60);
   }
 
   /* ==========================================================================
@@ -566,7 +590,7 @@
     const fav = `<span class="fav" style="--bg:${p.bg === '#fff' ? '#222' : p.bg}">${esc(p.letter[0])}</span>`;
     const others = [1, 2, 3].map(k => S.projects[(i + k) % S.projects.length]);
     const meta = [['Category', p.kind], ['Role', p.role], ['Year', p.year], ['Platform', p.platform], ['Tools', p.tools]].filter(m => m[1]);
-    $('main').innerHTML = `<div class="project-head reveal"><h1>${esc(p.title)}</h1><span class="pill">${esc(p.kind)}</span></div>
+    $('main').innerHTML = `<div class="project-head reveal"><h1>${esc(p.title)}</h1>${catOf(p) ? `<a class="pill" href="${catHref(catOf(p))}">${esc(p.kind)}</a>` : `<span class="pill">${esc(p.kind)}</span>`}</div>
       <div class="browser-track reveal" style="--rd:.1s"><div class="browser">
         <div class="chrome">
           <div class="chrome__tabs" role="tablist"><span class="chrome__lights" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -585,7 +609,7 @@
             <ul class="meta">${meta.map(([k, v]) => `<li><span>${k}:</span>${esc(v)}</li>`).join('')}</ul>
             ${(p.links || []).length ? `<div class="watch">${p.links.map(l => `<a class="pill pill--dark" href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${roll(l.label)}${ICON_OUT}</a>`).join('')}</div>` : ''}</section>
           <section id="gallery"><span class="tag"><small>2</small>Gallery</span>
-            <div class="gallery" style="--board:${esc(p.board || '#eef2f8')}">${imgs(p, 12) || art(p, 'full')}</div></section>
+            <div class="gallery" style="--board:${esc(p.board || '#eef2f8')}">${(p.images || []).length ? p.images.map(m => `<figure><img src="${ROOT}${esc(m.src)}" alt="${esc(m.alt || '')}" loading="lazy" decoding="async">${m.title || m.caption ? `<figcaption>${m.title ? `<b>${esc(m.title)}</b>` : ''}${m.caption ? `<span>${esc(m.caption)}</span>` : ''}</figcaption>` : ''}</figure>`).join('') : art(p, 'full')}</div></section>
           <section id="process"><span class="tag"><small>3</small>What I did</span>
             <div class="doc__row"><div class="doc__title"><h3>My part</h3></div><div class="doc__copy"><ul class="did">${(p.did || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></div></section>
         </article></div>

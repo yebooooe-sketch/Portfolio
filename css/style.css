@@ -545,3 +545,43 @@ body.is-leaving .scroller main { opacity: 0; transform: translateX(var(--leave, 
 /* project links (e.g. "Watch on Shopee") from data/projects.json */
 .watch { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .load-error { max-width: 520px; margin: 30vh auto 0; padding: 0 24px; text-align: center; color: #44608a; }
+
+/* ==========================================================================
+   Works grouped by category
+   ========================================================================== */
+.cat-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 28px auto 0; padding: 0 var(--pad); }
+.cat-chip { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px 0 5px; border-radius: 10px; background: rgba(255, 255, 255, .8); font-size: 14px; transition: background .2s, transform .3s var(--ease-out); }
+.cat-chip:hover { background: #fff; transform: translateY(-1px); }
+.cat-chip .appicon { --ic: 28px; }
+.cat-chip small { font-size: 12px; color: var(--ink-40); }
+.cat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; margin: 72px var(--pad) 0; padding-top: 22px; border-top: 1px solid rgba(0, 0, 0, .1); }
+.cat:last-of-type { margin-bottom: 120px; }
+.cat__head { position: sticky; top: 110px; align-self: start; display: flex; flex-direction: column; gap: 18px; padding-right: 32px; }
+.cat__name { display: flex; align-items: center; gap: 14px; }
+.cat__name .appicon { --ic: 48px; flex: none; }
+.cat__name h2 { font-size: 24px; font-weight: 500; line-height: 1.1; letter-spacing: -.01em; }
+.cat__name p { margin-top: 4px; font-size: 14px; color: var(--ink-50); }
+.cat__desc { max-width: 420px; font-size: 16px; line-height: 1.45; color: rgba(0, 0, 0, .72); }
+.cat .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+.work__line { color: rgba(0, 0, 0, .62); font-size: 14px; line-height: 1.35; }
+.work .work__title span.work__count { opacity: 1; font-size: 12px; color: var(--ink-40); }
+.work__title span.work__line { opacity: 1; }
+
+/* project gallery: each design with its own title and caption */
+.gallery figure { display: flex; flex-direction: column; gap: 14px; margin: 0; max-width: 100%; }
+.gallery figcaption { display: flex; flex-direction: column; gap: 4px; width: 0; min-width: 100%; font-size: 14px; line-height: 1.4; color: rgba(0, 0, 0, .62); }
+.gallery figcaption b { font-weight: 500; font-size: 16px; color: var(--ink); }
+
+@media (max-width: 1100px) {
+  .cat { grid-template-columns: 1fr; gap: 22px; }
+  .cat__head { position: static; padding-right: 0; }
+  .cat__desc { max-width: 620px; }
+}
+@media (max-width: 760px) {
+  .cat-nav { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .cat-chip { flex: none; }
+  .cat { margin-top: 56px; }
+  .cat .works-grid { grid-template-columns: 1fr; }
+  .gallery figure { width: 100%; }
+  .gallery figcaption { width: auto; min-width: 0; }
+}

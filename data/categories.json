@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "social-media",
+    "name": "Social Media",
+    "letter": "#",
+    "bg": "#e8673a",
+    "fg": "#ffffff",
+    "description": "Feed posts for brand accounts: promos, campaign moments and seasonal greetings. I take each one from the idea and caption to the final visual, in the brand’s style."
+  },
+  {
+    "slug": "graphic-design",
+    "name": "Graphic Design",
+    "letter": "G",
+    "bg": "#3f9bd9",
+    "fg": "#ffffff",
+    "description": "Posters, menus and campaign visuals, with care for layout, typography and photo treatment, for print and for screens."
+  },
+  {
+    "slug": "video-editing",
+    "name": "Video Editing",
+    "letter": "▶",
+    "bg": "#1a5632",
+    "fg": "#dff7e4",
+    "description": "Vertical short-form videos (9:16) for marketplace and social feeds. I edit the hook, pacing, text overlays and subtitles so the message lands in the first seconds."
+  }
+]

@@ -4,6 +4,7 @@
    or by hand:
      data/site.json      profile, links, about text, experience, skills
      data/projects.json  the works, in display order
+     data/categories.json  the sections on the Works page (Social Media, ...)
    This file reads them and hands them to js/main.js as window.SITE.
    Note: the JSON is fetched, so open the site through a web server
    (GitHub Pages, or `python3 -m http.server`), not by double-clicking the file.
@@ -21,7 +22,7 @@
   const local = p => str(p).replace(/^\/+/, '');
   const href = u => /^([a-z][a-z0-9+.-]*:|#)/i.test(str(u)) ? str(u) : local(u) && ROOT + local(u);
 
-  window.SITE_READY = Promise.all([get('site.json'), get('projects.json')]).then(([site, projects]) => {
+  window.SITE_READY = Promise.all([get('site.json'), get('projects.json'), get('categories.json').catch(() => [])]).then(([site, projects, categories]) => {
     const exp = arr(site.experience).filter(e => str(e.title));
     const row = e => [str(e.title), str(e.place)];
     const S = Object.assign({}, site, {
@@ -37,11 +38,22 @@
         short: str(p.short) || str(p.title),
         letter: str(p.letter) || str(p.title).charAt(0),
         bg: p.bg || '#3f9bd9', fg: p.fg || '#fff',
-        images: arr(p.images).filter(m => m && str(m.src)).map(m => ({ src: local(m.src), alt: str(m.alt) })),
+        images: arr(p.images).filter(m => m && str(m.src)).map(m => ({ src: local(m.src), alt: str(m.alt), title: str(m.title), caption: str(m.caption) })),
         links: arr(p.links).filter(l => l && str(l.url)).map(l => ({ label: str(l.label) || 'Watch', href: href(l.url) })),
         did: arr(p.did).map(str).filter(Boolean),
       })),
     });
+    // Categories: the ones defined in categories.json, in that order, plus any
+    // project category that is missing there; empty categories are left out.
+    const slugify = t => str(t).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const cats = arr(categories).filter(c => str(c.name)).map(c => Object.assign({}, c, { name: str(c.name), slug: str(c.slug) || slugify(c.name), description: str(c.description) }));
+    S.projects.forEach(p => {
+      if (str(p.kind) && !cats.some(c => c.name === str(p.kind))) cats.push({ name: str(p.kind), slug: slugify(p.kind), description: '', bg: p.bg, fg: p.fg, board: p.board, letter: p.letter });
+    });
+    S.categories = cats.map(c => Object.assign(c, {
+      letter: str(c.letter) || c.name.charAt(0), bg: c.bg || '#3f9bd9', fg: c.fg || '#fff',
+      projects: S.projects.filter(p => str(p.kind) === c.name),
+    })).filter(c => c.projects.length);
     window.SITE = S;
     return S;
   });

@@ -16,17 +16,22 @@ Isi situs disimpan di dua file data:
 
 - **`data/projects.json`**: daftar proyek, urutannya sama dengan urutan tampil.
 - **`data/site.json`**: nama, peran, kota, email, link footer, teks About, pengalaman, dan tools.
+- **`data/categories.json`**: kategori di halaman Works (Social Media, Graphic Design, Video Editing), beserta deskripsi dan warna ikonnya.
 
 Cara termudah mengeditnya adalah lewat **Pages CMS**, dashboard berupa form tanpa perlu menyentuh kode:
 
 1. Buka https://app.pagescms.org dan masuk dengan akun GitHub.
 2. Pasang (install) GitHub App Pages CMS di akun pemilik repo ini, lalu buka repo `Portfolio`.
-3. Di sidebar ada menu **Projects**, **Profile**, **Work images**, dan **Files (CV)**.
+3. Di sidebar ada menu **Projects**, **Categories**, **Profile**, **Work images**, dan **Files (CV)**.
 4. Edit lalu tekan **Save**. Pages CMS membuat commit ke repo ini, dan GitHub Pages memperbarui situs dalam 1–2 menit.
 
 Pengaturan form CMS ada di `.pages.yml`.
 
 **Menambah proyek:** buka Projects → Add item. Isi judul, slug (huruf kecil dan `-`), kategori, lalu upload gambar di bagian Images (gambar pertama menjadi cover). Link video Shopee, Instagram, atau TikTok diisi di **Video / external links**, dan akan muncul sebagai tombol di halaman proyek. Centang **Hide from the site** untuk menyembunyikan proyek tanpa menghapusnya.
+
+**Judul dan keterangan per desain:** setiap gambar di bagian Images punya kolom **Design title** dan **Design description**. Keduanya tampil di bawah gambar di galeri halaman proyek.
+
+**Kategori:** halaman Works dikelompokkan per kategori. Deskripsi tiap kategori diedit di menu **Categories**. Nama kategori harus sama persis dengan pilihan **Category** di proyek.
 
 **Catatan:**
 - Gambar sebaiknya JPG atau WebP, sekitar 1600 px di sisi panjang, dengan ukuran di bawah 2 MB.

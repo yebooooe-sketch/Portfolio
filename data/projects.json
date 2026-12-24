@@ -17,6 +17,8 @@
     "images": [
       {
         "src": "/images/works/zymuno-kartini.jpg",
+        "title": "Kartini Days Flash Sale",
+        "caption": "Feed post for Kartini Day: the products framed beside a Kartini portrait, with the discount and free-shipping offer up front.",
         "alt": "Kartini Days flash sale poster with Zymuno products beside a Kartini portrait in a gold frame"
       }
     ],
@@ -44,10 +46,14 @@
     "images": [
       {
         "src": "/images/works/sat-poster.jpg",
+        "title": "Collab launch poster",
+        "caption": "Main visual for the Sweet After Tears × Silentum collab, with bold yellow type over the group photo.",
         "alt": "Sweet After Tears poster with three people sitting under large yellow headline text"
       },
       {
         "src": "/images/works/sat-preorder-closed.jpg",
+        "title": "Pre-orders closed",
+        "caption": "Thank-you post announcing that pre-orders had closed, set on a blue calendar with the closing date circled.",
         "alt": "Blue calendar poster announcing that pre-orders are officially closed"
       }
     ],
@@ -75,10 +81,14 @@
     "images": [
       {
         "src": "/images/works/video-gak-sadar.jpg",
+        "title": "“Banyak yang gak sadar”",
+        "caption": "Product-fact video that opens on a curiosity hook before it explains the benefit.",
         "alt": "Video cover reading Banyak yang gak sadar with a presenter pointing up"
       },
       {
         "src": "/images/works/video-cara-checkout.jpg",
+        "title": "How to check out",
+        "caption": "A step-by-step guide to ordering Zymuno, with on-screen text for each step.",
         "alt": "Video cover reading Cara checkout Zymuno with a presenter in a thinking pose"
       }
     ],
@@ -106,10 +116,14 @@
     "images": [
       {
         "src": "/images/works/zymuno-takjil.jpg",
+        "title": "Takjil Favorit",
+        "caption": "Ramadhan engagement post that asks followers to vote for their favourite takjil in the comments.",
         "alt": "Ramadhan post Takjil Favorit Sobat Zymuno showing onde-onde, es campur and risoles"
       },
       {
         "src": "/images/works/zymuno-paskah.jpg",
+        "title": "Happy Easter",
+        "caption": "Easter greeting with eggs in a nest and warm candlelight.",
         "alt": "Easter greeting poster with eggs in a nest and candlelight"
       }
     ],
@@ -137,6 +151,8 @@
     "images": [
       {
         "src": "/images/works/teras-sore-matcha.jpg",
+        "title": "Matcha series menu",
+        "caption": "Six drinks shown as cut-out glasses, each with a hand-lettered label and its own colour.",
         "alt": "Teras Sore matcha series menu with six drinks such as matcha latte, hojicha latte and strawberry milk"
       }
     ],
@@ -164,6 +180,8 @@
     "images": [
       {
         "src": "/images/works/video-paket-bundling.jpg",
+        "title": "Paket Bundling",
+        "caption": "Promo video announcing Zymuno Fit bundle packages, with the presenter on a bold orange branded background.",
         "alt": "Video cover reading Paket Bundling with a presenter pointing up on an orange background"
       }
     ],

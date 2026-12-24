@@ -38,6 +38,7 @@ content:
         label: Category
         type: select
         required: true
+        description: The section on the Works page. To add a new category, add it under **Categories** and in this list (in `.pages.yml`).
         options:
           values: [Social Media, Graphic Design, Video Editing]
       - name: hidden
@@ -104,6 +105,14 @@ content:
             required: true
             options:
               media: works
+          - name: title
+            label: Design title
+            type: string
+            description: Shown under the image in the gallery, e.g. `Takjil Favorit`.
+          - name: caption
+            label: Design description
+            type: text
+            description: One or two sentences about this design.
           - name: alt
             label: Description (for screen readers)
             type: string
@@ -129,6 +138,36 @@ content:
         label: What I did
         type: string
         list: true
+
+  - name: categories
+    label: Categories
+    type: file
+    path: data/categories.json
+    list: true
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+        description: Must match the Category chosen on each project exactly, e.g. `Social Media`.
+      - name: slug
+        label: Slug (URL)
+        type: string
+        pattern: "^[a-z0-9-]*$"
+        description: "Used in links such as `works.html#social-media`. Lowercase letters, numbers and `-`."
+      - name: description
+        label: Description
+        type: text
+        description: Shown beside the category's projects on the Works page.
+      - name: letter
+        label: Icon symbol
+        type: string
+      - name: bg
+        label: Icon colour
+        type: color
+      - name: fg
+        label: Icon symbol colour
+        type: color
 
   - name: site
     label: Profile
