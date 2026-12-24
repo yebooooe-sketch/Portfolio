@@ -1,5 +1,5 @@
-/* Portfolio replica — interactions (no dependencies). Content comes from js/config.js */
-(() => {
+/* Portfolio replica — interactions (no dependencies). Content comes from data/*.json via js/config.js */
+(window.SITE_READY || Promise.resolve(window.SITE)).then(() => {
   const S = window.SITE;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -582,7 +582,8 @@
           <section id="overview"><span class="tag"><small>1</small>Overview</span>
             <div class="doc__title"><h2>${esc(p.line)}</h2></div>
             ${p.about ? `<p>${esc(p.about)}</p>` : ''}
-            <ul class="meta">${meta.map(([k, v]) => `<li><span>${k}:</span>${esc(v)}</li>`).join('')}</ul></section>
+            <ul class="meta">${meta.map(([k, v]) => `<li><span>${k}:</span>${esc(v)}</li>`).join('')}</ul>
+            ${(p.links || []).length ? `<div class="watch">${p.links.map(l => `<a class="pill pill--dark" href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${roll(l.label)}${ICON_OUT}</a>`).join('')}</div>` : ''}</section>
           <section id="gallery"><span class="tag"><small>2</small>Gallery</span>
             <div class="gallery" style="--board:${esc(p.board || '#eef2f8')}">${imgs(p, 12) || art(p, 'full')}</div></section>
           <section id="process"><span class="tag"><small>3</small>What I did</span>
@@ -601,4 +602,8 @@
       setActive(cur);
     }, { passive: true });
   }
-})();
+}).catch(err => {
+  console.error(err);
+  const m = document.querySelector('main');
+  if (m) m.innerHTML = '<p class="load-error">Content could not be loaded. Open the site through a web server (for example GitHub Pages), not as a local file.</p>';
+});

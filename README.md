@@ -10,15 +10,30 @@ python3 -m http.server 8000
 # buka http://localhost:8000
 ```
 
-## Mengganti konten
+## Mengganti konten (Pages CMS)
 
-Semua isi pribadi ada di **`js/config.js`**: nama, logo, peran, kota, zona waktu jam, email, link footer,
-teks About, pengalaman, skill, dan 6 proyek.
+Isi situs disimpan di dua file data:
 
-- Gambar proyek: taruh file di `images/works/`, lalu daftarkan di `images: [{ src, alt }]` pada proyeknya. `board` adalah warna latar kartu, `did` adalah daftar "What I did" di halaman studi kasus.
-- Form kontak: isi `formEndpoint` (mis. URL Formspree) agar pesan benar-benar terkirim; kalau kosong, pesan hanya disimulasikan.
-- Avatar: SVG di fungsi `faceSVG()` pada `js/main.js` (bagian dengan class `iris` adalah pupil yang mengikuti kursor).
-- Font: Inter Tight dari Google Fonts (`--font` di `css/style.css`).
+- **`data/projects.json`**: daftar proyek, urutannya sama dengan urutan tampil.
+- **`data/site.json`**: nama, peran, kota, email, link footer, teks About, pengalaman, dan tools.
+
+Cara termudah mengeditnya adalah lewat **Pages CMS**, dashboard berupa form tanpa perlu menyentuh kode:
+
+1. Buka https://app.pagescms.org dan masuk dengan akun GitHub.
+2. Pasang (install) GitHub App Pages CMS di akun pemilik repo ini, lalu buka repo `Portfolio`.
+3. Di sidebar ada menu **Projects**, **Profile**, **Work images**, dan **Files (CV)**.
+4. Edit lalu tekan **Save**. Pages CMS membuat commit ke repo ini, dan GitHub Pages memperbarui situs dalam 1–2 menit.
+
+Pengaturan form CMS ada di `.pages.yml`.
+
+**Menambah proyek:** buka Projects → Add item. Isi judul, slug (huruf kecil dan `-`), kategori, lalu upload gambar di bagian Images (gambar pertama menjadi cover). Link video Shopee, Instagram, atau TikTok diisi di **Video / external links**, dan akan muncul sebagai tombol di halaman proyek. Centang **Hide from the site** untuk menyembunyikan proyek tanpa menghapusnya.
+
+**Catatan:**
+- Gambar sebaiknya JPG atau WebP, sekitar 1600 px di sisi panjang, dengan ukuran di bawah 2 MB.
+- Repo ini publik. Jangan mengunggah CV yang berisi nomor HP.
+- Form kontak: isi **Contact form endpoint** (misalnya URL Formspree) supaya pesan benar-benar terkirim. Kalau kosong, pesan hanya disimulasikan.
+- Data dimuat dengan `fetch`, jadi situs harus dibuka lewat server (GitHub Pages atau `python3 -m http.server`), tidak bisa dengan klik ganda file HTML.
+- Avatar: SVG di fungsi `faceSVG()` pada `js/main.js`.
 
 ## Struktur
 
@@ -28,7 +43,10 @@ about.html          About: kepala sticky, pengalaman, skill, resume
 works.html          Grid proyek
 contact.html        Thread ala iMessage
 works/project.html  Studi kasus di jendela browser (?p=slug)
+data/site.json      ← profil (diedit lewat Pages CMS)
+data/projects.json  ← proyek (diedit lewat Pages CMS)
+.pages.yml          Pengaturan form Pages CMS
 css/style.css
-js/config.js        ← edit ini
+js/config.js        Pemuat data (membaca data/*.json)
 js/main.js
 ```

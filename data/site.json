@@ -1,0 +1,117 @@
+{
+  "name": "Fahmi Puarada",
+  "firstName": "Fahmi",
+  "logo": "fh.p",
+  "role": "Social Media Officer",
+  "city": "Purwokerto, ID",
+  "cityLong": "Purwokerto, Indonesia",
+  "timezone": "Asia/Jakarta",
+  "status": "Open to new roles",
+  "email": "puarada.fahmi@gmail.com",
+  "resume": "",
+  "formEndpoint": "",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/mohammad-fahmi-fauzi-puarada-8642b5283"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:puarada.fahmi@gmail.com"
+    }
+  ],
+  "worksIntro": [
+    "Ideas into stories.",
+    "Stories into content people watch."
+  ],
+  "aboutText": "Hello, my name is Fahmi. I’m a Social Media Officer and Video Editor at Ethos Kreatif Indonesia, based in Purwokerto, ID. A Sociology graduate who plans, scripts and edits content that connects with people.",
+  "homeBubbles": [
+    "hi there!",
+    "that tickles :)",
+    "click an icon!",
+    "welcome!",
+    "hehe",
+    "nice to meet you"
+  ],
+  "experience": [
+    {
+      "title": "Video Editor (2026 ~)",
+      "place": "@ Ethos Kreatif Indonesia",
+      "column": "left"
+    },
+    {
+      "title": "Product Designer (2021 - 2022)",
+      "place": "@ Elsey.Co",
+      "column": "left"
+    },
+    {
+      "title": "Equipment Coordinator (2019)",
+      "place": "@ Banyumas Volleyball Championship",
+      "column": "left"
+    },
+    {
+      "title": "Sociology, S1 (2016 - 2023)",
+      "place": "@ Universitas Jenderal Soedirman",
+      "column": "left"
+    },
+    {
+      "title": "Social Media Officer (2024 - 2026)",
+      "place": "@ Ethos Kreatif Indonesia",
+      "column": "right"
+    },
+    {
+      "title": "Internship (2019)",
+      "place": "@ Dinas Sosial Kab. Ciamis",
+      "column": "right"
+    },
+    {
+      "title": "Training & Development Staff (2018)",
+      "place": "@ Unsoed Volleyball Unit",
+      "column": "right"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Microsoft Office",
+      "short": "Of",
+      "bg": "#d83b01",
+      "fg": "#ffffff"
+    },
+    {
+      "name": "Google Workspace",
+      "short": "G",
+      "bg": "#ffffff",
+      "fg": "#4285f4"
+    },
+    {
+      "name": "CorelDRAW",
+      "short": "Cd",
+      "bg": "#1a1a1a",
+      "fg": "#7dc242"
+    },
+    {
+      "name": "Photoshop",
+      "short": "Ps",
+      "bg": "#001e36",
+      "fg": "#31a8ff"
+    },
+    {
+      "name": "Illustrator",
+      "short": "Ai",
+      "bg": "#330000",
+      "fg": "#ff9a00"
+    },
+    {
+      "name": "CapCut",
+      "short": "Cc",
+      "bg": "#000000",
+      "fg": "#ffffff"
+    },
+    {
+      "name": "Spreadsheet",
+      "short": "Sh",
+      "bg": "#0f9d58",
+      "fg": "#ffffff"
+    }
+  ]
+}

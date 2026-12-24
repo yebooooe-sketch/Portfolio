@@ -541,3 +541,7 @@ body.is-leaving .scroller main { opacity: 0; transform: translateX(var(--leave, 
   .gallery img { height: auto; width: 100%; }
   .did { font-size: 14px; }
 }
+
+/* project links (e.g. "Watch on Shopee") from data/projects.json */
+.watch { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.load-error { max-width: 520px; margin: 30vh auto 0; padding: 0 24px; text-align: center; color: #44608a; }
