@@ -27,51 +27,62 @@
 
   /* ---------- Avatar (original SVG character; swap for your own art) ---------- */
   let faceId = 0;
+  /* Avatar: flat illustrated portrait (blue face, curly hair, beard), redrawn as SVG so it can move.
+     data-travel = how far the pupils move (x, up, down) in SVG units. */
   const faceSVG = () => {
-    const u = 'f' + (++faceId);
-    return `<svg viewBox="0 0 200 258" aria-hidden="true">
+    const u = 'f' + (++faceId), BLUE = '#2f90de';
+    return `<svg viewBox="130 70 330 426" data-travel="11 2.5 4" aria-hidden="true">
 <defs>
-  <radialGradient id="${u}skin" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#fdf0ea"/><stop offset=".65" stop-color="#f7dccf"/><stop offset="1" stop-color="#e9bba8"/></radialGradient>
-  <linearGradient id="${u}hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a241b"/><stop offset=".6" stop-color="#24140e"/><stop offset="1" stop-color="#140a06"/></linearGradient>
-  <radialGradient id="${u}iris" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#6b4330"/><stop offset=".55" stop-color="#2e1a11"/><stop offset="1" stop-color="#120805"/></radialGradient>
-  <filter id="${u}blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
-  <filter id="${u}soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
-  <filter id="${u}shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#103663" flood-opacity=".22"/></filter>
-  <clipPath id="${u}eyeL"><path d="M58 150c6-9 27-10 34 0-7 8-28 8-34 0Z"/></clipPath>
-  <clipPath id="${u}eyeR"><path d="M108 150c7-10 28-9 34 0-6 8-27 8-34 0Z"/></clipPath>
+  <radialGradient id="${u}skin" cx="50%" cy="25%" r="80%"><stop offset="0" stop-color="#4aa6ec"/><stop offset=".6" stop-color="${BLUE}"/><stop offset="1" stop-color="#1f74bd"/></radialGradient>
+  <filter id="${u}grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .04  0 0 0 0 .2  0 0 0 0 .42  0 0 0 -2.4 1.45" result="d"/>
+    <feComposite in="d" in2="SourceGraphic" operator="in" result="dd"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="dd"/></feMerge>
+  </filter>
+  <filter id="${u}shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#103663" flood-opacity=".25"/></filter>
+  <clipPath id="${u}eyeL"><path d="M220 288c12-14 42-14 55 0-13 12-43 12-55 0Z"/></clipPath>
+  <clipPath id="${u}eyeR"><path d="M316 288c13-14 42-14 55 0-13 12-42 12-55 0Z"/></clipPath>
 </defs>
 <g filter="url(#${u}shadow)">
-  <path fill="url(#${u}hair)" d="M100 14c50 0 78 38 78 98l4 93c1 23-14 35-32 31-20-4-80-4-100 0-18 4-33-8-32-31l4-93c0-60 28-98 78-98Z"/>
-  <ellipse cx="41" cy="152" rx="9" ry="14" fill="#eec3b2"/><ellipse cx="159" cy="152" rx="9" ry="14" fill="#eec3b2"/>
-  <path fill="url(#${u}skin)" d="M100 52c45 0 60 38 60 83 0 50-28 87-60 87s-60-37-60-87c0-45 15-83 60-83Z"/>
-  <g class="cheeks" filter="url(#${u}blur)" fill="#ff7d8f" opacity=".75"><ellipse cx="66" cy="174" rx="17" ry="10" opacity=".55"/><ellipse cx="134" cy="174" rx="17" ry="10" opacity=".55"/><ellipse cx="100" cy="171" rx="7" ry="5" opacity=".45"/></g>
-  <ellipse cx="86" cy="92" rx="22" ry="10" fill="#fff" opacity=".35" filter="url(#${u}soft)"/>
+  <!-- ears -->
+  <ellipse cx="178" cy="312" rx="34" ry="48" fill="url(#${u}skin)" filter="url(#${u}grain)"/><ellipse cx="183" cy="312" rx="19" ry="35" fill="#0e4a73"/>
+  <ellipse cx="412" cy="312" rx="34" ry="48" fill="url(#${u}skin)" filter="url(#${u}grain)"/><ellipse cx="407" cy="312" rx="19" ry="35" fill="#0e4a73"/>
+  <!-- face -->
+  <path d="M190 232h210v153c0 45-50 77-105 87-55-10-105-42-105-87Z" fill="url(#${u}skin)" filter="url(#${u}grain)"/>
+  <!-- hair: a cloud of curls -->
+  <g fill="#0a0a0a">
+    <circle cx="184" cy="180" r="29"/><circle cx="198" cy="144" r="31"/><circle cx="234" cy="120" r="31"/><circle cx="276" cy="109" r="31"/>
+    <circle cx="320" cy="109" r="31"/><circle cx="361" cy="119" r="31"/><circle cx="396" cy="142" r="31"/><circle cx="412" cy="180" r="29"/>
+    <circle cx="400" cy="214" r="26"/><circle cx="192" cy="214" r="26"/><rect x="190" y="130" width="214" height="112"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".95">
+    <path d="M206 140c4 8 12 10 19 6"/><path d="M182 178c6 6 8 10 6 18"/><path d="M248 150c3 8 11 11 18 7"/><path d="M262 116c2 8 9 12 16 9"/>
+    <path d="M308 140c4 8 12 10 20 6"/><path d="M334 118c3 7 10 10 16 8"/><path d="M386 196c6 2 10 7 10 14"/><path d="M398 170c-6 4-12 4-17 1"/>
+  </g>
+  <!-- beard + sideburns -->
+  <path d="M190 236h22v84c13 30 43 55 83 60 40-5 70-30 83-60v-84h22v149c0 45-50 77-105 87-55-10-105-42-105-87Z" fill="#0a0a0a"/>
+  <circle cx="295" cy="418" r="36" fill="url(#${u}skin)" filter="url(#${u}grain)"/>
+  <path d="M287 427h16v32h-16Z" fill="#0a0a0a"/>
   <!-- brows -->
-  <path d="M60 129c8-5 20-6 30-3" fill="none" stroke="#6b4a3b" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
-  <path d="M110 126c10-3 22-2 30 3" fill="none" stroke="#6b4a3b" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+  <rect x="226" y="255" width="48" height="11" rx="5.5" fill="#0a0a0a"/><rect x="319" y="255" width="49" height="11" rx="5.5" fill="#0a0a0a"/>
   <!-- eyes -->
-  <g clip-path="url(#${u}eyeL)"><rect x="55" y="138" width="40" height="24" fill="#fbf7f4"/>
-    <g class="iris" data-side="l"><circle cx="75" cy="151" r="8.5" fill="url(#${u}iris)"/><circle cx="75" cy="151" r="3.6" fill="#0a0403"/><circle cx="72.5" cy="148" r="2" fill="#fff"/><circle cx="78" cy="154" r="1" fill="#fff" opacity=".7"/></g>
-    <path d="M55 138h40v8c-10-4-26-4-40 1Z" fill="#f2cdbd"/>
-    <rect class="lids" x="55" y="138" width="40" height="24" fill="#f2cdbd"/></g>
-  <g clip-path="url(#${u}eyeR)"><rect x="105" y="138" width="40" height="24" fill="#fbf7f4"/>
-    <g class="iris" data-side="r"><circle cx="125" cy="151" r="8.5" fill="url(#${u}iris)"/><circle cx="125" cy="151" r="3.6" fill="#0a0403"/><circle cx="122.5" cy="148" r="2" fill="#fff"/><circle cx="128" cy="154" r="1" fill="#fff" opacity=".7"/></g>
-    <path d="M105 138h40v9c-14-5-30-5-40-1Z" fill="#f2cdbd"/>
-    <rect class="lids" x="105" y="138" width="40" height="24" fill="#f2cdbd"/></g>
-  <path d="M57 149c8-8 26-9 36-1" fill="none" stroke="#24130c" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M107 148c10-8 28-7 36 1" fill="none" stroke="#24130c" stroke-width="2.6" stroke-linecap="round"/>
+  <g clip-path="url(#${u}eyeL)"><rect x="216" y="270" width="64" height="36" fill="#fff"/>
+    <g class="iris"><circle cx="249" cy="289" r="9.5" fill="#0a0a0a"/><circle cx="246" cy="286" r="2.2" fill="#fff" opacity=".8"/></g>
+    <rect class="lids" x="216" y="270" width="64" height="36" fill="${BLUE}"/></g>
+  <g clip-path="url(#${u}eyeR)"><rect x="312" y="270" width="64" height="36" fill="#fff"/>
+    <g class="iris"><circle cx="344" cy="289" r="9.5" fill="#0a0a0a"/><circle cx="341" cy="286" r="2.2" fill="#fff" opacity=".8"/></g>
+    <rect class="lids" x="312" y="270" width="64" height="36" fill="${BLUE}"/></g>
+  <path d="M218 288c13-15 44-15 59-1M314 287c15-14 46-14 59 1" fill="none" stroke="#0a0a0a" stroke-width="4.5" stroke-linecap="round"/>
   <!-- nose -->
-  <path d="M97 173c2 2 4 2 6 0" fill="none" stroke="#d99a8a" stroke-width="1.6" stroke-linecap="round"/>
-  <ellipse cx="100" cy="168" rx="5" ry="3" fill="#fff" opacity=".55" filter="url(#${u}soft)"/>
-  <!-- mouths -->
-  <g class="m m--neutral"><path d="M89 196c5-5 17-5 22 0-5 6-17 6-22 0Z" fill="#e3787f"/><path d="M89 196c7 1 15 1 22 0" stroke="#b8545c" stroke-width="1" fill="none"/><ellipse cx="102" cy="198.5" rx="4" ry="1.4" fill="#fff" opacity=".5"/></g>
-  <g class="m m--smile"><path d="M85 192c8 10 22 10 30 0-4 9-26 9-30 0Z" fill="#e3787f" stroke="#b8545c" stroke-width="1.6" stroke-linejoin="round"/></g>
-  <g class="m m--pout"><path d="M90 194c4-6 16-6 20 0 3 5-3 10-10 10s-13-5-10-10Z" fill="#e06b75"/><path d="M90 198c7 1 13 1 20 0" stroke="#b04a54" stroke-width="1" fill="none"/><ellipse cx="103" cy="201" rx="4" ry="1.6" fill="#fff" opacity=".55"/></g>
-  <g class="m m--o"><ellipse cx="100" cy="197" rx="6" ry="7.5" fill="#c5525c"/><ellipse cx="100" cy="197" rx="3.5" ry="4.5" fill="#7a2a33"/></g>
-  <!-- bangs -->
-  <path fill="url(#${u}hair)" d="M100 24C64 26 40 50 37 95c-2 23 1 47 5 70 2-34 10-62 26-80 8-10 20-17 32-17Z"/>
-  <path fill="url(#${u}hair)" d="M100 24c36 2 60 26 63 71 2 23-1 47-5 70-2-34-10-62-26-80-8-10-20-17-32-17Z"/>
-  <path d="M64 46c-10 10-16 24-18 40M136 46c10 10 16 24 18 40M84 30c-8 4-14 10-18 18" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round" filter="url(#${u}soft)"/>
+  <path d="M289 266 297 330 309 331 300 266Z" fill="#0a0a0a" opacity=".35"/>
+  <path d="M275 262h13l9 68" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="297" cy="340" rx="14" ry="10" fill="#0a0a0a"/>
+  <!-- mouth expressions (neutral = as drawn: no mouth line) -->
+  <g class="m m--neutral"></g>
+  <g class="m m--smile"><path d="M280 398q15 13 30 0" fill="none" stroke="#0a0a0a" stroke-width="4.5" stroke-linecap="round"/></g>
+  <g class="m m--pout"><path d="M286 401h18" fill="none" stroke="#0a0a0a" stroke-width="4.5" stroke-linecap="round"/></g>
+  <g class="m m--o"><ellipse cx="295" cy="402" rx="6" ry="7.5" fill="#0a0a0a"/></g>
 </g></svg>`;
   };
   const makeFace = (cls = '') => `<div class="face ${cls}" data-mood="neutral" role="img" aria-label="${esc(S.firstName)}'s avatar"><div class="face__float"><div class="face__tilt">${faceSVG()}</div></div></div>`;
@@ -216,7 +227,7 @@
   const pointer = { x: 0, y: 0, t: -1e9 };
   addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.t = performance.now(); }, { passive: true });
   const initFaces = () => {
-    const faces = $$('.face').map(el => ({ el, irises: $$('.iris', el), cur: { x: 0, y: 0 }, tgt: { x: 0, y: 0 } }));
+    const faces = $$('.face').map(el => ({ el, irises: $$('.iris', el), tr: ($('svg', el).dataset.travel || '7 2 3.5').split(' ').map(Number), cur: { x: 0, y: 0 }, tgt: { x: 0, y: 0 } }));
     let glance = { x: 0, y: 0 }, nextGlance = 0;
     const loop = t => {
       faces.forEach(f => {
@@ -231,7 +242,7 @@
           f.tgt.x = glance.x; f.tgt.y = glance.y;
         }
         f.cur.x += (f.tgt.x - f.cur.x) * .2; f.cur.y += (f.tgt.y - f.cur.y) * .2;
-        const tx = (f.cur.x * 7).toFixed(2), ty = (f.cur.y * (f.cur.y > 0 ? 3.5 : 2)).toFixed(2);
+        const tx = (f.cur.x * f.tr[0]).toFixed(2), ty = (f.cur.y * (f.cur.y > 0 ? f.tr[2] : f.tr[1])).toFixed(2);
         f.irises.forEach(i => i.setAttribute('transform', `translate(${tx} ${ty})`));
         // head tilts a little toward the cursor
         $('.face__tilt', f.el).style.rotate = `${(f.cur.x * 3).toFixed(2)}deg`;
