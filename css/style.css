@@ -607,3 +607,97 @@ body.is-leaving .scroller main { opacity: 0; transform: translateX(var(--leave, 
 .gallery figure.is-wide img { width: 100%; height: auto; max-height: none; }
 
 .cat__link { align-self: flex-start; }
+
+/* ==========================================================================
+   FILE EXPLORER WINDOW — wraps Home, About, Works and Contacts
+   --xh is the height of its header (tabs + toolbar); page spacing subtracts it.
+   ========================================================================== */
+.xp {
+  --xh: 86px; --top: 62px;
+  position: relative; z-index: 2;
+  flex: 1 0 auto; display: flex; flex-direction: column;
+  margin: 0 var(--pad) 18px;
+  border-radius: 14px; overflow: clip;
+  background: rgba(255, 255, 255, .28);
+  border: 1px solid rgba(255, 255, 255, .65);
+  box-shadow: 0 30px 60px -34px rgba(var(--tint), .5), inset 0 1px 0 rgba(255, 255, 255, .6);
+  -webkit-backdrop-filter: blur(6px) saturate(1.15); backdrop-filter: blur(6px) saturate(1.15);
+  animation: xp-open .5s var(--ease-out) both;
+}
+@keyframes xp-open { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+.xp > main { flex: 1 0 auto; }
+.xp__chrome { position: sticky; top: var(--top); z-index: 20; font-family: var(--font-sf); letter-spacing: 0; }
+.xp__ico { width: 16px; height: 16px; flex: none; }
+/* scrolled: denser glass, plus a strip behind the top bar so scrolling content never shows above the header */
+.xp__chrome::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: calc(var(--top) + 2px); background: rgb(255, 236, 221); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.xp.is-stuck .xp__chrome::before { opacity: 1; }
+.xp.is-stuck .xp__head { background: rgb(255, 236, 221); }
+.xp.is-stuck .xp__tool { background: #fff; }
+.xp__head, .xp__tool { transition: background-color .2s; }
+
+/* tab row */
+.xp__head { display: flex; align-items: flex-end; height: 40px; padding: 0 0 0 8px; background: rgba(255, 255, 255, .32); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.xp__tabs { display: flex; align-items: flex-end; gap: 2px; min-width: 0; flex: 1; height: 100%; padding-top: 6px; }
+.xp__tab {
+  position: relative; display: flex; align-items: center; gap: 8px;
+  flex: 0 1 170px; min-width: 0; height: 34px; padding: 0 10px 0 12px;
+  border-radius: 8px 8px 0 0; font-size: 13px; color: rgba(0, 0, 0, .62);
+  transition: background-color .15s, color .15s;
+}
+.xp__tab span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xp__tab:hover { background: rgba(255, 255, 255, .4); color: #000; }
+.xp__tab.is-active { background: rgba(255, 255, 255, .72); color: #000; }
+/* little curves where the active tab meets the toolbar, like a real browser/explorer tab */
+.xp__tab.is-active::before, .xp__tab.is-active::after { content: ""; position: absolute; bottom: 0; width: 8px; height: 8px; background: radial-gradient(circle at 100% 0, transparent 7.5px, rgba(255, 255, 255, .72) 8px); }
+.xp__tab.is-active::before { left: -8px; transform: scaleX(-1); }
+.xp__tab.is-active::after { right: -8px; }
+.xp__tab + .xp__tab:not(.is-active):not(:hover)::after { content: ""; position: absolute; left: -1px; top: 9px; bottom: 9px; width: 1px; background: rgba(0, 0, 0, .12); }
+.xp__tab.is-active + .xp__tab::after, .xp__tab:hover + .xp__tab::after { display: none; }
+.xp__close { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; color: rgba(0, 0, 0, .55); }
+.xp__close svg, .xp__new svg, .xp__ctrl svg { width: 12px; height: 12px; }
+.xp__new { display: grid; place-items: center; flex: none; width: 28px; height: 28px; margin: 0 0 3px 4px; border-radius: 6px; color: rgba(0, 0, 0, .55); }
+.xp__ctrl { display: flex; align-self: stretch; color: rgba(0, 0, 0, .7); }
+.xp__ctrl i { display: grid; place-items: center; width: 46px; }
+
+/* toolbar row */
+.xp__tool { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 12px 0 8px; background: rgba(255, 255, 255, .72); border-bottom: 1px solid rgba(0, 0, 0, .07); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.xp__btns { display: flex; gap: 2px; }
+.xp__btn { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 6px; color: rgba(0, 0, 0, .75); transition: background-color .15s; }
+.xp__btn svg { width: 16px; height: 16px; }
+.xp__btn:hover:not(:disabled) { background: rgba(0, 0, 0, .06); }
+.xp__btn:disabled { color: rgba(0, 0, 0, .25); cursor: default; }
+.xp__addr {
+  display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; height: 32px; padding: 0 12px;
+  border-radius: 6px; background: rgba(255, 255, 255, .85); border: 1px solid rgba(0, 0, 0, .08);
+  font-size: 13px; color: rgba(0, 0, 0, .62); white-space: nowrap; overflow: hidden;
+}
+.xp__crumb { overflow: hidden; text-overflow: ellipsis; }
+a.xp__crumb:hover { color: #000; text-decoration: underline; text-underline-offset: 2px; }
+.xp__crumb.is-here { color: #000; }
+.xp__sep { display: grid; color: rgba(0, 0, 0, .35); }
+.xp__sep svg { width: 12px; height: 12px; }
+
+/* page spacing inside the window */
+.xp .page-intro { margin-top: 64px; }
+.xp .contact-intro { margin-top: 56px; }
+.xp .contact-wrap { padding-bottom: 32px; }
+.xp .cat__head { top: calc(110px + var(--xh)); }
+.xp .about-flow { padding-top: max(16px, calc((100vh - var(--inset) * 2) * .26 - var(--top) - var(--xh))); }
+.xp .about-flow > .pill--scroll { top: calc(100vh - var(--inset) * 2 - 120px - var(--top) - var(--xh)); }
+
+@media (max-width: 760px) {
+  .xp { --xh: 80px; --top: 58px; margin: 0 8px 12px; border-radius: 12px; }
+  .xp__head { height: 38px; padding-left: 6px; }
+  .xp__tabs { overflow-x: auto; scrollbar-width: none; }
+  .xp__tabs::-webkit-scrollbar { display: none; }
+  .xp__tab { flex: none; gap: 6px; height: 32px; padding: 0 10px; font-size: 12px; }
+  .xp__tab.is-active::before, .xp__tab.is-active::after { display: none; }
+  .xp__close, .xp__new, .xp__ctrl { display: none; }
+  .xp__tool { height: 42px; gap: 6px; padding: 0 8px 0 4px; }
+  .xp__btn { width: 30px; height: 30px; }
+  .xp__btn--fwd, .xp__btn--reload, .xp__crumb--root { display: none; }
+  .xp__addr { height: 30px; padding: 0 10px; font-size: 12px; }
+  .xp .page-intro { margin-top: 44px; }
+  .xp .contact-intro { margin-top: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .xp { animation: none; } }

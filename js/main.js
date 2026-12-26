@@ -119,6 +119,47 @@
     <ul class="footer__links">${S.links.map(l => `<li><a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a></li>`).join('')}</ul>`;
   document.title = { home: `${S.name} — ${S.role}, ${S.city}`, about: `About — ${S.name}`, works: `Works — ${S.name}`, contact: `Contact — ${S.name}` }[PAGE] || document.title;
 
+  /* ---------- File Explorer window: wraps the page's content, with a tab per page ---------- */
+  const XP_ICON = {
+    folder: '<svg class="xp__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4A1.5 1.5 0 0 1 3 2.5h3.2l1.6 1.6H13a1.5 1.5 0 0 1 1.5 1.5V12a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 12Z" fill="#e9a52c"/><path d="M1.5 6.2h13V12a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 12Z" fill="#ffcf5c"/></svg>',
+    home: '<svg class="xp__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.3 7.4 8 2.4l5.7 5V13a.6.6 0 0 1-.6.6H9.6V10H6.4v3.6H2.9a.6.6 0 0 1-.6-.6Z" fill="#3f9bd9"/></svg>',
+  };
+  const xpSvg = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const XP_LABEL = Object.fromEntries(NAV.map(([t, , k]) => [k, t]));
+  if (XP_LABEL[PAGE]) {
+    const mainEl = $('main'), xp = document.createElement('div'), sep = xpSvg('M6 4l4 4-4 4');
+    xp.className = 'xp';
+    xp.innerHTML = `<div class="xp__chrome">
+        <div class="xp__head">
+          <nav class="xp__tabs" aria-label="Folders">${NAV.map(([t, h, k]) => `<a class="xp__tab${k === PAGE ? ' is-active' : ''}" href="${pageHref(k, h)}"${k === PAGE ? ' aria-current="page"' : ''}>${XP_ICON[k === 'home' ? 'home' : 'folder']}<span>${t}</span>${k === PAGE ? `<i class="xp__close" aria-hidden="true">${xpSvg('M4.5 4.5l7 7m0-7-7 7')}</i>` : ''}</a>`).join('')}
+            <span class="xp__new" aria-hidden="true">${xpSvg('M8 3.5v9M3.5 8h9')}</span></nav>
+          <div class="xp__ctrl" aria-hidden="true"><i>${xpSvg('M3.5 8h9')}</i><i>${xpSvg('M4 4h8v8H4Z')}</i><i>${xpSvg('M4.5 4.5l7 7m0-7-7 7')}</i></div>
+        </div>
+        <div class="xp__tool">
+          <div class="xp__btns">
+            <button class="xp__btn" type="button" data-xp="back" aria-label="Back"${history.length > 1 ? '' : ' disabled'}>${xpSvg('M13 8H3m4-4L3 8l4 4')}</button>
+            <button class="xp__btn xp__btn--fwd" type="button" data-xp="fwd" aria-label="Forward">${xpSvg('M3 8h10M9 4l4 4-4 4')}</button>
+            ${PAGE === 'home' ? `<button class="xp__btn" type="button" aria-label="Up" disabled>${xpSvg('M8 13V3M4 7l4-4 4 4')}</button>`
+              : `<a class="xp__btn" href="${pageHref('home', 'index.html')}" aria-label="Up to Home">${xpSvg('M8 13V3M4 7l4-4 4 4')}</a>`}
+            <button class="xp__btn xp__btn--reload" type="button" data-xp="reload" aria-label="Refresh">${xpSvg('M12.8 9.2A5 5 0 1 1 11.6 4.5M12.5 2v3h-3')}</button>
+          </div>
+          <div class="xp__addr">${XP_ICON[PAGE === 'home' ? 'home' : 'folder']}
+            <a class="xp__crumb xp__crumb--root" href="${pageHref('home', 'index.html')}">${esc(S.name)}</a><span class="xp__sep xp__crumb--root">${sep}</span>
+            <span class="xp__crumb">Portfolio</span><span class="xp__sep">${sep}</span>
+            <span class="xp__crumb is-here">${XP_LABEL[PAGE]}</span></div>
+        </div>
+      </div>`;
+    mainEl.before(xp); xp.append(mainEl);
+    // the header sticks right under the top bar; once the page scrolls it turns denser so content doesn't show through
+    const sc = $('.scroller'), setTop = () => xp.style.setProperty('--top', topbar.offsetHeight + 'px');
+    setTop(); addEventListener('resize', setTop);
+    sc.addEventListener('scroll', () => xp.classList.toggle('is-stuck', sc.scrollTop > 2), { passive: true });
+    xp.addEventListener('click', e => {
+      const b = e.target.closest('[data-xp]'); if (!b) return;
+      ({ back: () => history.back(), fwd: () => history.forward(), reload: () => location.reload() })[b.dataset.xp]();
+    });
+  }
+
   /* clock */
   const clock = $('[data-clock]');
   const tick = () => {
@@ -541,7 +582,13 @@
         <div class="works-grid">${c.projects.map(catCard).join('')}</div>
       </section>`).join('')}`;
     const scroller = $('.scroller');
-    const toCat = (slug, smooth) => { const el = document.getElementById(slug); if (el) scroller.scrollTo({ top: el.offsetTop - 96, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' }); };
+    // land the category just below the sticky top bar and explorer header
+    const toCat = (slug, smooth) => {
+      const el = document.getElementById(slug); if (!el) return;
+      const ch = $('.xp__chrome'), under = ch ? ch.getBoundingClientRect().height : 0;
+      const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 116 - under;
+      scroller.scrollTo({ top, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+    };
     // chips scroll within the page instead of navigating
     $$('.cat-chip').forEach(a => a.addEventListener('click', e => {
       e.preventDefault(); e.stopPropagation(); toCat(a.dataset.cat, true);
