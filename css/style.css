@@ -94,15 +94,13 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
 .topbar > * { pointer-events: auto; }
 .nav {
   position: relative;
-  padding: 5px; border-radius: 10px;
-  background-color: rgba(255, 255, 255, .38);
-  background-image: repeating-conic-gradient(rgba(var(--tint), .13) 0% 25%, transparent 0% 50%);
-  background-size: 4px 4px;
-  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: 0 12px 28px -14px rgba(var(--tint), .4), inset 0 0 0 1px rgba(255, 255, 255, .75);
+  padding: 4px 6px; border-radius: 10px;
+  background-color: rgba(255, 255, 255, .62);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 8px 24px -16px rgba(var(--tint), .35), inset 0 0 0 1px rgba(255, 255, 255, .7);
   line-height: 1; white-space: nowrap;
 }
-.nav__panel { display: flex; flex-direction: column; gap: 4px; padding: 4px; border-radius: 6px; background: rgba(255, 255, 255, .68); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 1px 2px rgba(var(--tint), .08); }
+.nav__panel { display: flex; flex-direction: column; }
 .nav__row { display: flex; align-items: center; height: 30px; }
 .nav__logo { display: flex; align-items: center; height: 100%; padding: 0 10px 0 8px; color: var(--ink); }
 .nav__label { display: none; }
@@ -137,13 +135,14 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
 .nav__item:hover, .nav__item:focus-visible { --p: 1; }
 
 /* ticker under the menu */
-.nav__ticker { position: relative; width: 0; min-width: 100%; height: 18px; overflow: hidden; border-radius: 2px; background: rgba(255, 222, 196, .75); color: #6e2f0e;
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; line-height: 18px; text-transform: uppercase; letter-spacing: 0; }
+.nav__ticker { position: relative; width: 0; min-width: 100%; height: 22px; overflow: hidden; margin-top: 2px; border-top: 1px solid rgba(0, 0, 0, .07); color: rgba(0, 0, 0, .42);
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; line-height: 21px; text-transform: uppercase; letter-spacing: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .nav__marquee { display: flex; width: max-content; animation: nav-marquee 26s linear infinite; }
 .nav__ticker:hover .nav__marquee { animation-play-state: paused; }
 .nav__run { display: flex; flex: none; margin: 0; }
 .nav__run span { padding: 0 .9em; }
-.nav__run i { font-style: normal; color: #e8673a; }
+.nav__run i { font-style: normal; color: rgba(232, 103, 58, .7); font-size: .8em; }
 @keyframes nav-marquee { to { transform: translateX(-50%); } }
 
 /* rolling letters */
@@ -190,13 +189,12 @@ a.pill--dark:hover svg { transform: translate(1px, -1px); }
 .topbar.is-compact .nav.is-open { border-radius: 10px 10px 0 0; }
 .topbar.is-compact .nav__items {
   position: absolute; left: 0; right: 0; top: calc(100% - 1px); z-index: 5;
-  flex-direction: column; align-items: stretch; padding: 0 5px 5px;
-  background-color: rgba(255, 246, 239, .92); background-image: repeating-conic-gradient(rgba(var(--tint), .13) 0% 25%, transparent 0% 50%); background-size: 4px 4px;
-  border-radius: 0 0 10px 10px; box-shadow: 0 16px 28px -14px rgba(var(--tint), .4), inset 0 -1px 0 rgba(255, 255, 255, .75);
+  flex-direction: column; align-items: stretch; padding: 0 6px 4px;
+  background-color: #fffaf6;
+  border-radius: 0 0 10px 10px; box-shadow: 0 14px 24px -16px rgba(var(--tint), .35);
   opacity: 0; translate: 0 -6px; visibility: hidden;
   transition: opacity .25s var(--ease-out), translate .3s var(--ease-out), visibility 0s .3s;
 }
-.topbar.is-compact .nav__items::before { content: ""; position: absolute; inset: 0 5px 5px; z-index: -1; border-radius: 0 0 6px 6px; background: rgba(255, 255, 255, .85); }
 .topbar.is-compact .nav.is-open .nav__items { opacity: 1; translate: 0 0; visibility: visible; transition: opacity .25s var(--ease-out), translate .3s var(--ease-out); }
 .topbar.is-compact .nav__item { height: 38px; padding: 0 12px; font-size: 14px; border-top: 1px solid rgba(0, 0, 0, .06); }
 .topbar.is-compact .nav__item[aria-current="page"]::after { top: 50%; right: 14px; margin-top: -3px; }
