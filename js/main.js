@@ -106,11 +106,24 @@
   const statusPill = `<span class="pill"><span class="dot" aria-hidden="true"></span>${esc(S.status)}</span>`;
   const topbar = $('[data-topbar]');
   topbar.className = 'topbar';
-  topbar.innerHTML = `<nav class="nav" aria-label="Main">
-      <a class="nav__logo" href="${pageHref('home', 'index.html')}" aria-label="${esc(S.name)}, home"><span class="logo"><i></i><span>${esc(S.logo)}</span><i></i></span></a>
-      <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-items"><span></span><span></span></button>
-      <div class="nav__items" id="nav-items">${NAV.map(([t, h, k], i) => `<a class="nav__item" href="${pageHref(k, h)}"${k === curNav ? ' aria-current="page"' : ''}><small>${i + 1}</small>${roll(t)}</a>`).join('')}</div>
-    </nav>
+  // odometer label: on hover each letter spins through a few random glyphs before landing (staggered per letter)
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const odo = text => {
+    const T = text.toUpperCase();
+    return `<span class="sr-only">${esc(text)}</span><span class="odo" aria-hidden="true">${[...T].map((c, i) => c === ' ' ? '<span class="odo__sp"> </span>'
+      : `<span class="odo__c" style="--i:${i}"><span class="odo__ghost">${esc(c)}</span><span class="odo__col"><span>${esc(c)}</span>${Array.from({ length: 4 }, () => `<span>${GLYPHS[Math.random() * GLYPHS.length | 0]}</span>`).join('')}<span>${esc(c)}</span></span></span>`).join('')}</span>`;
+  };
+  const tickerRun = [esc(S.name), esc(S.role), esc(S.cityLong || S.city), 'Social media · Graphic design · Video editing']
+    .map(s => `<span>${s}</span><i aria-hidden="true">✦</i>`).join('');
+  topbar.innerHTML = `<nav class="nav" aria-label="Main"><div class="nav__panel">
+      <div class="nav__row">
+        <a class="nav__logo" href="${pageHref('home', 'index.html')}" aria-label="${esc(S.name)}, home"><span class="logo"><i></i><span>${esc(S.logo)}</span><i></i></span></a>
+        <span class="nav__label" aria-hidden="true">Menu</span>
+        <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-items"><span></span><span></span></button>
+        <ul class="nav__items" id="nav-items">${NAV.map(([t, h, k]) => `<li><a class="nav__item" href="${pageHref(k, h)}"${k === curNav ? ' aria-current="page"' : ''}>${odo(t)}</a></li>`).join('')}</ul>
+      </div>
+      <div class="nav__ticker"><div class="nav__marquee"><p class="nav__run">${tickerRun}</p><p class="nav__run" aria-hidden="true">${tickerRun}</p></div></div>
+    </div></nav>
     <div class="actions"><span class="pill pill--clock" data-clock></span>${statusPill}${contactPill}</div>`;
   const footer = $('[data-footer]');
   footer.className = 'footer';
@@ -586,7 +599,7 @@
     const toCat = (slug, smooth) => {
       const el = document.getElementById(slug); if (!el) return;
       const ch = $('.xp__chrome'), under = ch ? ch.getBoundingClientRect().height : 0;
-      const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 116 - under;
+      const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - $('.topbar').offsetHeight - under - 50;
       scroller.scrollTo({ top, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
     };
     // chips scroll within the page instead of navigating
