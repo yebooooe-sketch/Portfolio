@@ -128,12 +128,20 @@
   };
   const xpSvg = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const XP_LABEL = Object.fromEntries(NAV.map(([t, , k]) => [k, t]));
-  if (XP_LABEL[PAGE]) {
+  // a project opens as a new tab in the same window, after the four folder tabs; closing it goes back to its category
+  const PROJ = PAGE === 'project' ? (() => {
+    const slug = SPA ? hashName().replace(/^work-/, '') : new URLSearchParams(location.search).get('p');
+    const p = S.projects.find(q => q.slug === slug) || S.projects[0], c = (S.categories || []).find(x => x.name === p.kind);
+    const fav = `<span class="xp__fav" style="--bg:${p.bg === '#fff' ? '#222' : p.bg};--fg:${p.fg || '#fff'}" aria-hidden="true">${esc(p.letter[0])}</span>`;
+    return { p, fav, back: c ? (SPA ? `#works/${c.slug}` : `${ROOT}works.html#${c.slug}`) : pageHref('works', 'works.html') };
+  })() : null;
+  if (XP_LABEL[PAGE] || PROJ) {
     const mainEl = $('main'), xp = document.createElement('div'), sep = xpSvg('M6 4l4 4-4 4');
-    xp.className = 'xp';
+    xp.className = PROJ ? 'xp xp--newtab' : 'xp';
     xp.innerHTML = `<div class="xp__chrome">
         <div class="xp__head">
-          <nav class="xp__tabs" aria-label="Folders">${NAV.map(([t, h, k]) => `<a class="xp__tab${k === PAGE ? ' is-active' : ''}" href="${pageHref(k, h)}"${k === PAGE ? ' aria-current="page"' : ''}>${XP_ICON[k === 'home' ? 'home' : 'folder']}<span>${t}</span>${k === PAGE ? `<i class="xp__close" aria-hidden="true">${xpSvg('M4.5 4.5l7 7m0-7-7 7')}</i>` : ''}</a>`).join('')}
+          <nav class="xp__tabs" aria-label="Folders">${NAV.map(([t, h, k]) => `<a class="xp__tab${k === PAGE ? ' is-active' : ''}${PROJ && k === 'works' ? ' was-active' : ''}" href="${pageHref(k, h)}"${k === PAGE ? ' aria-current="page"' : ''}>${XP_ICON[k === 'home' ? 'home' : 'folder']}<span>${t}</span>${k === PAGE ? `<i class="xp__close" aria-hidden="true">${xpSvg('M4.5 4.5l7 7m0-7-7 7')}</i>` : ''}</a>`).join('')}
+            ${PROJ ? `<span class="xp__tab is-active xp__tab--new" aria-current="page">${PROJ.fav}<span>${esc(PROJ.p.title)}</span><a class="xp__close" href="${PROJ.back}" aria-label="Close ${esc(PROJ.p.title)}">${xpSvg('M4.5 4.5l7 7m0-7-7 7')}</a></span>` : ''}
             <span class="xp__new" aria-hidden="true">${xpSvg('M8 3.5v9M3.5 8h9')}</span></nav>
           <div class="xp__ctrl" aria-hidden="true"><i>${xpSvg('M3.5 8h9')}</i><i>${xpSvg('M4 4h8v8H4Z')}</i><i>${xpSvg('M4.5 4.5l7 7m0-7-7 7')}</i></div>
         </div>
@@ -142,16 +150,23 @@
             <button class="xp__btn" type="button" data-xp="back" aria-label="Back"${history.length > 1 ? '' : ' disabled'}>${xpSvg('M13 8H3m4-4L3 8l4 4')}</button>
             <button class="xp__btn xp__btn--fwd" type="button" data-xp="fwd" aria-label="Forward">${xpSvg('M3 8h10M9 4l4 4-4 4')}</button>
             ${PAGE === 'home' ? `<button class="xp__btn" type="button" aria-label="Up" disabled>${xpSvg('M8 13V3M4 7l4-4 4 4')}</button>`
+              : PROJ ? `<a class="xp__btn" href="${PROJ.back}" aria-label="Up to Works">${xpSvg('M8 13V3M4 7l4-4 4 4')}</a>`
               : `<a class="xp__btn" href="${pageHref('home', 'index.html')}" aria-label="Up to Home">${xpSvg('M8 13V3M4 7l4-4 4 4')}</a>`}
             <button class="xp__btn xp__btn--reload" type="button" data-xp="reload" aria-label="Refresh">${xpSvg('M12.8 9.2A5 5 0 1 1 11.6 4.5M12.5 2v3h-3')}</button>
           </div>
-          <div class="xp__addr">${XP_ICON[PAGE === 'home' ? 'home' : 'folder']}
+          <div class="xp__addr">${PROJ ? PROJ.fav : XP_ICON[PAGE === 'home' ? 'home' : 'folder']}
             <a class="xp__crumb xp__crumb--root" href="${pageHref('home', 'index.html')}">${esc(S.name)}</a><span class="xp__sep xp__crumb--root">${sep}</span>
-            <span class="xp__crumb">Portfolio</span><span class="xp__sep">${sep}</span>
-            <span class="xp__crumb is-here">${XP_LABEL[PAGE]}</span></div>
+            <span class="xp__crumb${PROJ ? ' xp__crumb--root' : ''}">Portfolio</span><span class="xp__sep${PROJ ? ' xp__crumb--root' : ''}">${sep}</span>
+            ${PROJ ? `<a class="xp__crumb" href="${PROJ.back}">Works</a><span class="xp__sep">${sep}</span><span class="xp__crumb is-here">${esc(PROJ.p.title)}</span>`
+              : `<span class="xp__crumb is-here">${XP_LABEL[PAGE]}</span>`}</div>
         </div>
       </div>`;
     mainEl.before(xp); xp.append(mainEl);
+    // small screens scroll the tab row: bring the open tab into view
+    const tabRow = $('.xp__tabs', xp), openTab = $('.xp__tab.is-active', xp);
+    const showTab = () => { const r = openTab.getBoundingClientRect(), rr = tabRow.getBoundingClientRect();
+      if (r.right > rr.right) tabRow.scrollTo({ left: tabRow.scrollLeft + r.left - rr.left - 8, behavior: 'smooth' }); };
+    if (PROJ && openTab.getAnimations().length) openTab.addEventListener('animationend', showTab, { once: true }); else requestAnimationFrame(showTab);  // the new tab grows in first
     // the header sticks right under the top bar; once the page scrolls it turns denser so content doesn't show through
     const sc = $('.scroller'), setTop = () => xp.style.setProperty('--top', topbar.offsetHeight + 'px');
     const chrome = $('.xp__chrome', xp);
@@ -666,23 +681,10 @@
     const slug = SPA ? hashName().replace(/^work-/, '') : new URLSearchParams(location.search).get('p');
     const i = Math.max(0, S.projects.findIndex(p => p.slug === slug)), p = S.projects[i];
     document.title = `${p.title} — ${S.name}`;
-    const TABS = [['overview', 'Overview', 'Project Overview'], ['gallery', 'Gallery', 'Gallery'], ['process', 'What I did', 'What I Did']];
-    const fav = `<span class="fav" style="--bg:${p.bg === '#fff' ? '#222' : p.bg}">${esc(p.letter[0])}</span>`;
     const others = [1, 2, 3].map(k => S.projects[(i + k) % S.projects.length]);
     const meta = [['Category', p.kind], ['Role', p.role], ['Year', p.year], ['Platform', p.platform], ['Tools', p.tools]].filter(m => m[1]);
-    $('main').innerHTML = `<div class="project-head reveal"><h1>${esc(p.title)}</h1>${catOf(p) ? `<a class="pill" href="${catHref(catOf(p))}">${esc(p.kind)}</a>` : `<span class="pill">${esc(p.kind)}</span>`}</div>
-      <div class="browser-track reveal" style="--rd:.1s"><div class="browser">
-        <div class="chrome">
-          <div class="chrome__tabs" role="tablist"><span class="chrome__lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            ${TABS.map(([id, t], k) => `<button class="tab${k ? '' : ' is-active'}" role="tab" data-target="${id}">${fav}<span>${t}</span></button>`).join('')}</div>
-          <div class="chrome__bar"><div class="chrome__nav" aria-hidden="true">
-              <svg viewBox="0 0 14 14"><path d="M13 7H2M6.5 2.5 2 7l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-              <svg class="is-off" viewBox="0 0 14 14"><path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-              <svg viewBox="0 0 14 14"><path d="M12 7a5 5 0 1 1-1.5-3.6M12 1.5V4H9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
-            <div class="chrome__url"><svg viewBox="0 0 9 11" aria-hidden="true"><rect y="4.5" width="9" height="6.5" rx="1.5" fill="currentColor"/><path d="M2 4.5V3a2.5 2.5 0 0 1 5 0v1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span data-url>${TABS[0][2]}</span></div>
-            <svg class="chrome__menu" viewBox="0 0 3 14" aria-hidden="true"><circle cx="1.5" cy="2" r="1.4" fill="currentColor"/><circle cx="1.5" cy="7" r="1.4" fill="currentColor"/><circle cx="1.5" cy="12" r="1.4" fill="currentColor"/></svg></div>
-        </div>
-        <div class="browser__body"><article class="doc">
+    $('main').innerHTML = `<h1 class="sr-only">${esc(p.title)}</h1>
+        <article class="doc">
           <section id="overview"><span class="tag"><small>1</small>Overview</span>
             <div class="doc__title"><h2>${esc(p.line)}</h2></div>
             ${p.about ? `<p>${esc(p.about)}</p>` : ''}
@@ -693,10 +695,9 @@
               return `<figure>${v ? `<a class="design__play" href="${esc(v.url)}" target="_blank" rel="noopener" data-k="${k}" aria-label="Play video: ${esc(m.title || p.title)}${v.type === 'link' ? ' (opens in a new tab)' : ''}">${img}<span class="design__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></svg></span>${v.type === 'link' ? `<span class="design__note">${esc(v.host)} ↗</span>` : ''}</a>` : img}${m.title || m.caption ? `<figcaption>${m.title ? `<b>${esc(m.title)}</b>` : ''}${m.caption ? `<span>${esc(m.caption)}</span>` : ''}</figcaption>` : ''}</figure>`; }).join('') : art(p, 'full')}</div></section>
           <section id="process"><span class="tag"><small>3</small>What I did</span>
             <div class="doc__row"><div class="doc__title"><h3>My part</h3></div><div class="doc__copy"><ul class="did">${(p.did || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></div></section>
-        </article></div>
-      </div></div>
-      <div class="window" aria-label="More works"><div class="window__bar"><span class="chrome__lights" aria-hidden="true" style="position:absolute"><i></i><i></i><i></i></span>More works</div>
-        <div class="window__frame">${others.map(workCard).join('')}</div></div>`;
+        </article>
+      <section class="more" aria-labelledby="more-title"><h2 class="section-label" id="more-title">More works</h2>
+        <div class="more__grid">${others.map(workCard).join('')}</div></section>`;
     // never blow a small image up past ~1.2x its own size; wide designs (banners) size by width
     $$('.gallery img').forEach(i => {
       const mark = () => { const f = i.closest('figure'); f.style.setProperty('--nw', i.naturalWidth + 'px'); f.style.setProperty('--nh', i.naturalHeight + 'px'); if (i.naturalWidth > i.naturalHeight * 1.6) f.classList.add('is-wide'); };
@@ -717,15 +718,6 @@
         : `<iframe src="${esc(v.src)}" title="${esc(a.getAttribute('aria-label'))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
       a.replaceWith(box);
     }));
-    const bb = $('.browser__body'), tabs = $$('.tab'), url = $('[data-url]');
-    const setActive = id => { tabs.forEach(t => t.classList.toggle('is-active', t.dataset.target === id)); url.textContent = TABS.find(t => t[0] === id)[2]; };
-    tabs.forEach(t => t.addEventListener('click', () => { const s = $('#' + t.dataset.target, bb); bb.scrollTo({ top: s.offsetTop - 30, behavior: 'smooth' }); setActive(t.dataset.target); }));
-    bb.addEventListener('scroll', () => {
-      let cur = TABS[0][0];
-      TABS.forEach(([id]) => { if ($('#' + id, bb).offsetTop - 120 <= bb.scrollTop) cur = id; });
-      if (bb.scrollTop + bb.clientHeight >= bb.scrollHeight - 4) cur = TABS[TABS.length - 1][0];
-      setActive(cur);
-    }, { passive: true });
   }
 }).catch(err => {
   console.error(err);
