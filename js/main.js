@@ -106,24 +106,13 @@
   const statusPill = `<span class="pill"><span class="dot" aria-hidden="true"></span>${esc(S.status)}</span>`;
   const topbar = $('[data-topbar]');
   topbar.className = 'topbar';
-  // odometer label: on hover each letter spins through a few random glyphs before landing (staggered per letter)
-  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  const odo = text => {
-    const T = text.toUpperCase();
-    return `<span class="sr-only">${esc(text)}</span><span class="odo" aria-hidden="true">${[...T].map((c, i) => c === ' ' ? '<span class="odo__sp"> </span>'
-      : `<span class="odo__c" style="--i:${i}"><span class="odo__ghost">${esc(c)}</span><span class="odo__col"><span>${esc(c)}</span>${Array.from({ length: 4 }, () => `<span>${GLYPHS[Math.random() * GLYPHS.length | 0]}</span>`).join('')}<span>${esc(c)}</span></span></span>`).join('')}</span>`;
-  };
   const tickerRun = [esc(S.name), esc(S.role), esc(S.cityLong || S.city), 'Social media · Graphic design · Video editing']
     .map(s => `<span>${s}</span><i aria-hidden="true">✦</i>`).join('');
-  topbar.innerHTML = `<nav class="nav" aria-label="Main"><div class="nav__panel">
-      <div class="nav__row">
-        <a class="nav__logo" href="${pageHref('home', 'index.html')}" aria-label="${esc(S.name)}, home"><span class="logo"><i></i><span>${esc(S.logo)}</span><i></i></span></a>
-        <span class="nav__label" aria-hidden="true">Menu</span>
-        <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-items"><span></span><span></span></button>
-        <ul class="nav__items" id="nav-items">${NAV.map(([t, h, k]) => `<li><a class="nav__item" href="${pageHref(k, h)}"${k === curNav ? ' aria-current="page"' : ''}>${odo(t)}</a></li>`).join('')}</ul>
-      </div>
+  // page links live in the explorer window's tabs; the bar keeps the logo (home) and a running line
+  topbar.innerHTML = `<nav class="nav" aria-label="Main">
+      <a class="nav__logo" href="${pageHref('home', 'index.html')}" aria-label="${esc(S.name)}, home"${curNav === 'home' ? ' aria-current="page"' : ''}><span class="logo"><i></i><span>${esc(S.logo)}</span><i></i></span></a>
       <div class="nav__ticker"><div class="nav__marquee"><p class="nav__run">${tickerRun}</p><p class="nav__run" aria-hidden="true">${tickerRun}</p></div></div>
-    </div></nav>
+    </nav>
     <div class="actions"><span class="pill pill--clock" data-clock></span>${statusPill}${contactPill}</div>`;
   const footer = $('[data-footer]');
   footer.className = 'footer';
@@ -165,8 +154,18 @@
     mainEl.before(xp); xp.append(mainEl);
     // the header sticks right under the top bar; once the page scrolls it turns denser so content doesn't show through
     const sc = $('.scroller'), setTop = () => xp.style.setProperty('--top', topbar.offsetHeight + 'px');
-    setTop(); addEventListener('resize', setTop);
-    sc.addEventListener('scroll', () => xp.classList.toggle('is-stuck', sc.scrollTop > 2), { passive: true });
+    const chrome = $('.xp__chrome', xp);
+    const onScroll = () => {
+      // the header is sticky: once stuck, everything of the window above it has scrolled up behind the top bar
+      const gap = chrome.getBoundingClientRect().top - xp.getBoundingClientRect().top, hidden = gap > 1 ? Math.ceil(gap) + 1 : 0;  // +1: no hairline of content above the header
+      xp.style.setProperty('--cut', hidden + 'px');
+      xp.classList.toggle('is-stuck', hidden > 1);
+    };
+    // re-measure whenever the top bar changes height (web fonts landing, resizes), not only on scroll
+    const relayout = () => { setTop(); requestAnimationFrame(onScroll); };
+    relayout(); new ResizeObserver(relayout).observe(topbar); addEventListener('resize', relayout);
+    sc.addEventListener('scroll', onScroll, { passive: true });
+    xp.addEventListener('animationend', onScroll);  // rects measured mid open-animation are scaled
     xp.addEventListener('click', e => {
       const b = e.target.closest('[data-xp]'); if (!b) return;
       ({ back: () => history.back(), fwd: () => history.forward(), reload: () => location.reload() })[b.dataset.xp]();
@@ -184,19 +183,9 @@
   };
   tick(); setInterval(tick, 10000);
 
-  /* glass bar on scroll + compact burger */
+  /* glass pills on scroll */
   const scroller = $('.scroller');
   scroller.addEventListener('scroll', () => topbar.classList.toggle('is-glass', scroller.scrollTop > 8), { passive: true });
-  const nav = $('.nav', topbar), burger = $('.nav__burger', topbar);
-  const fitNav = () => {
-    topbar.classList.remove('is-compact');
-    const actions = $('.actions', topbar);
-    const need = nav.scrollWidth + (getComputedStyle(actions).display === 'none' ? 0 : actions.scrollWidth + 12) + 24;
-    topbar.classList.toggle('is-compact', isMobile() || need > topbar.clientWidth);
-  };
-  fitNav(); addEventListener('resize', fitNav);
-  burger.addEventListener('click', () => { const o = nav.classList.toggle('is-open'); burger.setAttribute('aria-expanded', o); });
-  document.addEventListener('click', e => { if (!nav.contains(e.target)) { nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); } });
 
   /* ---------- Pixel dust + fluid sheen that trail the cursor ---------- */
   (() => {
@@ -598,8 +587,8 @@
     // land the category just below the sticky top bar and explorer header
     const toCat = (slug, smooth) => {
       const el = document.getElementById(slug); if (!el) return;
-      const ch = $('.xp__chrome'), under = ch ? ch.getBoundingClientRect().height : 0;
-      const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - $('.topbar').offsetHeight - under - 50;
+      const ch = $('.xp__chrome'), under = ch ? ch.offsetHeight : 0;
+      const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - $('.topbar').offsetHeight - under - 30;
       scroller.scrollTo({ top, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
     };
     // chips scroll within the page instead of navigating
@@ -608,7 +597,9 @@
       if (!SPA) history.replaceState(null, '', '#' + a.dataset.cat);
     }));
     const start = SPA ? hashName().replace(/^works\/?/, '') : decodeURIComponent(location.hash.slice(1));
-    if (start) setTimeout(() => toCat(start, false), 60);
+    // wait for the window's open animation: positions measured while it is scaled come out short
+    const opening = $('.xp') ? $('.xp').getAnimations().map(an => an.finished.catch(() => {})) : [];
+    if (start) Promise.all(opening).then(() => setTimeout(() => toCat(start, false), 30));
   }
 
   /* ==========================================================================
