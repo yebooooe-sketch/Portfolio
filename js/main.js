@@ -5,6 +5,9 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const isMobile = () => matchMedia('(max-width: 760px)').matches;
+  // phones held sideways (and other very short screens): compact chrome, footer inside the window
+  const SHORT = '(max-height: 500px) and (orientation: landscape)';
+  const isShort = () => matchMedia(SHORT).matches;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ROOT = document.body.dataset.root || '';
   const SPA = document.body.dataset.page === 'auto';
@@ -167,7 +170,7 @@
     mainEl.before(xp); xpBody.append(mainEl); xp.append(xpBody);
     $('.scroller').classList.add('has-xp');
     // phones: the footer scrolls at the end of the window's content instead of taking height under it
-    const footEl = $('[data-footer]'), mq = matchMedia('(max-width: 760px)');
+    const footEl = $('[data-footer]'), mq = matchMedia(`(max-width: 760px), ${SHORT}`);
     const placeFoot = () => mq.matches ? xpBody.append(footEl) : xp.after(footEl);
     placeFoot(); mq.addEventListener('change', placeFoot);
     // small screens scroll the tab row: bring the open tab into view
@@ -383,8 +386,16 @@
     initFaces();
 
     const stage = $('.stage'), origin = $('.stage__origin'), hero = $('.hero');
+    // sideways phones: the icons stand in two blocks left and right of the avatar (2 rows each)
+    const WCOL = 100, WGAP = 190;
+    const wideCols = () => Math.max(1, Math.ceil(Math.ceil($$('.logos .file').length / 2) / 2));
+    const wideW = () => 2 * (WGAP + wideCols() * WCOL + 20);
+    const wide = (i) => { const side = i % 2 ? 1 : -1, k = i >> 1, col = k >> 1, row = k % 2, cols = wideCols();
+      const jx = ((i * 37) % 21) - 10, jy = ((i * 53) % 25) - 12;
+      const x = side > 0 ? WGAP + col * WCOL + jx : -WGAP - 70 - (cols - 1 - col) * WCOL + jx;
+      return [x, (row ? 18 : -118) + jy]; };
     const fitStage = () => {
-      const [bw, bh] = isMobile() ? [350, 770] : [940, 640];
+      const [bw, bh] = isShort() ? [wideW(), 330] : isMobile() ? [350, 770] : [940, 640];
       origin.style.setProperty('--s', Math.min(1, stage.clientWidth / bw, stage.clientHeight / bh).toFixed(3));
     };
     fitStage(); addEventListener('resize', fitStage);
@@ -413,7 +424,8 @@
         const [x, y] = desk[i] || ring(i, 520 * ex, 300 * ey), [mx, my] = mob[i] || ring(i, 150, 300);
         l.style.setProperty('--x', x + 'px'); l.style.setProperty('--y', y + 'px');
         l.style.setProperty('--mx', mx + 'px'); l.style.setProperty('--my', my + 'px');
-        const [fx, fy] = isMobile() ? [-mx - 26, -my - 26] : [-x - 35, -y - 35];
+        const [wx, wy] = wide(i); l.style.setProperty('--wx', wx + 'px'); l.style.setProperty('--wy', wy + 'px');
+        const [fx, fy] = isShort() ? [-wx - 35, -wy - 35] : isMobile() ? [-mx - 26, -my - 26] : [-x - 35, -y - 35];
         l.style.setProperty('--fx', fx + 'px'); l.style.setProperty('--fy', fy + 'px');
         l.style.setProperty('--fr', (i % 2 ? -12 : 12) + 'deg');
       });
@@ -519,7 +531,7 @@
         // keep it inside the stage
         const W = stage.clientWidth / 2 / sc, H = stage.clientHeight / 2 / sc;
         const nx = clamp(drag.lx + dx, -W + 8, W - f.offsetWidth - 8), ny = clamp(drag.ly + dy, -H + 60, H - f.offsetHeight - 8);
-        const kx = isMobile() ? '--mx' : '--x', ky = isMobile() ? '--my' : '--y';
+        const [kx, ky] = isShort() ? ['--wx', '--wy'] : isMobile() ? ['--mx', '--my'] : ['--x', '--y'];
         f.style.setProperty(kx, nx + 'px'); f.style.setProperty(ky, ny + 'px');
       });
       const end = () => {

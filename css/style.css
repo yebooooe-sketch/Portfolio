@@ -26,6 +26,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
+/* keep our font sizes: iOS Safari otherwise enlarges text when the phone is turned sideways */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   background: #fff;
   color: var(--ink);
@@ -50,6 +52,8 @@ ul { list-style: none; }
 .card {
   position: fixed;
   inset: var(--inset);
+  /* stay clear of the notch / home bar on phones held sideways */
+  inset: max(var(--inset), env(safe-area-inset-top)) max(var(--inset), env(safe-area-inset-right)) max(var(--inset), env(safe-area-inset-bottom)) max(var(--inset), env(safe-area-inset-left));
   border-radius: 16px;
   overflow: hidden;
   isolation: isolate;
@@ -660,3 +664,74 @@ a.xp__crumb:hover { color: #000; text-decoration: underline; text-underline-offs
   .xp .contact-intro { margin-top: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .xp, .xp__tab--new, .xp__tab.was-active, .xp--newtab > main, .xp--newtab .xp__addr > * { animation: none; } .nav__marquee { animation: none; } }
+
+/* ==========================================================================
+   SHORT SCREENS — phones held sideways (landscape). Height is the scarce side here,
+   so the bars get slimmer, the footer moves into the window, and pages scale down.
+   ========================================================================== */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --inset: 8px; --pad: 8px; }
+  .card { border-radius: 12px; }
+  .topbar { padding: 6px 8px; }
+  .nav { padding: 3px; border-radius: 9px; }
+  .nav__logo { height: 28px; }
+  .nav__ticker { width: clamp(150px, 30vw, 300px); height: 28px; line-height: 28px; }
+  .topbar .actions { display: flex; gap: 8px; }
+  .actions .pill--clock, .actions .pill:not(.pill--dark) { display: none; }
+  .pill { height: 34px; font-size: 13px; }
+
+  /* window: slimmer tabs and toolbar so the content gets the height */
+  .xp { --xh: 64px; margin: 0 8px 8px; border-radius: 12px; }
+  .xp__head { height: 30px; padding-left: 6px; }
+  .xp__tabs { padding-top: 3px; overflow-x: auto; scrollbar-width: none; }
+  .xp__tabs::-webkit-scrollbar { display: none; }
+  .xp__tab { flex: 0 1 150px; height: 27px; gap: 6px; font-size: 12px; }
+  .xp__tab--new { flex: none; max-width: 200px; }
+  .xp__new, .xp__ctrl { display: none; }
+  .xp__close { display: grid; }
+  .xp__tool { height: 34px; gap: 6px; padding: 0 8px 0 4px; }
+  .xp__btn { width: 28px; height: 28px; }
+  .xp__btn--fwd, .xp__btn--reload { display: none; }
+  .xp__addr { height: 26px; padding: 0 10px; font-size: 12px; }
+  .xp__crumb--root { display: inline; }
+
+  /* footer lives at the end of the window's scroll, in one line */
+  .footer { flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; padding: 18px 16px 16px; text-align: left; font-size: 13px; }
+  .footer__status { display: none; }
+  .footer__links { order: 2; }
+  .footer__copy { order: 1; }
+  .home .footer { display: none; }
+
+  /* home: smaller avatar; the icons stand beside it (positions from main.js) */
+  .stage__origin { top: 50%; }
+  .hero { --hg: 10px; width: 300px; }
+  .hero .face { width: 150px; height: 194px; }
+  .bubble { padding: 10px 14px; font-size: 15px; }
+  .hero__intro { font-size: 15px; white-space: normal; }
+  .hero__intro br { display: none; }
+  .logos .file { width: 70px; left: var(--wx); top: var(--wy); }
+  .logos .appicon { --ic: 60px; border-radius: 10px; }
+  .file__label { font-size: 13px; }
+
+  /* about */
+  .xp .about-flow { padding-top: 20px; }
+  .about-face, .xp .about-face { top: 12px; width: 96px; height: 124px; }
+  .about-hero__text { margin-top: 18px; font-size: 24px; max-width: 520px; }
+  .xp .about-flow > .pill--scroll { display: none; }
+  .exp { margin-top: 160px; }
+  .skills { padding: 160px var(--pad) 200px; }
+  .skills:last-child { padding-bottom: 220px; }
+  .resume { padding-bottom: 60px; }
+
+  /* works, contact, project */
+  .xp .page-intro { margin-top: 28px; }
+  .cat-nav { margin-top: 18px; }
+  .cat { margin-top: 44px; }
+  .cat:last-of-type { margin-bottom: 48px; }
+  .works-grid, .cat .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xp .contact-intro { margin-top: 28px; }
+  .thread { margin-bottom: 48px; }
+  .doc { gap: 40px; padding: 28px 24px 40px; }
+  .gallery img, .gallery figure > img, .gallery .design__play img { max-height: 80vh; }
+  .more { padding: 28px 24px 36px; }
+}
