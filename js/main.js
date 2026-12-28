@@ -161,26 +161,20 @@
               : `<span class="xp__crumb is-here">${XP_LABEL[PAGE]}</span>`}</div>
         </div>
       </div>`;
-    mainEl.before(xp); xp.append(mainEl);
+    // the window fills the screen between top bar and footer; the page scrolls inside it, like a real window
+    const xpBody = document.createElement('div');
+    xpBody.className = 'xp__body';
+    mainEl.before(xp); xpBody.append(mainEl); xp.append(xpBody);
+    $('.scroller').classList.add('has-xp');
+    // phones: the footer scrolls at the end of the window's content instead of taking height under it
+    const footEl = $('[data-footer]'), mq = matchMedia('(max-width: 760px)');
+    const placeFoot = () => mq.matches ? xpBody.append(footEl) : xp.after(footEl);
+    placeFoot(); mq.addEventListener('change', placeFoot);
     // small screens scroll the tab row: bring the open tab into view
     const tabRow = $('.xp__tabs', xp), openTab = $('.xp__tab.is-active', xp);
     const showTab = () => { const r = openTab.getBoundingClientRect(), rr = tabRow.getBoundingClientRect();
       if (r.right > rr.right) tabRow.scrollTo({ left: tabRow.scrollLeft + r.left - rr.left - 8, behavior: 'smooth' }); };
     if (PROJ && openTab.getAnimations().length) openTab.addEventListener('animationend', showTab, { once: true }); else requestAnimationFrame(showTab);  // the new tab grows in first
-    // the header sticks right under the top bar; once the page scrolls it turns denser so content doesn't show through
-    const sc = $('.scroller'), setTop = () => xp.style.setProperty('--top', topbar.offsetHeight + 'px');
-    const chrome = $('.xp__chrome', xp);
-    const onScroll = () => {
-      // the header is sticky: once stuck, everything of the window above it has scrolled up behind the top bar
-      const gap = chrome.getBoundingClientRect().top - xp.getBoundingClientRect().top, hidden = gap > 1 ? Math.ceil(gap) + 1 : 0;  // +1: no hairline of content above the header
-      xp.style.setProperty('--cut', hidden + 'px');
-      xp.classList.toggle('is-stuck', hidden > 1);
-    };
-    // re-measure whenever the top bar changes height (web fonts landing, resizes), not only on scroll
-    const relayout = () => { setTop(); requestAnimationFrame(onScroll); };
-    relayout(); new ResizeObserver(relayout).observe(topbar); addEventListener('resize', relayout);
-    sc.addEventListener('scroll', onScroll, { passive: true });
-    xp.addEventListener('animationend', onScroll);  // rects measured mid open-animation are scaled
     xp.addEventListener('click', e => {
       const b = e.target.closest('[data-xp]'); if (!b) return;
       ({ back: () => history.back(), fwd: () => history.forward(), reload: () => location.reload() })[b.dataset.xp]();
@@ -198,8 +192,8 @@
   };
   tick(); setInterval(tick, 10000);
 
-  /* glass pills on scroll */
-  const scroller = $('.scroller');
+  /* glass pills on scroll (pages in the explorer window scroll inside it) */
+  const scroller = $('.xp__body') || $('.scroller');
   scroller.addEventListener('scroll', () => topbar.classList.toggle('is-glass', scroller.scrollTop > 8), { passive: true });
 
   /* ---------- Pixel dust + fluid sheen that trail the cursor ---------- */
@@ -598,12 +592,10 @@
         </header>
         <div class="works-grid">${c.projects.map(catCard).join('')}</div>
       </section>`).join('')}`;
-    const scroller = $('.scroller');
-    // land the category just below the sticky top bar and explorer header
+    // land the category a little below the top of the window's content
     const toCat = (slug, smooth) => {
       const el = document.getElementById(slug); if (!el) return;
-      const ch = $('.xp__chrome'), under = ch ? ch.offsetHeight : 0;
-      const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - $('.topbar').offsetHeight - under - 30;
+      const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 30;
       scroller.scrollTo({ top, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
     };
     // chips scroll within the page instead of navigating

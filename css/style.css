@@ -552,10 +552,11 @@ body.is-leaving .scroller main { opacity: 0; transform: translateX(var(--leave, 
    FILE EXPLORER WINDOW — wraps Home, About, Works and Contacts
    --xh is the height of its header (tabs + toolbar); page spacing subtracts it.
    ========================================================================== */
+.scroller.has-xp { overflow: hidden; }
 .xp {
-  --xh: 86px; --top: 62px;
+  --xh: 86px;
   position: relative; z-index: 2;
-  flex: 1 0 auto; display: flex; flex-direction: column;
+  flex: 1 1 0; min-height: 0; display: flex; flex-direction: column;
   margin: 0 var(--pad) 18px;
   border-radius: 14px; overflow: clip;
   background: rgba(255, 255, 255, .28);
@@ -565,15 +566,18 @@ body.is-leaving .scroller main { opacity: 0; transform: translateX(var(--leave, 
   animation: xp-open .5s var(--ease-out) both;
 }
 @keyframes xp-open { from { opacity: 0; transform: translateY(10px) scale(.985); } }
-.xp > main { flex: 1 0 auto; }
-.xp__chrome { position: sticky; top: var(--top); z-index: 20; font-family: var(--font-sf); letter-spacing: 0; }
+.xp__chrome { position: relative; z-index: 20; flex: none; font-family: var(--font-sf); letter-spacing: 0; }
+/* the window's own scrolling area: it fills the window's height (fit to the screen), content scrolls inside */
+.xp__body {
+  flex: 1 1 0; min-height: 0; display: flex; flex-direction: column;
+  overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+  container-type: size;  /* 100cqh = the visible height of the window's content */
+  scrollbar-width: thin; scrollbar-color: rgba(var(--tint), .28) transparent;
+}
+.xp__body::-webkit-scrollbar { width: 8px; }
+.xp__body::-webkit-scrollbar-thumb { border-radius: 8px; background: rgba(var(--tint), .28); border: 2px solid transparent; background-clip: padding-box; }
+.xp__body > main { flex: 1 0 auto; }
 .xp__ico { width: 16px; height: 16px; flex: none; }
-/* scrolled: whatever of the window has gone up behind the top bar is clipped away (--cut, set from JS),
-   so the header reads as the window's top edge; the header turns denser so content doesn't show through */
-.xp.is-stuck { clip-path: inset(var(--cut, 0px) 0 0 0 round 14px); }
-.xp.is-stuck .xp__head { background: rgb(255, 236, 221); }
-.xp.is-stuck .xp__tool { background: #fff; }
-.xp__head, .xp__tool { transition: background-color .2s; }
 
 /* tab row */
 .xp__head { display: flex; align-items: flex-end; height: 40px; padding: 0 0 0 8px; background: rgba(255, 255, 255, .32); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
@@ -634,12 +638,14 @@ a.xp__crumb:hover { color: #000; text-decoration: underline; text-underline-offs
 .xp .page-intro { margin-top: 64px; }
 .xp .contact-intro { margin-top: 56px; }
 .xp .contact-wrap { padding-bottom: 32px; }
-.xp .cat__head { top: calc(var(--top) + var(--xh) + 44px); }
-.xp .about-flow { padding-top: max(16px, calc((100vh - var(--inset) * 2) * .26 - var(--top) - var(--xh))); }
-.xp .about-flow > .pill--scroll { top: calc(100vh - var(--inset) * 2 - 120px - var(--top) - var(--xh)); }
+.xp .cat__head { top: 44px; }
+.xp .about-flow { padding-top: max(16px, calc(100cqh * .12)); }
+.xp .about-face { top: max(16px, calc(100cqh * .12)); }  /* pins where it starts, so the head doesn't jump on first scroll */
+.xp .about-flow > .pill--scroll { top: calc(100cqh - 70px); }
+.xp .doc section { scroll-margin-top: 30px; }
 
 @media (max-width: 760px) {
-  .xp { --xh: 80px; --top: 58px; margin: 0 8px 12px; border-radius: 12px; }
+  .xp { --xh: 80px; margin: 0 8px 12px; border-radius: 12px; }
   .xp__head { height: 38px; padding-left: 6px; }
   .xp__tabs { overflow-x: auto; scrollbar-width: none; }
   .xp__tabs::-webkit-scrollbar { display: none; }
