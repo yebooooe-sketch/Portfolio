@@ -125,7 +125,7 @@
   /* ---------- email links: a small menu instead of a bare mailto: ----------
      a mailto: link does nothing on a computer with no mail app set up (common on Windows),
      so clicking one shows the address with Copy / Gmail / mail-app choices */
-  let mailPop = null;
+  let mailPop = null, mailAt = 0;
   const closeMail = () => { if (!mailPop) return; const m = mailPop; mailPop = null; m.classList.remove('is-on'); setTimeout(() => m.remove(), 200); };
   const copyText = async (t) => {
     try { await navigator.clipboard.writeText(t); return true; } catch {
@@ -141,10 +141,13 @@
       <button class="mailpop__item" type="button" data-copy>Copy address</button>
       <a class="mailpop__item" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(addr)}" target="_blank" rel="noopener">Write in Gmail</a>
       <a class="mailpop__item" href="mailto:${esc(addr)}">Open mail app</a>`;
-    document.body.append(m); mailPop = m;
-    const r = a.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
-    const x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
-    const y = r.bottom + 8 + h < innerHeight - 8 ? r.bottom + 8 : Math.max(8, r.top - 8 - h);
+    document.body.append(m); mailPop = m; mailAt = performance.now();
+    // keep the menu inside the site's card (12px from its edges), not just inside the screen
+    const r = a.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight, G = 12;
+    const c = ($('.card') || document.documentElement).getBoundingClientRect();
+    const L = Math.max(0, c.left) + G, R = Math.min(innerWidth, c.right) - G, T = Math.max(0, c.top) + G, B = Math.min(innerHeight, c.bottom) - G;
+    const x = Math.max(L, Math.min(R - w, r.left + r.width / 2 - w / 2));
+    const y = r.bottom + 8 + h <= B ? r.bottom + 8 : Math.max(T, Math.min(B - h, r.top - 8 - h));
     m.style.left = x + 'px'; m.style.top = y + 'px';
     requestAnimationFrame(() => m.classList.add('is-on'));
     const btn = m.querySelector('[data-copy]');
@@ -159,7 +162,8 @@
   }, true);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMail(); });
   addEventListener('resize', closeMail);
-  document.addEventListener('scroll', closeMail, true);
+  // a scroll right after opening (the tap settling, momentum) shouldn't close it
+  document.addEventListener('scroll', () => { if (performance.now() - mailAt > 400) closeMail(); }, true);
 
   document.title = { home: `${S.name} — ${S.role}, ${S.city}`, about: `About — ${S.name}`, works: `Works — ${S.name}`, contact: `Contact — ${S.name}` }[PAGE] || document.title;
 

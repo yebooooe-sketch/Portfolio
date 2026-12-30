@@ -738,7 +738,7 @@ a.xp__crumb:hover { color: #000; text-decoration: underline; text-underline-offs
 
 /* email menu (opens from any email link: Copy / Gmail / mail app) */
 .mailpop {
-  position: fixed; z-index: 100; display: flex; flex-direction: column; gap: 2px; min-width: 220px; padding: 6px;
+  position: fixed; z-index: 100; display: flex; flex-direction: column; gap: 2px; min-width: 220px; max-width: calc(100vw - 2 * var(--inset) - 24px); padding: 6px;
   border-radius: 12px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
   box-shadow: 0 18px 40px -16px rgba(var(--tint), .4), 0 0 0 .5px rgba(var(--tint), .12);
   font-size: 14px; line-height: 1.2; opacity: 0; transform: translateY(4px) scale(.97); transition: opacity .18s var(--ease-out), transform .25s var(--ease-out);
