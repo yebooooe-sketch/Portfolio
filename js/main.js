@@ -670,7 +670,7 @@
       if (!email) { b.classList.add('is-failed'); status(b, 'Not Delivered', true); await reply('Please send through your email address as well!'); busy = false; return; }
       let ok = true;
       if (S.formEndpoint) {
-        try { const r = await fetch(S.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, message: text }) }); ok = r.ok; } catch { ok = false; }
+        try { const r = await fetch(S.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, message: text, _subject: `Portfolio message from ${email}` }) }); ok = r.ok; } catch { ok = false; }
       }
       if (ok) { status(b, 'Delivered'); await reply('Your message has been received. I’ll get back to you ASAP!', 900); }
       else { b.classList.add('is-failed'); status(b, 'Not Delivered', true); await reply(`Hmm, that didn’t go through. You can email me directly at ${S.email}`); }
