@@ -740,6 +740,12 @@
     const slug = SPA ? hashName().replace(/^work-/, '') : new URLSearchParams(location.search).get('p');
     const i = Math.max(0, S.projects.findIndex(p => p.slug === slug)), p = S.projects[i];
     document.title = `${p.title} — ${S.name}`;
+    // per-project description / share text / canonical, for search results and link previews
+    const setMeta = (sel, attr, val) => { let m = document.head.querySelector(sel); if (!m) { m = document.createElement(sel.startsWith('link') ? 'link' : 'meta'); sel.replace(/\[(\w+)="([^"]+)"\]/g, (_, k, v) => m.setAttribute(k, v)); document.head.append(m); } m.setAttribute(attr, val); };
+    const desc = (p.about || p.line || '').slice(0, 300);
+    if (desc) { setMeta('meta[name="description"]', 'content', desc); setMeta('meta[property="og:description"]', 'content', desc); }
+    setMeta('meta[property="og:title"]', 'content', document.title);
+    if (!SPA && /^https?:/.test(location.href)) setMeta('link[rel="canonical"]', 'href', `${location.origin}${location.pathname}?p=${encodeURIComponent(p.slug)}`);
     const others = [1, 2, 3].map(k => S.projects[(i + k) % S.projects.length]);
     const meta = [['Category', p.kind], ['Role', p.role], ['Year', p.year], ['Platform', p.platform], ['Tools', p.tools]].filter(m => m[1]);
     $('main').innerHTML = `<h1 class="sr-only">${esc(p.title)}</h1>
