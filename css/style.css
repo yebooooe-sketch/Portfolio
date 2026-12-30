@@ -747,3 +747,47 @@ a.xp__crumb:hover { color: #000; text-decoration: underline; text-underline-offs
 .mailpop__addr { padding: 8px 10px 9px; margin-bottom: 2px; border-bottom: 1px solid rgba(0, 0, 0, .07); color: var(--ink-50); font-size: 13px; user-select: all; -webkit-user-select: all; }
 .mailpop__item { display: block; width: 100%; padding: 9px 10px; border-radius: 8px; text-align: left; color: var(--ink); transition: background-color .15s; }
 .mailpop__item:hover, .mailpop__item:focus-visible { background: rgba(var(--tint), .08); outline: none; }
+
+/* ==========================================================================
+   RESULTS — numbers from data (About: site.json highlights; project page: results)
+   ========================================================================== */
+/* About: two columns that leave the avatar's path free, like My experience */
+.wins { position: relative; z-index: 1; max-width: 800px; margin: 300px auto 0; padding: 0 var(--pad); }
+.wins + .exp { margin-top: 260px; }
+.wins__list { margin-top: 44px; }
+.wins .exp__col { gap: 52px; }
+.wins .exp__col--r { padding-top: 44px; }
+.win { display: flex; flex-direction: column; gap: 6px; opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+.win.is-in { opacity: 1; transform: none; }
+.win b { font-size: 44px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+.win span { font-size: 16px; line-height: 1.2; }
+.win small { max-width: 230px; font-size: 13px; line-height: 1.35; color: var(--ink-40); }
+
+/* project page: number cards under the overview text */
+.results { display: flex; flex-direction: column; gap: 12px; }
+.results__list { display: flex; flex-wrap: wrap; gap: 10px; }
+.result { display: flex; flex-direction: column; gap: 6px; min-width: 168px; padding: 18px 20px; border-radius: 14px; background: rgba(255, 255, 255, .62); border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 12px 30px -20px rgba(var(--tint), .5); }
+.result b { font-size: 40px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
+.result span { font-size: 15px; }
+.result small { font-size: 12px; color: var(--ink-50); }
+.doc .results__note { font-size: 13px; line-height: 1.35; color: var(--ink-40); }
+
+/* Works card: the headline result as a small badge */
+.work__title span.work__win { display: inline-flex; align-self: flex-start; align-items: center; gap: 5px; padding: 4px 9px 4px 7px; border-radius: 999px; background: rgba(0, 160, 90, .12); color: #0b7443; font-size: 12px; font-weight: 500; opacity: 1; }
+.work__win svg { width: 12px; height: 12px; flex: none; }
+
+@media (max-width: 760px) {
+  .wins { margin-top: 220px; }
+  .wins + .exp { margin-top: 200px; }
+  .wins .exp__col { gap: 40px; }
+  .wins__list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 164px; }
+  .win b { font-size: 22px; }
+  .win span { font-size: 13px; }
+  .win small { max-width: 130px; font-size: 11px; }
+  .result { flex: 1 1 130px; min-width: 0; padding: 14px 16px; }
+  .result b { font-size: 30px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .wins { margin-top: 150px; }
+  .wins + .exp { margin-top: 150px; }
+}

@@ -270,6 +270,19 @@
     "role": "Video Editor",
     "year": "2024 – now",
     "platform": "Short-form video (9:16)",
+    "results": [
+      {
+        "value": "3.9×",
+        "label": "Sales",
+        "note": "IDR 24.2M → 94.5M"
+      },
+      {
+        "value": "4.2×",
+        "label": "Orders",
+        "note": "116 → 485 orders"
+      }
+    ],
+    "resultsNote": "Shopee Video account zymuno.id, January–April 2026 compared with the same months of 2025.",
     "images": [
       {
         "src": "/images/works/video-gak-sadar.jpg",

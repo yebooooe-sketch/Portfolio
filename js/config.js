@@ -30,6 +30,7 @@
       formEndpoint: str(site.formEndpoint),
       links: arr(site.links).filter(l => str(l.url)).map(l => ({ label: str(l.label) || str(l.url), href: href(l.url) })),
       worksIntro: arr(site.worksIntro),
+      highlights: arr(site.highlights).filter(h => h && str(h.value)).map(h => ({ value: str(h.value), label: str(h.label), note: str(h.note) })),
       homeBubbles: arr(site.homeBubbles).length ? arr(site.homeBubbles) : ['hi there!'],
       experience: { left: exp.filter(e => e.column !== 'right').map(row), right: exp.filter(e => e.column === 'right').map(row) },
       skills: arr(site.skills).filter(s => str(s.name)).map(s => [str(s.name), str(s.short) || str(s.name).slice(0, 2), s.bg || '#fff', s.fg || '#111']),
@@ -41,6 +42,8 @@
         images: arr(p.images).filter(m => m && str(m.src)).map(m => ({ src: local(m.src), alt: str(m.alt), title: str(m.title), caption: str(m.caption), video: str(m.video) })),
         links: arr(p.links).filter(l => l && str(l.url)).map(l => ({ label: str(l.label) || 'Watch', href: href(l.url) })),
         did: arr(p.did).map(str).filter(Boolean),
+        results: arr(p.results).filter(r => r && str(r.value)).map(r => ({ value: str(r.value), label: str(r.label), note: str(r.note) })),
+        resultsNote: str(p.resultsNote),
       })),
     });
     // Categories: the ones defined in categories.json, in that order, plus any

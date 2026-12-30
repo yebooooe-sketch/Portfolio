@@ -20,6 +20,7 @@
   const THEME = (cs => ({ tint: cs.getPropertyValue('--tint').trim() || '99, 45, 16', a: cs.getPropertyValue('--trail-a').trim() || '255, 247, 238', b: cs.getPropertyValue('--trail-b').trim() || '255, 228, 204' }))(getComputedStyle(document.documentElement));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  const ICON_UP = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8.5 5 5.5l2 2L10.5 4M7.5 4h3v3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ICON_OUT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.33 14c-.36 0-.68-.13-.94-.39A1.28 1.28 0 0 1 2 12.67V3.33c0-.36.13-.68.39-.94.26-.26.58-.39.94-.39H8v1.33H3.33v9.34h9.34V8H14v4.67c0 .36-.13.68-.39.94-.26.26-.58.39-.94.39H3.33Zm3.14-3.53-.94-.94 6.2-6.2H9.33V2H14v4.67h-1.33V4.27l-6.2 6.2Z"/></svg>';
   const ICON_ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
   const ICON_DOWN = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5"/></svg>';
@@ -383,10 +384,11 @@
     : `<div class="art ${cls}" style="--art:${esc(p.art)}" role="img" aria-label="${esc(p.title)} artwork"></div>`;
   const projectHref = p => SPA ? `#work-${p.slug}` : `${ROOT}works/project.html?p=${encodeURIComponent(p.slug)}`;
   const open = f => SPA ? go(f.getAttribute('href')) : (location.href = f.href);
+  const stat = (h, cls) => `<li class="${cls}"><b>${esc(h.value)}</b><span>${esc(h.label)}</span>${h.note ? `<small>${esc(h.note)}</small>` : ''}</li>`;
   const workCard = (p, i) => `<a class="work reveal" style="--i:${i}" href="${projectHref(p)}"><div class="work__img">${art(p)}<span class="work__arrow" aria-hidden="true">${ICON_ARROW}</span></div><div class="work__title"><span>${esc(p.title)}</span><span>${esc(p.kind)}</span></div></a>`;
   /* Works page card: title, one-line description and how many designs it holds */
   const designs = n => `${n} design${n === 1 ? '' : 's'}`;
-  const catCard = (p, i) => `<a class="work reveal" style="--i:${i}" href="${projectHref(p)}"><div class="work__img">${art(p)}<span class="work__arrow" aria-hidden="true">${ICON_ARROW}</span></div><div class="work__title"><span>${esc(p.title)}</span>${p.line ? `<span class="work__line">${esc(p.line)}</span>` : ''}<span class="work__count">${designs((p.images || []).length || 1)}</span></div></a>`;
+  const catCard = (p, i) => `<a class="work reveal" style="--i:${i}" href="${projectHref(p)}"><div class="work__img">${art(p)}<span class="work__arrow" aria-hidden="true">${ICON_ARROW}</span></div><div class="work__title"><span>${esc(p.title)}</span>${p.line ? `<span class="work__line">${esc(p.line)}</span>` : ''}${(p.results || [])[0] ? `<span class="work__win">${ICON_UP}${esc(p.results[0].value)} ${esc(p.results[0].label.toLowerCase())}</span>` : ''}<span class="work__count">${designs((p.images || []).length || 1)}</span></div></a>`;
   const catOf = p => (S.categories || []).find(c => c.name === p.kind);
   /* Video link of a design -> how to play it.
      YouTube (incl. Shorts), TikTok, Instagram and Google Drive links play inside the page;
@@ -600,6 +602,8 @@
         ${makeFace('about-face')}
         <h1 id="about-title" class="about-hero__text">${S.aboutText.split(' ').map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ')}</h1>
         <button class="pill pill--dark pill--scroll" type="button">Scroll${ICON_DOWN}</button>
+        ${(S.highlights || []).length ? (() => { const h = S.highlights, n = Math.ceil(h.length / 2); return `<section class="wins" aria-labelledby="wins-title"><h2 class="section-label" id="wins-title">Results</h2>
+          <div class="exp__list wins__list"><ul class="exp__col exp__col--l">${h.slice(0, n).map(x => stat(x, 'win')).join('')}</ul><ul class="exp__col exp__col--r">${h.slice(n).map(x => stat(x, 'win')).join('')}</ul></div></section>`; })() : ''}
         <section class="exp" aria-labelledby="exp-title"><h2 class="section-label" id="exp-title">My experience</h2>
           <div class="exp__list"><ul class="exp__col exp__col--l">${col(S.experience.left)}</ul><ul class="exp__col exp__col--r">${col(S.experience.right)}</ul></div></section>
         <section class="skills" aria-labelledby="skills-title"><h2 class="section-label" id="skills-title">My skills</h2>
@@ -614,7 +618,7 @@
     scroller.addEventListener('scroll', () => { const off = scroller.scrollTop > 40; sb.style.opacity = off ? 0 : ''; sb.style.pointerEvents = off ? 'none' : ''; }, { passive: true });
     $('.pill--scroll').addEventListener('click', () => scroller.scrollBy({ top: scroller.clientHeight * .85, behavior: 'smooth' }));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { root: scroller, rootMargin: '0px 0px -12% 0px' });
-    $$('.exp__item').forEach((el, i) => { el.querySelectorAll('span').forEach(s => s.style.transitionDelay = `${(i % 4) * 60}ms`); io.observe(el); });
+    $$('.exp__item, .win').forEach((el, i) => { el.querySelectorAll('span').forEach(s => s.style.transitionDelay = `${(i % 4) * 60}ms`); io.observe(el); });
     // the skills box opens in the middle so the pinned head can pass through it
     const face = $('.about-face'), stack = $('.stack');
     const onScroll = () => {
@@ -735,6 +739,7 @@
           <section id="overview"><span class="tag"><small>1</small>Overview</span>
             <div class="doc__title"><h2>${esc(p.line)}</h2></div>
             ${p.about ? `<p>${esc(p.about)}</p>` : ''}
+            ${(p.results || []).length ? `<div class="results"><ul class="results__list">${p.results.map(r => stat(r, 'result')).join('')}</ul>${p.resultsNote ? `<p class="results__note">${esc(p.resultsNote)}</p>` : ''}</div>` : ''}
             <ul class="meta">${meta.map(([k, v]) => `<li><span>${k}:</span>${esc(v)}</li>`).join('')}</ul>
             ${(p.links || []).length ? `<div class="watch">${p.links.map(l => `<a class="pill pill--dark" href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${roll(l.label)}${ICON_OUT}</a>`).join('')}</div>` : ''}</section>
           <section id="gallery"><span class="tag"><small>2</small>Gallery</span>

@@ -143,6 +143,27 @@ content:
         label: What I did
         type: string
         list: true
+      - name: results
+        label: Results (numbers)
+        description: "Shown as big numbers on the project page; the first one also appears on the Works card. E.g. value `3.9×`, label `Sales`, note `IDR 24.2M → 94.5M`."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{value} {label}"
+        fields:
+          - name: value
+            label: Number
+            type: string
+          - name: label
+            label: What it measures
+            type: string
+          - name: note
+            label: Detail (optional)
+            type: string
+      - name: resultsNote
+        label: Results source / period
+        type: string
 
   - name: categories
     label: Categories
@@ -249,6 +270,24 @@ content:
         label: Speech bubbles on Home
         type: string
         list: true
+      - name: highlights
+        label: Results on About (numbers)
+        description: "Big numbers above My experience. The first half goes in the left column, the rest on the right."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{value} {label}"
+        fields:
+          - name: value
+            label: Number
+            type: string
+          - name: label
+            label: What it measures
+            type: string
+          - name: note
+            label: Detail (optional)
+            type: string
       - name: experience
         label: Experience
         type: object
