@@ -378,9 +378,14 @@
   };
 
   /* ---------- artwork: real images sit on a coloured board; `art` is a CSS placeholder ---------- */
-  const imgs = (p, max = 2) => (p.images || []).slice(0, max).map(m => `<img src="${ROOT}${esc(m.src)}" alt="${esc(m.alt || '')}" loading="lazy" decoding="async">`).join('');
-  const art = (p, cls = '') => p.images && p.images.length
+  const covers = p => (p.images || []).filter(m => m.src);
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></svg>';
+  const platKey = m => { const v = videoOf(m.video); return v ? v.host.toLowerCase().replace(/[^a-z]/g, '') : 'video'; };
+  const vtile = m => { const v = videoOf(m.video); return `<span class="vtile vtile--${platKey(m)}">${ICON_PLAY}<small>${esc(v ? v.host : 'Video')}</small></span>`; };
+  const imgs = (p, max = 2) => covers(p).slice(0, max).map(m => `<img src="${ROOT}${esc(m.src)}" alt="${esc(m.alt || '')}" loading="lazy" decoding="async">`).join('');
+  const art = (p, cls = '') => covers(p).length
     ? `<div class="art board ${cls}" style="--board:${esc(p.board || '#eef2f8')}">${imgs(p)}</div>`
+    : (p.images || []).length ? `<div class="art board vboard ${cls}" style="--board:${esc(p.board || '#eef2f8')}" role="img" aria-label="${esc(p.title)}: videos">${[p.images.find(m => platKey(m) === 'instagram'), p.images.find(m => platKey(m) !== 'instagram'), ...p.images].filter(Boolean).filter((m, k, a) => a.indexOf(m) === k).slice(0, 2).map(vtile).join('')}</div>`
     : `<div class="art ${cls}" style="--art:${esc(p.art)}" role="img" aria-label="${esc(p.title)} artwork"></div>`;
   const projectHref = p => SPA ? `#work-${p.slug}` : `${ROOT}works/project.html?p=${encodeURIComponent(p.slug)}`;
   const open = f => SPA ? go(f.getAttribute('href')) : (location.href = f.href);
@@ -388,7 +393,10 @@
   const workCard = (p, i) => `<a class="work reveal" style="--i:${i}" href="${projectHref(p)}"><div class="work__img">${art(p)}<span class="work__arrow" aria-hidden="true">${ICON_ARROW}</span></div><div class="work__title"><span>${esc(p.title)}</span><span>${esc(p.kind)}</span></div></a>`;
   /* Works page card: title, one-line description and how many designs it holds */
   const designs = n => `${n} design${n === 1 ? '' : 's'}`;
-  const catCard = (p, i) => `<a class="work reveal" style="--i:${i}" href="${projectHref(p)}"><div class="work__img">${art(p)}<span class="work__arrow" aria-hidden="true">${ICON_ARROW}</span></div><div class="work__title"><span>${esc(p.title)}</span>${p.line ? `<span class="work__line">${esc(p.line)}</span>` : ''}${(p.results || [])[0] ? `<span class="work__win">${ICON_UP}${esc(p.results[0].value)} ${esc(p.results[0].label.toLowerCase())}</span>` : ''}<span class="work__count">${designs((p.images || []).length || 1)}</span></div></a>`;
+  // "3 designs · 10 videos": designs with an image count as designs, video links without one as videos
+  const pieces = list => { const n = list.length, v = list.filter(m => !m.src && m.video).length, dz = n - v;
+    return [dz || !v ? designs(dz || (n ? 0 : 1)) : '', v ? `${v} video${v === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · '); };
+  const catCard = (p, i) => `<a class="work reveal" style="--i:${i}" href="${projectHref(p)}"><div class="work__img">${art(p)}<span class="work__arrow" aria-hidden="true">${ICON_ARROW}</span></div><div class="work__title"><span>${esc(p.title)}</span>${p.line ? `<span class="work__line">${esc(p.line)}</span>` : ''}${(p.results || [])[0] ? `<span class="work__win">${ICON_UP}${esc(p.results[0].value)} ${esc(p.results[0].label.toLowerCase())}</span>` : ''}<span class="work__count">${pieces(p.images || [])}</span></div></a>`;
   const catOf = p => (S.categories || []).find(c => c.name === p.kind);
   /* Video link of a design -> how to play it.
      YouTube (incl. Shorts), TikTok, Instagram and Google Drive links play inside the page;
@@ -645,7 +653,7 @@
       ${cats.map(c => `<section class="cat" id="${esc(c.slug)}" aria-labelledby="cat-${esc(c.slug)}">
         <header class="cat__head reveal">
           <div class="cat__name"><span class="appicon" style="--bg:${esc(c.bg)};--fg:${esc(c.fg)}">${esc(c.letter)}</span>
-            <div><h2 id="cat-${esc(c.slug)}">${esc(c.name)}</h2><p>${c.projects.length} project${c.projects.length === 1 ? '' : 's'} · ${designs(count(c))}</p></div></div>
+            <div><h2 id="cat-${esc(c.slug)}">${esc(c.name)}</h2><p>${c.projects.length} project${c.projects.length === 1 ? '' : 's'} · ${pieces(c.projects.flatMap(p => (p.images || []).length ? p.images : [{}]))}</p></div></div>
           ${c.description ? `<p class="cat__desc">${esc(c.description)}</p>` : ''}
           ${c.linkUrl ? `<a class="pill pill--dark cat__link" href="${esc(c.linkUrl)}"${/^https?:/.test(c.linkUrl) ? ' target="_blank" rel="noopener"' : ''}>${roll(c.linkLabel || 'See more')}${ICON_OUT}</a>` : ''}
         </header>
@@ -744,6 +752,10 @@
             ${(p.links || []).length ? `<div class="watch">${p.links.map(l => `<a class="pill pill--dark" href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${roll(l.label)}${ICON_OUT}</a>`).join('')}</div>` : ''}</section>
           <section id="gallery"><span class="tag"><small>2</small>Gallery</span>
             <div class="gallery" style="--board:${esc(p.board || '#eef2f8')}">${(p.images || []).length ? p.images.map((m, k) => { const v = videoOf(m.video); const img = `<img src="${ROOT}${esc(m.src)}" alt="${esc(m.alt || '')}" loading="lazy" decoding="async">`;
+              const label = m.title || `${v ? v.host : 'Video'} video ${k + 1}`;
+              if (!m.src && v) return `<figure class="is-video">${v.type === 'link'
+                ? `<a class="vcard vtile--${platKey(m)}" href="${esc(v.url)}" target="_blank" rel="noopener" aria-label="Watch ${esc(label)} on ${esc(v.host)} (opens in a new tab)"><span class="vcard__play">${ICON_PLAY}</span><b>${esc(v.host)} Video</b><span class="vcard__cta">Watch on ${esc(v.host)} ↗</span></a>`
+                : `<div class="design__player is-inline is-${platKey(m)}">${v.type === 'video' ? `<video src="${esc(v.src)}" controls playsinline preload="metadata"></video>` : `<iframe src="${esc(v.src.replace('autoplay=1', 'autoplay=0'))}" title="${esc(label)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}</div>`}${m.title || m.caption ? `<figcaption>${m.title ? `<b>${esc(m.title)}</b>` : ''}${m.caption ? `<span>${esc(m.caption)}</span>` : ''}</figcaption>` : ''}</figure>`;
               return `<figure>${v ? `<a class="design__play" href="${esc(v.url)}" target="_blank" rel="noopener" data-k="${k}" aria-label="Play video: ${esc(m.title || p.title)}${v.type === 'link' ? ' (opens in a new tab)' : ''}">${img}<span class="design__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></svg></span>${v.type === 'link' ? `<span class="design__note">${esc(v.host)} ↗</span>` : ''}</a>` : img}${m.title || m.caption ? `<figcaption>${m.title ? `<b>${esc(m.title)}</b>` : ''}${m.caption ? `<span>${esc(m.caption)}</span>` : ''}</figcaption>` : ''}</figure>`; }).join('') : art(p, 'full')}</div></section>
           <section id="process"><span class="tag"><small>3</small>What I did</span>
             <div class="doc__row"><div class="doc__title"><h3>My part</h3></div><div class="doc__copy"><ul class="did">${(p.did || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></div></section>

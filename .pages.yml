@@ -102,7 +102,7 @@ content:
           - name: src
             label: Image
             type: image
-            required: true
+            description: "Optional for a video: without an image, Instagram/TikTok/YouTube links play right on the page and Shopee links show a Shopee card."
             options:
               media: works
           - name: title

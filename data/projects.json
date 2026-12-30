@@ -313,5 +313,58 @@
       "Hook and opening for the first seconds",
       "Editing: pacing, text overlays and subtitles"
     ]
+  },
+  {
+    "title": "Reels & Shopee Videos",
+    "slug": "reels-shopee-videos",
+    "kind": "Video Editing",
+    "hidden": false,
+    "short": "Reels",
+    "letter": "R",
+    "bg": "#1a5632",
+    "fg": "#dff7e4",
+    "board": "#d9f8e2",
+    "line": "Instagram Reels and Shopee Videos I edited, playable right here.",
+    "about": "Short-form videos I edited for Instagram Reels and Shopee Video. The Reels play on this page; the Shopee Videos open on Shopee.",
+    "role": "Video Editor",
+    "platform": "Instagram Reels, Shopee Video (9:16)",
+    "images": [
+      {
+        "video": "https://www.instagram.com/reel/DhQFz5Ehqh3/"
+      },
+      {
+        "video": "https://www.instagram.com/reel/DfTS8DThF-5/"
+      },
+      {
+        "video": "https://www.instagram.com/reel/DfB-EWYPIiO/"
+      },
+      {
+        "video": "https://www.instagram.com/reel/DdoMwt4uHmF/"
+      },
+      {
+        "video": "https://www.instagram.com/reel/DdY6XiCtmbb/"
+      },
+      {
+        "video": "https://id.shp.ee/9ce1a745"
+      },
+      {
+        "video": "https://id.shp.ee/5q6n4b05"
+      },
+      {
+        "video": "https://id.shp.ee/sibtbqbl"
+      },
+      {
+        "video": "https://id.shp.ee/9a9z4ysv"
+      },
+      {
+        "video": "https://id.shp.ee/nvn10g9z"
+      }
+    ],
+    "links": [],
+    "did": [
+      "Hook and opening for the first seconds",
+      "Editing: pacing, text overlays and subtitles",
+      "Format and length tailored to each platform"
+    ]
   }
 ]
