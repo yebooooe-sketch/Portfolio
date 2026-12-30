@@ -122,6 +122,45 @@
   footer.innerHTML = `<div class="footer__status">${statusPill}${contactPill}</div>
     <p class="footer__copy">Copyright © ${new Date().getFullYear()} by ${esc(S.name)}.</p>
     <ul class="footer__links">${S.links.map(l => `<li><a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a></li>`).join('')}</ul>`;
+  /* ---------- email links: a small menu instead of a bare mailto: ----------
+     a mailto: link does nothing on a computer with no mail app set up (common on Windows),
+     so clicking one shows the address with Copy / Gmail / mail-app choices */
+  let mailPop = null;
+  const closeMail = () => { if (!mailPop) return; const m = mailPop; mailPop = null; m.classList.remove('is-on'); setTimeout(() => m.remove(), 200); };
+  const copyText = async (t) => {
+    try { await navigator.clipboard.writeText(t); return true; } catch {
+      const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok; }
+  };
+  const openMail = (a) => {
+    const addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]) || S.email;
+    closeMail();
+    const m = document.createElement('div');
+    m.className = 'mailpop'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'Email ' + addr);
+    m.innerHTML = `<p class="mailpop__addr">${esc(addr)}</p>
+      <button class="mailpop__item" type="button" data-copy>Copy address</button>
+      <a class="mailpop__item" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(addr)}" target="_blank" rel="noopener">Write in Gmail</a>
+      <a class="mailpop__item" href="mailto:${esc(addr)}">Open mail app</a>`;
+    document.body.append(m); mailPop = m;
+    const r = a.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
+    const x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+    const y = r.bottom + 8 + h < innerHeight - 8 ? r.bottom + 8 : Math.max(8, r.top - 8 - h);
+    m.style.left = x + 'px'; m.style.top = y + 'px';
+    requestAnimationFrame(() => m.classList.add('is-on'));
+    const btn = m.querySelector('[data-copy]');
+    btn.addEventListener('click', async () => { btn.textContent = (await copyText(addr)) ? 'Copied!' : addr; setTimeout(closeMail, 900); });
+    m.querySelectorAll('a').forEach(l => l.addEventListener('click', () => setTimeout(closeMail, 50)));
+    btn.focus({ preventScroll: true });
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="mailto:"]');
+    if (a && !a.closest('.mailpop')) { e.preventDefault(); e.stopPropagation(); openMail(a); return; }
+    if (mailPop && !e.target.closest('.mailpop')) closeMail();
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMail(); });
+  addEventListener('resize', closeMail);
+  document.addEventListener('scroll', closeMail, true);
+
   document.title = { home: `${S.name} — ${S.role}, ${S.city}`, about: `About — ${S.name}`, works: `Works — ${S.name}`, contact: `Contact — ${S.name}` }[PAGE] || document.title;
 
   /* ---------- File Explorer window: wraps the page's content, with a tab per page ---------- */
