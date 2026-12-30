@@ -810,7 +810,10 @@ a.xp__crumb:hover { color: #000; text-decoration: underline; text-underline-offs
 /* project gallery: embeds play in place; link-only platforms get a card */
 .gallery figure.is-video { width: min(320px, 100%); }
 .design__player.is-inline { width: 100%; aspect-ratio: 9 / 16; height: auto; }
-.design__player.is-inline.is-instagram { aspect-ratio: 1 / 2; background: #fff; }  /* room for Instagram's header and footer */
+/* Instagram's player: profile bar + 4:5 video + footer, so its height follows the width plus a fixed part */
+.design__player.is-instagram { position: relative; height: auto !important; aspect-ratio: auto !important; background: #fff; }
+.design__player.is-instagram::before { content: ""; display: block; padding-top: calc(125% + 200px); }
+.design__player.is-instagram iframe { position: absolute; inset: 0; }
 .vcard { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; aspect-ratio: 9 / 16; border-radius: 8px; color: #fff; box-shadow: 0 18px 36px -18px rgba(0, 0, 0, .35); transition: transform .35s var(--ease-out), box-shadow .35s; }
 .vcard:hover { transform: translateY(-3px); box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .4); }
 .vcard__play { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: rgba(255, 255, 255, .22); }
@@ -820,5 +823,4 @@ a.xp__crumb:hover { color: #000; text-decoration: underline; text-underline-offs
 @media (max-width: 760px) {
   .gallery figure.is-video { width: 100%; max-width: 320px; align-self: center; }
   .design__player.is-inline { width: 100% !important; }
-  .design__player.is-inline.is-instagram { aspect-ratio: 1 / 2; }
 }

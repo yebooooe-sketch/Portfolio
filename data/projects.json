@@ -315,7 +315,7 @@
     ]
   },
   {
-    "title": "Reels & Shopee Videos",
+    "title": "Zymuno Reels & Shopee Videos",
     "slug": "reels-shopee-videos",
     "kind": "Video Editing",
     "hidden": false,
@@ -324,40 +324,76 @@
     "bg": "#1a5632",
     "fg": "#dff7e4",
     "board": "#d9f8e2",
-    "line": "Instagram Reels and Shopee Videos I edited, playable right here.",
-    "about": "Short-form videos I edited for Instagram Reels and Shopee Video. The Reels play on this page; the Shopee Videos open on Shopee.",
+    "line": "Shopee Videos for @zymuno.id and Instagram Reels for @zymuno.ofc.",
+    "about": "Short-form videos I edited for Zymuno: Shopee Videos on the zymuno.id store account and Reels on Instagram @zymuno.ofc. The Reels play right on this page; the Shopee Videos open on Shopee.",
     "role": "Video Editor",
     "platform": "Instagram Reels, Shopee Video (9:16)",
     "images": [
       {
-        "video": "https://www.instagram.com/reel/DhQFz5Ehqh3/"
-      },
-      {
-        "video": "https://www.instagram.com/reel/DfTS8DThF-5/"
-      },
-      {
-        "video": "https://www.instagram.com/reel/DfB-EWYPIiO/"
-      },
-      {
-        "video": "https://www.instagram.com/reel/DdoMwt4uHmF/"
-      },
-      {
-        "video": "https://www.instagram.com/reel/DdY6XiCtmbb/"
-      },
-      {
+        "src": "/images/works/zymuno-shopee-1.jpg",
+        "alt": "Shopee Video cover: POV efek kebanyakan ngonten (eps. tukang sayur)",
+        "title": "POV efek kebanyakan ngonten (eps. tukang sayur)",
+        "caption": "Shopee Video · @zymuno.id",
         "video": "https://id.shp.ee/9ce1a745"
       },
       {
+        "src": "/images/works/zymuno-shopee-2.jpg",
+        "alt": "Shopee Video cover: Aduh, Minzym blunder lagi",
+        "title": "Aduh, Minzym blunder lagi",
+        "caption": "Shopee Video · @zymuno.id",
         "video": "https://id.shp.ee/5q6n4b05"
       },
       {
-        "video": "https://id.shp.ee/sibtbqbl"
-      },
-      {
+        "src": "/images/works/zymuno-shopee-4.jpg",
+        "alt": "Shopee Video cover: POV efek kebanyakan ngonten (eps. wawancara kerja)",
+        "title": "POV efek kebanyakan ngonten (eps. wawancara kerja)",
+        "caption": "Shopee Video · @zymuno.id",
         "video": "https://id.shp.ee/9a9z4ysv"
       },
       {
+        "src": "/images/works/zymuno-shopee-5.jpg",
+        "alt": "Shopee Video cover: Salah kasih info (grup keluarga)",
+        "title": "Salah kasih info (grup keluarga)",
+        "caption": "Shopee Video · @zymuno.id",
         "video": "https://id.shp.ee/nvn10g9z"
+      },
+      {
+        "src": "/images/works/zymuno-reel-1.jpg",
+        "alt": "Instagram Reel cover: Satu pesan untuk ibu",
+        "title": "Satu pesan untuk ibu",
+        "caption": "Instagram Reel · @zymuno.ofc",
+        "video": "https://www.instagram.com/reel/DhQFz5Ehqh3/"
+      },
+      {
+        "src": "/images/works/zymuno-reel-2.jpg",
+        "alt": "Instagram Reel cover: Spill jadi apa di kantor",
+        "title": "Spill jadi apa di kantor",
+        "caption": "Instagram Reel · @zymuno.ofc",
+        "video": "https://www.instagram.com/reel/DfTS8DThF-5/"
+      },
+      {
+        "src": "/images/works/zymuno-reel-3.jpg",
+        "alt": "Instagram Reel cover: Persiapan cuma istri, atau suami juga?",
+        "title": "Persiapan cuma istri, atau suami juga?",
+        "caption": "Instagram Reel · @zymuno.ofc",
+        "video": "https://www.instagram.com/reel/DfB-EWYPIiO/"
+      },
+      {
+        "src": "/images/works/zymuno-reel-4.jpg",
+        "alt": "Instagram Reel cover: Deteksi dini penting?",
+        "title": "Deteksi dini penting?",
+        "caption": "Instagram Reel · @zymuno.ofc",
+        "video": "https://www.instagram.com/reel/DdoMwt4uHmF/"
+      },
+      {
+        "src": "/images/works/zymuno-reel-5.jpg",
+        "alt": "Instagram Reel cover: Eh, ada benjolan kenyal",
+        "title": "Eh, ada benjolan kenyal",
+        "caption": "Instagram Reel · @zymuno.ofc",
+        "video": "https://www.instagram.com/reel/DdY6XiCtmbb/"
+      },
+      {
+        "video": "https://id.shp.ee/sibtbqbl"
       }
     ],
     "links": [],

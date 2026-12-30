@@ -393,8 +393,8 @@
   const workCard = (p, i) => `<a class="work reveal" style="--i:${i}" href="${projectHref(p)}"><div class="work__img">${art(p)}<span class="work__arrow" aria-hidden="true">${ICON_ARROW}</span></div><div class="work__title"><span>${esc(p.title)}</span><span>${esc(p.kind)}</span></div></a>`;
   /* Works page card: title, one-line description and how many designs it holds */
   const designs = n => `${n} design${n === 1 ? '' : 's'}`;
-  // "3 designs · 10 videos": designs with an image count as designs, video links without one as videos
-  const pieces = list => { const n = list.length, v = list.filter(m => !m.src && m.video).length, dz = n - v;
+  // "3 designs · 10 videos": items with a video link count as videos, the rest as designs
+  const pieces = list => { const n = list.length, v = list.filter(m => m.video).length, dz = n - v;
     return [dz || !v ? designs(dz || (n ? 0 : 1)) : '', v ? `${v} video${v === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · '); };
   const catCard = (p, i) => `<a class="work reveal" style="--i:${i}" href="${projectHref(p)}"><div class="work__img">${art(p)}<span class="work__arrow" aria-hidden="true">${ICON_ARROW}</span></div><div class="work__title"><span>${esc(p.title)}</span>${p.line ? `<span class="work__line">${esc(p.line)}</span>` : ''}${(p.results || [])[0] ? `<span class="work__win">${ICON_UP}${esc(p.results[0].value)} ${esc(p.results[0].label.toLowerCase())}</span>` : ''}<span class="work__count">${pieces(p.images || [])}</span></div></a>`;
   const catOf = p => (S.categories || []).find(c => c.name === p.kind);
@@ -774,8 +774,9 @@
       e.preventDefault();
       const r = a.getBoundingClientRect(), box = document.createElement('div');
       // vertical videos keep the cover's height, wide ones its width
-      const w = v.ratio && v.ratio < 1 ? Math.min(r.width, r.height * v.ratio) : r.width, h = v.ratio ? w / v.ratio : r.height;
-      box.className = 'design__player'; box.style.width = w + 'px'; box.style.height = h + 'px';
+      const ig = v.host === 'Instagram';  // Instagram's player has a fixed header/footer: its height comes from CSS
+      const w = v.ratio && v.ratio < 1 && !ig ? Math.min(r.width, r.height * v.ratio) : r.width, h = v.ratio ? w / v.ratio : r.height;
+      box.className = 'design__player' + (ig ? ' is-instagram' : ''); box.style.width = w + 'px'; if (!ig) box.style.height = h + 'px';
       if (v.ratio) box.style.setProperty('--ar', v.ratio);
       box.innerHTML = v.type === 'video'
         ? `<video src="${esc(v.src)}" controls autoplay playsinline></video>`
