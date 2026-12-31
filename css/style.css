@@ -757,7 +757,7 @@ a.xp__crumb:hover { color: #000; text-decoration: underline; text-underline-offs
 /* About: My social media, laid out like My experience; each item is a link */
 .exp + .socials { margin-top: 260px; }
 .socials .exp__item a { display: flex; flex-direction: column; gap: 6px; color: inherit; text-decoration: none; }
-.socials .exp__item span:first-child::after { content: " \2197"; font-size: .8em; opacity: .45; }
+.socials .exp__item span:first-child::after { content: "\00a0\2197"; font-size: .8em; opacity: .45; }
 .socials .exp__item a:hover span:first-child, .socials .exp__item a:focus-visible span:first-child { text-decoration: underline; text-underline-offset: 3px; }
 .wins__list { margin-top: 44px; }
 .wins .exp__col { gap: 52px; }
