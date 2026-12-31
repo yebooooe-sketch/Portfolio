@@ -20,6 +20,9 @@
   // Pages CMS stores uploads as "/images/works/x.jpg"; the site may live in a
   // sub-folder (github.io/Portfolio/), so keep paths relative to the site root.
   const local = p => str(p).replace(/^\/+/, '');
+  // account name from a profile link: instagram.com/x, tiktok.com/@x and youtube.com/@x give @x, mailto: gives the address
+  const handleOf = u => { const m = u.match(/^mailto:([^?]+)/i); if (m) return m[1];
+    const h = u.match(/(?:instagram|tiktok|twitter|x|threads)\.(?:com|net)\/@?([\w.]+)/i) || u.match(/youtube\.com\/@([\w.-]+)/i); return h ? '@' + h[1] : ''; };
   const href = u => /^([a-z][a-z0-9+.-]*:|#)/i.test(str(u)) ? str(u) : local(u) && ROOT + local(u);
 
   window.SITE_READY = Promise.all([get('site.json'), get('projects.json'), get('categories.json').catch(() => [])]).then(([site, projects, categories]) => {
@@ -28,7 +31,7 @@
     const S = Object.assign({}, site, {
       resume: href(site.resume),
       formEndpoint: str(site.formEndpoint),
-      links: arr(site.links).filter(l => str(l.url)).map(l => ({ label: str(l.label) || str(l.url), href: href(l.url) })),
+      links: arr(site.links).filter(l => str(l.url)).map(l => ({ label: str(l.label) || str(l.url), href: href(l.url), handle: str(l.handle) || handleOf(str(l.url)) })),
       worksIntro: arr(site.worksIntro),
       highlights: arr(site.highlights).filter(h => h && str(h.value)).map(h => ({ value: str(h.value), label: str(h.label), note: str(h.note) })),
       homeBubbles: arr(site.homeBubbles).length ? arr(site.homeBubbles) : ['hi there!'],

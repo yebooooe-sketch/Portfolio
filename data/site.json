@@ -13,15 +13,28 @@
   "links": [
     {
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/mohammad-fahmi-fauzi-puarada-8642b5283"
+      "url": "https://www.linkedin.com/in/mohammad-fahmi-fauzi-puarada-8642b5283",
+      "handle": "Mohammad Fahmi Fauzi Puarada"
     },
     {
       "label": "Instagram",
-      "url": "https://www.instagram.com/fahmfzp/"
+      "url": "https://www.instagram.com/fahmfzp/",
+      "handle": "@fahmfzp"
+    },
+    {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@yebooe",
+      "handle": "@yebooe"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@yebooe",
+      "handle": "@yebooe"
     },
     {
       "label": "Email",
-      "url": "mailto:puarada.fahmi@gmail.com"
+      "url": "mailto:puarada.fahmi@gmail.com",
+      "handle": "puarada.fahmi@gmail.com"
     }
   ],
   "worksIntro": [

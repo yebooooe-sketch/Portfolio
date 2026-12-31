@@ -687,7 +687,7 @@
         <div class="thread__head">${makeFace()}<p class="thread__name">${esc(S.firstName)}<svg viewBox="0 0 4 7" aria-hidden="true"><path d="M.5.5 3 3.5.5 6.5" fill="none" stroke="currentColor"/></svg></p></div>
         <div class="thread__body" aria-live="polite">
           <p class="thread__time"><b>Today</b> at <span data-now></span></p>
-          <div class="msg-group"><p class="msg">Hey there!</p><p class="msg">Please send a message here along with your email address.</p><p class="msg has-tail">For more contacts, check the bottom right hand corner of the page :)</p></div>
+          <div class="msg-group"><p class="msg">Hey there!</p><p class="msg">Please send a message here along with your email address.</p>${S.links.length ? `<p class="msg">You can also find me here:</p><div class="msg msg--card has-tail">${S.links.map(l => `<a class="mlink" href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}><span class="mlink__k">${esc(l.label)}</span><span class="mlink__v">${esc(l.handle || l.label)}</span><span class="mlink__go" aria-hidden="true">›</span></a>`).join('')}</div>` : '<p class="msg has-tail">For more contacts, check the bottom right hand corner of the page :)</p>'}</div>
         </div>
         <form class="composer" autocomplete="on">
           <span class="composer__add" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>

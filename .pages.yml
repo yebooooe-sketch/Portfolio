@@ -249,14 +249,21 @@ content:
         type: string
         description: Leave empty and messages on the Contact page are only simulated.
       - name: links
-        label: Footer links
+        label: Footer & contact links
         type: object
         list: true
+        description: "Shown in the footer and as a contact card on the Contact page."
         fields:
           - name: label
+            label: Platform
             type: string
           - name: url
+            label: Link
             type: string
+          - name: handle
+            label: Account name / ID (optional)
+            type: string
+            description: "Shown on the Contact page, e.g. `@fahmfzp`. Left empty, it is taken from the link."
       - name: worksIntro
         label: Works page headline (two lines)
         type: string
