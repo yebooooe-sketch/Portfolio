@@ -24,7 +24,7 @@
     ],
     "links": [
       {
-        "label": "More posts on Instagram",
+        "label": "@zymuno.ofc on Instagram",
         "url": "https://www.instagram.com/zymuno.ofc/"
       }
     ],
@@ -94,7 +94,7 @@
     ],
     "links": [
       {
-        "label": "Silentum on Instagram",
+        "label": "@sssilentum on Instagram",
         "url": "https://www.instagram.com/sssilentum/"
       }
     ],
@@ -135,7 +135,7 @@
     ],
     "links": [
       {
-        "label": "More posts on Instagram",
+        "label": "@zymuno.ofc on Instagram",
         "url": "https://www.instagram.com/zymuno.ofc/"
       }
     ],
@@ -329,6 +329,7 @@
     "line": "Front and back artwork for four T-shirt designs, from band merch to character prints.",
     "about": "A set of T-shirt designs, each shown front and back on a mockup: a Yotsume character print, band merch for The Adams, a BECK fan tee and the Martini “walking woman” design.",
     "role": "Graphic Designer",
+    "year": "2023",
     "platform": "Apparel & merchandise",
     "images": [
       {
@@ -413,8 +414,12 @@
     ],
     "links": [
       {
-        "label": "More reels on Instagram",
+        "label": "@zymuno.ofc on Instagram",
         "url": "https://www.instagram.com/zymuno.ofc/reels/"
+      },
+      {
+        "label": "@zymuno.id on Shopee",
+        "url": "https://shopee.co.id/zymuno.id"
       }
     ],
     "did": [
@@ -501,7 +506,16 @@
         "video": "https://www.instagram.com/reel/DdY6XiCtmbb/"
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "label": "@zymuno.ofc on Instagram",
+        "url": "https://www.instagram.com/zymuno.ofc/reels/"
+      },
+      {
+        "label": "@zymuno.id on Shopee",
+        "url": "https://shopee.co.id/zymuno.id"
+      }
+    ],
     "did": [
       "Hook and opening for the first seconds",
       "Editing: pacing, text overlays and subtitles",
