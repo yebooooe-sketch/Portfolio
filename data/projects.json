@@ -229,54 +229,66 @@
     "bg": "#e8a33a",
     "fg": "#1a1a1a",
     "board": "#fbf1df",
-    "line": "Logo, banner, labels, ID cards and greeting cards for Elsey.Co.",
-    "about": "Brand work for Elsey.Co as Graphic Designer: a line-art cat logo and the pieces built around it, from a store banner for the Elsotic Pets line to product labels, ID cards, a sticker logo and a thank-you card for orders.",
+    "line": "Logo, stickers, banner, labels and ID cards for Elsey.Co.",
+    "about": "Brand work for Elsey.Co as Graphic Designer: a line-art cat logo and the pieces built around it, from a store banner for the Elsotic Pets line to product labels, ID cards and a set of four lettering stickers.",
     "role": "Graphic Designer",
     "year": "2021 – 2022",
     "platform": "Branding & print",
     "images": [
       {
-        "src": "/images/works/elsey-logo.jpg",
+        "src": "/images/works/elsey-logo-cat.jpg",
         "title": "Elsey.Co logo",
-        "caption": "Line-art cat logo with the wordmark set in the forehead.",
-        "alt": "Elsey.Co logo, a line drawing of a cat face with the brand name above the eyes"
+        "caption": "Line-art cat logo with the wordmark arched over the forehead.",
+        "alt": "Elsey.Co logo, a line drawing of a cat face with the brand name arched above it"
       },
       {
-        "src": "/images/works/elsey-id-card.jpg",
+        "src": "/images/works/elsey-sticker-script.jpg",
+        "title": "Script sticker",
+        "caption": "Hand-lettered Elsey script with a thick die-cut outline.",
+        "alt": "Elsey in white script lettering with a thick black sticker outline"
+      },
+      {
+        "src": "/images/works/elsey-id-card-2.jpg",
         "title": "ID card",
         "caption": "Front and back of the Elsey Company ID card, with photo, name, role and a QR code.",
         "alt": "Elsey Company ID card, front with photo and back with QR code, in yellow and black"
       },
       {
-        "src": "/images/works/elsey-banner.jpg",
+        "src": "/images/works/elsey-banner-2.jpg",
         "title": "Elsotic Pets banner",
         "caption": "Store banner for Elsey’s pet line: “All Your Pets Need Is Here”.",
-        "alt": "Elsotic Pets banner in orange with pet photos in circles"
+        "alt": "Elsotic Pets banner in orange with exotic pet photos in circles"
       },
       {
-        "src": "/images/works/elsey-sticker.jpg",
-        "title": "Sticker logo",
-        "caption": "A bold, layered ELSEY logo for stickers and merchandise.",
-        "alt": "ELSEY logo in turquoise with orange and red outlines on black"
-      },
-      {
-        "src": "/images/works/elsey-label.jpg",
+        "src": "/images/works/elsey-label-2.jpg",
         "title": "Product label",
-        "caption": "Repeating mirrored wordmark label in black and silver.",
+        "caption": "Long label with the ELSEY.CO wordmark repeated and mirrored.",
         "alt": "Long black label with the ELSEY.CO wordmark repeated and mirrored"
       },
       {
-        "src": "/images/works/elsey-thank-you.jpg",
-        "title": "Thank-you card",
-        "caption": "Order insert thanking customers for supporting a small business.",
-        "alt": "Thank-you card with a leaf border and a short note to customers"
+        "src": "/images/works/elsey-sticker-stack.jpg",
+        "title": "Stacked sticker",
+        "caption": "ELSEY set twice in lime with a heavy black drop shadow.",
+        "alt": "ELSEY in lime block letters stacked twice with a black outline and shadow"
+      },
+      {
+        "src": "/images/works/elsey-sticker-retro.jpg",
+        "title": "Retro sticker",
+        "caption": "Turquoise letters with layered orange and red offsets.",
+        "alt": "ELSEY in turquoise with orange and red outlines on black"
+      },
+      {
+        "src": "/images/works/elsey-sticker-glitch.jpg",
+        "title": "Glitch sticker",
+        "caption": "Arched ELSEY wordmark with a red and cyan glitch split.",
+        "alt": "Arched white ELSEY lettering with red and cyan glitch offsets on olive green"
       }
     ],
     "links": [],
     "did": [
       "Logo design",
-      "Banner and product labels",
-      "ID cards and greeting cards"
+      "Sticker set: script, stacked, retro and glitch lettering",
+      "Banner, product labels and ID cards"
     ]
   },
   {
