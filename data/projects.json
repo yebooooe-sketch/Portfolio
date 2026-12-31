@@ -317,6 +317,53 @@
     ]
   },
   {
+    "title": "T-Shirt Project",
+    "slug": "t-shirt-project",
+    "kind": "Graphic Design",
+    "hidden": false,
+    "short": "T-Shirt",
+    "letter": "T",
+    "bg": "#1a1a1a",
+    "fg": "#ffffff",
+    "board": "#ececec",
+    "line": "Front and back artwork for four T-shirt designs, from band merch to character prints.",
+    "about": "A set of T-shirt designs, each shown front and back on a mockup: a Yotsume character print, band merch for The Adams, a BECK fan tee and the Martini “walking woman” design.",
+    "role": "Graphic Designer",
+    "platform": "Apparel & merchandise",
+    "images": [
+      {
+        "src": "/images/works/tshirt-yotsume.jpg",
+        "title": "Yotsume tee",
+        "caption": "Pink diamond grid spelling YOTSUME around a four-eyed face, printed on the front of a white tee.",
+        "alt": "White T-shirt, front and back, with a pink diamond grid of letters around a red four-eyed character face"
+      },
+      {
+        "src": "/images/works/tshirt-the-adams.jpg",
+        "title": "The Adams: “Pelantur”",
+        "caption": "Band merch for The Adams: a faceless figure with a question-mark ear, surrounded by cut-out lyric words.",
+        "alt": "Black T-shirt with an orange collage of a faceless figure, cut-out lyric words and a Pelantur banner, and The Adams logo on the back"
+      },
+      {
+        "src": "/images/works/tshirt-beck.jpg",
+        "title": "BECK: Mongolian Chop Squad",
+        "caption": "Fan tee with a two-colour scene of the band on a desert road, and a small dog sketch on the back.",
+        "alt": "White T-shirt with a blue illustrated desert road scene and green BECK lettering, and a small dog line drawing on the back"
+      },
+      {
+        "src": "/images/works/tshirt-martini.jpg",
+        "title": "Martini: “The walking woman around the city”",
+        "caption": "Black tee with a stacked MARTINI wordmark on the chest and a line-drawn woman under an arched title on the back.",
+        "alt": "Black T-shirt with a MARTINI chest logo and a white line drawing of a walking woman under arched text on the back"
+      }
+    ],
+    "links": [],
+    "did": [
+      "Illustration and lettering",
+      "Front and back print layout",
+      "Mockups for presentation"
+    ]
+  },
+  {
     "title": "Zymuno Short-Form Videos",
     "slug": "zymuno-videos",
     "kind": "Video Editing",
