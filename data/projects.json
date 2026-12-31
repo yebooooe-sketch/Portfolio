@@ -43,8 +43,8 @@
     "bg": "#3f9bd9",
     "fg": "#ffffff",
     "board": "#d7f7f6",
-    "line": "Posters and a teaser banner for a limited collab, from launch to Batch #2.",
-    "about": "Visuals for the Sweet After Tears × Silentum collab: the launch poster, a thank-you post announcing that pre-orders had closed, and a wide “Coming Soon” teaser for Batch #2.",
+    "line": "Posters, pre-order posts and a teaser banner for a limited collab, from launch to Batch #2.",
+    "about": "Visuals for the Sweet After Tears × Silentum collab: the launch poster, the pre-order information post, a “behind the art” carousel for the tee designs, a thank-you post announcing that pre-orders had closed, and a wide “Coming Soon” teaser for Batch #2.",
     "role": "Visual Designer",
     "year": "2024 – now",
     "platform": "Poster & social media",
@@ -54,6 +54,18 @@
         "title": "Collab launch poster",
         "caption": "Main visual for the Sweet After Tears × Silentum collab, with bold yellow type over the group photo.",
         "alt": "Sweet After Tears poster with three people sitting under large yellow headline text"
+      },
+      {
+        "src": "/images/works/sat-preorder-info.jpg",
+        "title": "Pre-order information",
+        "caption": "Story post opening pre-orders from 25 August to 7 September, with all fourteen tees laid out by colour.",
+        "alt": "Blue pre-order poster with hand-drawn lettering, the 25 August to 7 September dates and fourteen T-shirt mockups"
+      },
+      {
+        "src": "/images/works/sat-behind-the-art.jpg",
+        "title": "Behind the art: Article A",
+        "caption": "Carousel explaining the “Whisper of Chaos” artwork, a lemon turned jellyfish over a calm sky, next to the black and peach tees that carry it.",
+        "alt": "Peach carousel with the Whisper of Chaos jellyfish artwork, a behind-the-art text panel and black and peach T-shirt mockups"
       },
       {
         "src": "/images/works/sat-preorder-closed.jpg",
@@ -76,7 +88,8 @@
     ],
     "did": [
       "Visual concept and layout",
-      "Typography and photo treatment"
+      "Typography and photo treatment",
+      "Pre-order and product carousel posts"
     ]
   },
   {
