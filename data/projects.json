@@ -157,42 +157,66 @@
     "bg": "#2f2f8f",
     "fg": "#ffffff",
     "board": "#eceaf8",
-    "line": "Cover, content layout and closing sheet for KAI’s annual safety report.",
-    "about": "The Annual Safety Standard 2023 report for KAI (PT Kereta Api Indonesia). I designed the cover, the content layout and the closing sheet, with section openers for digitalisation, calibration and safety inspection.",
+    "line": "Cover, section pages and closing page for KAI’s annual safety report.",
+    "about": "The Annual Safety Standard 2023 report for the Safety and Security Directorate of KAI (PT Kereta Api Indonesia). I designed the front cover, the foreword page, the event calendar, the section pages and the closing page, in KAI’s navy and orange.",
     "role": "Graphic Designer",
     "year": "2023",
     "platform": "Annual report",
     "images": [
       {
-        "src": "/images/works/kai-safety-cover.jpg",
-        "title": "Annual Safety Standard 2023",
-        "caption": "Report cover for KAI’s safety directorate, with the table of contents on the front.",
-        "alt": "KAI Annual Safety Standard 2023 report cover with a locomotive photo and orange and navy panels"
+        "src": "/images/works/kai-ass-01-cover.jpg",
+        "title": "Front cover",
+        "caption": "Cover for the Safety and Security Directorate, with the report’s seven sections listed on the front.",
+        "alt": "KAI Annual Safety Standard 2023 front cover: locomotive photo in a navy arch, orange panel with the contents list"
       },
       {
-        "src": "/images/works/kai-safety-digitalisasi.jpg",
-        "title": "Section: Digitalisasi Keselamatan",
-        "caption": "Section opener on digitalisation and safety improvement.",
-        "alt": "KAI report section page titled Digitalisasi dan Improvement Keselamatan with a circular photo collage"
+        "src": "/images/works/kai-ass-02-sambutan.jpg",
+        "title": "Foreword page",
+        "caption": "Opening page for the foreword by the Vice President of Safety Standard.",
+        "alt": "Navy foreword page with the word SAMBUTAN set vertically and an orange Vice President of Safety Standard label"
       },
       {
-        "src": "/images/works/kai-safety-kalibrasi.jpg",
+        "src": "/images/works/kai-ass-03-calendar.jpg",
+        "title": "Calendar Event 2023",
+        "caption": "The year’s safety programme as a timeline table: plan and realisation per month.",
+        "alt": "Calendar Event 2023 page with a timeline table of 30 safety programmes over twelve months"
+      },
+      {
+        "src": "/images/works/kai-ass-04-peristiwa.jpg",
+        "title": "Section: Peristiwa Penting",
+        "caption": "Key events page with three photo frames and a text panel.",
+        "alt": "Orange Peristiwa Penting page with three navy-framed photo boxes and a large white text panel"
+      },
+      {
+        "src": "/images/works/kai-ass-05-regulasi.jpg",
+        "title": "Section: Regulasi dan Standar",
+        "caption": "Header for the railway safety regulations and standards section.",
+        "alt": "Section page with a navy header box for railway safety regulations and standards"
+      },
+      {
+        "src": "/images/works/kai-ass-06-kalibrasi.jpg",
         "title": "Section: Kalibrasi Alat Ukur",
-        "caption": "Section page for the calibration of measuring tools, facilities and infrastructure.",
-        "alt": "KAI report section page titled Kalibrasi Alat Ukur Sarana dan Prasarana on navy"
+        "caption": "Navy opener for the calibration of measuring tools for rolling stock and infrastructure.",
+        "alt": "Calibration section opener with a large navy panel under the title"
       },
       {
-        "src": "/images/works/kai-safety-pemeriksaan.jpg",
-        "title": "Section: Pemeriksaan Keselamatan",
-        "caption": "Section page for safety inspection, nonconformity evaluation and regulation alignment.",
-        "alt": "KAI report section page titled Pemeriksaan Keselamatan with a locomotive photo"
+        "src": "/images/works/kai-ass-07-kalibrasi-isi.jpg",
+        "title": "Kalibrasi: content page",
+        "caption": "The content page layout that follows the opener.",
+        "alt": "White content page with the calibration section title and the running header"
+      },
+      {
+        "src": "/images/works/kai-ass-08-closing.jpg",
+        "title": "Closing page",
+        "caption": "Back page: the report title over a locomotive photo in KAI blue and orange.",
+        "alt": "Closing page with ANNUAL SAFETY STANDARD 2023 set over a blue-toned locomotive photo"
       }
     ],
     "links": [],
     "did": [
-      "Report cover",
-      "Layout of content and section openers",
-      "Closing sheet"
+      "Front cover and closing page",
+      "Foreword page and event calendar",
+      "Section page templates: key events, regulations, calibration"
     ]
   },
   {
