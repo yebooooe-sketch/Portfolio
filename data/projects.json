@@ -44,7 +44,7 @@
     "fg": "#ffffff",
     "board": "#d7f7f6",
     "line": "Posters, pre-order posts and a teaser banner for a limited collab, from launch to Batch #2.",
-    "about": "Visuals for the Sweet After Tears × Silentum collab: the launch poster, the pre-order information post, a “behind the art” carousel for the tee designs, a thank-you post announcing that pre-orders had closed, and a wide “Coming Soon” teaser for Batch #2.",
+    "about": "Visuals for the Sweet After Tears × Silentum collab: the launch poster, the pre-order information post, “behind the art” carousels for the three tee designs, Articles S, A and T, a thank-you post announcing that pre-orders had closed, and a wide “Coming Soon” teaser for Batch #2.",
     "role": "Visual Designer",
     "year": "2024 – now",
     "platform": "Poster & social media",
@@ -62,10 +62,22 @@
         "alt": "Blue pre-order poster with hand-drawn lettering, the 25 August to 7 September dates and fourteen T-shirt mockups"
       },
       {
+        "src": "/images/works/sat-behind-the-art-s.jpg",
+        "title": "Behind the art: Article S",
+        "caption": "Carousel for the iced lemon drink artwork, where melting ice stands for burdens that ease with time, next to the white and cream tees.",
+        "alt": "White carousel with a blue sketch of an iced drink with lemon under the Sweet After Tears lettering, a behind-the-art text panel and white and cream T-shirt mockups"
+      },
+      {
         "src": "/images/works/sat-behind-the-art.jpg",
         "title": "Behind the art: Article A",
         "caption": "Carousel explaining the “Whisper of Chaos” artwork, a lemon turned jellyfish over a calm sky, next to the black and peach tees that carry it.",
         "alt": "Peach carousel with the Whisper of Chaos jellyfish artwork, a behind-the-art text panel and black and peach T-shirt mockups"
+      },
+      {
+        "src": "/images/works/sat-behind-the-art-t.jpg",
+        "title": "Behind the art: Article T",
+        "caption": "Carousel for the silent cupid artwork with a crying sun mask, next to the white, black and khaki tees.",
+        "alt": "White carousel with a navy and red cupid and crying sun mask illustration, a behind-the-art text panel and white, black and khaki T-shirt mockups"
       },
       {
         "src": "/images/works/sat-preorder-closed.jpg",
