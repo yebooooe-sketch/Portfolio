@@ -418,7 +418,8 @@ body.is-leaving .scroller main { opacity: 0; transform: translateX(var(--leave, 
   .actions .pill--clock { display: none; }
   .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .more .work:nth-child(3) { display: none; }
-  .doc__row { flex-direction: column; gap: 20px; }
+  .doc__row { flex-direction: column; gap: 12px; }
+  .doc__row > .doc__title, .doc__row > .doc__copy { flex: none; }
   .meta { flex-direction: column; align-items: flex-start; gap: 8px; }
   .meta li + li::before { display: none; }
   .exp__list { column-gap: 160px; }

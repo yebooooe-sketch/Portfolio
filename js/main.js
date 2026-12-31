@@ -752,6 +752,8 @@
     setMeta('meta[property="og:title"]', 'content', document.title);
     if (!SPA && /^https?:/.test(location.href)) setMeta('link[rel="canonical"]', 'href', `${location.origin}${location.pathname}?p=${encodeURIComponent(p.slug)}`);
     const others = [1, 2, 3].map(k => S.projects[(i + k) % S.projects.length]);
+    // case study: challenge, approach and outcome, each shown only when filled in
+    const caseRows = [['The challenge', p.case.challenge], ['My approach', p.case.approach], ['The result', p.case.outcome]].filter(r => r[1]);
     const meta = [['Category', p.kind], ['Role', p.role], ['Year', p.year], ['Platform', p.platform], ['Tools', p.tools]].filter(m => m[1]);
     $('main').innerHTML = `<h1 class="sr-only">${esc(p.title)}</h1>
         <article class="doc">
@@ -768,8 +770,9 @@
                 ? `<a class="vcard vtile--${platKey(m)}" href="${esc(v.url)}" target="_blank" rel="noopener" aria-label="Watch ${esc(label)} on ${esc(v.host)} (opens in a new tab)"><span class="vcard__play">${ICON_PLAY}</span><b>${esc(v.host)} Video</b><span class="vcard__cta">Watch on ${esc(v.host)} ↗</span></a>`
                 : `<div class="design__player is-inline is-${platKey(m)}">${v.type === 'video' ? `<video src="${esc(v.src)}" controls playsinline preload="metadata"></video>` : `<iframe src="${esc(v.src.replace('autoplay=1', 'autoplay=0'))}" title="${esc(label)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}</div>`}${m.title || m.caption ? `<figcaption>${m.title ? `<b>${esc(m.title)}</b>` : ''}${m.caption ? `<span>${esc(m.caption)}</span>` : ''}</figcaption>` : ''}</figure>`;
               return `<figure>${v ? `<a class="design__play" href="${esc(v.url)}" target="_blank" rel="noopener" data-k="${k}" aria-label="Play video: ${esc(m.title || p.title)}${v.type === 'link' ? ' (opens in a new tab)' : ''}">${img}<span class="design__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></svg></span>${v.type === 'link' ? `<span class="design__note">${esc(v.host)} ↗</span>` : ''}</a>` : img}${m.title || m.caption ? `<figcaption>${m.title ? `<b>${esc(m.title)}</b>` : ''}${m.caption ? `<span>${esc(m.caption)}</span>` : ''}</figcaption>` : ''}</figure>`; }).join('') : art(p, 'full')}</div></section>
-          <section id="process"><span class="tag"><small>3</small>What I did</span>
-            <div class="doc__row"><div class="doc__title"><h3>My part</h3></div><div class="doc__copy"><ul class="did">${(p.did || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></div></section>
+          <section id="process"><span class="tag"><small>3</small>${caseRows.length ? 'Case study' : 'What I did'}</span>
+            ${caseRows.map(([h, t]) => `<div class="doc__row"><div class="doc__title"><h3>${h}</h3></div><div class="doc__copy"><p>${esc(t)}</p></div></div>`).join('')}
+            ${(p.did || []).length ? `<div class="doc__row"><div class="doc__title"><h3>My part</h3></div><div class="doc__copy"><ul class="did">${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></div>` : ''}</section>
         </article>
       <section class="more" aria-labelledby="more-title"><h2 class="section-label" id="more-title">More works</h2>
         <div class="more__grid">${others.map(workCard).join('')}</div></section>`;

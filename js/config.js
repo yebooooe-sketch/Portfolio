@@ -45,6 +45,7 @@
         images: arr(p.images).filter(m => m && (str(m.src) || str(m.video))).map(m => ({ src: local(m.src), alt: str(m.alt), title: str(m.title), caption: str(m.caption), video: str(m.video) })),
         links: arr(p.links).filter(l => l && str(l.url)).map(l => ({ label: str(l.label) || 'Watch', href: href(l.url) })),
         did: arr(p.did).map(str).filter(Boolean),
+        case: (c => ({ challenge: str(c.challenge), approach: str(c.approach), outcome: str(c.outcome) }))(p.case || {}),
         results: arr(p.results).filter(r => r && str(r.value)).map(r => ({ value: str(r.value), label: str(r.label), note: str(r.note) })),
         resultsNote: str(p.resultsNote),
       })),

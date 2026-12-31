@@ -139,6 +139,20 @@ content:
             type: string
             required: true
             pattern: "^https?://"
+      - name: case
+        label: Case study
+        description: "Optional. Shown on the project page as The challenge / My approach / The result. Leave a box empty to hide it."
+        type: object
+        fields:
+          - name: challenge
+            label: The challenge (what was the problem or goal?)
+            type: text
+          - name: approach
+            label: My approach (what did you do?)
+            type: text
+          - name: outcome
+            label: The result (what came out of it?)
+            type: text
       - name: did
         label: What I did
         type: string
